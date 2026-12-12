@@ -135,6 +135,9 @@ form .btn{align-self:flex-start}
 .game-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px 10px 18px;border-bottom:1px solid var(--line);font:500 12px var(--mono);color:var(--mut)}
 #oyun-dlg .game-bar .btn{margin:0;padding:8px 18px}
 #oyun-frame{flex:1;width:100%;border:0;background:var(--bg)}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.tiles i{aspect-ratio:1;display:grid;place-items:center;border-radius:8px;border:1px solid var(--line);font:800 1.3rem var(--head);font-style:normal}
+.tiles .g{background:var(--deep);border-color:var(--deep);color:#fff}.tiles .y{border-color:var(--red);color:var(--red)}
 @media (prefers-reduced-motion:reduce){.game-art .bird{animation:none}}
 </style>
 <div id="intro">
@@ -227,6 +230,21 @@ form .btn{align-self:flex-start}
           <circle cx="248" cy="137" r="9" fill="#ffd54a"/>
         </svg>
         <div class="run">Uçmaya Başla</div>
+      </div>
+    </article>
+    <article class="card">
+      <div>
+        <span class="eye">OYUN 02 / HAFTALIK YARIŞ</span>
+        <h3>Günün Sorusu</h3>
+        <p>Her gün bir soru ve bir Wordle. Puan topla, haftalık sıralamada zirveye çık, haftanın ödülünü kap.</p>
+        <div class="pills"><span>Günlük soru</span><span>Wordle</span><span>Haftalık ödül</span></div>
+        <div class="btns"><a class="btn red" href="https://gunun-sorusu-berk.netlify.app/" target="_blank" rel="noopener">Yarışmaya katıl ↗</a></div>
+      </div>
+      <div class="screen" aria-hidden="true">
+        <div class="cap"><span>Günün Sorusu</span><span>+10 puan</span></div>
+        <div class="tiles"><i class="g">S</i><i class="y">O</i><i>R</i><i class="g">U</i><i class="g">?</i></div>
+        <div class="hit"><span>1. sıra</span><b>senin olabilir</b></div>
+        <div class="run">Bugünü Oyna</div>
       </div>
     </article>
   </div>
@@ -841,7 +859,7 @@ try{ if(localStorage.getItem("dil")==="en") setLang(true); }catch(e){}
     dlg.showModal();
   };
   dlg.addEventListener("close",()=>{ frame.onload=null; frame.removeAttribute("srcdoc"); });
-  const ek={"OYUNLAR":"GAMES","OYUN ODASI":"GAME ROOM","Laboratuvarda oyna":"Play in the lab","OYUN 01 / SİNYAL KOŞUSU":"GAME 01 / SIGNAL RUN","Sinyali baz istasyonundan az çeken modeme ulaştır. Yolda 999 duvar var, sinyalin de zamanla zayıflıyor.":"Carry the signal from the base station to a weak router. 999 walls are in the way, and your signal fades over time.","999 duvar":"999 walls","Kalkan":"Shield","Kostüm mağazası":"Costume shop","Oyunu oyna":"Play the game","Uçmaya Başla":"Start Flying"};
+  const ek={"OYUNLAR":"GAMES","OYUN ODASI":"GAME ROOM","Laboratuvarda oyna":"Play in the lab","OYUN 01 / SİNYAL KOŞUSU":"GAME 01 / SIGNAL RUN","Sinyali baz istasyonundan az çeken modeme ulaştır. Yolda 999 duvar var, sinyalin de zamanla zayıflıyor.":"Carry the signal from the base station to a weak router. 999 walls are in the way, and your signal fades over time.","999 duvar":"999 walls","Kalkan":"Shield","Kostüm mağazası":"Costume shop","Oyunu oyna":"Play the game","Uçmaya Başla":"Start Flying","OYUN 02 / HAFTALIK YARIŞ":"GAME 02 / WEEKLY RACE","Günün Sorusu":"Question of the Day","Her gün bir soru ve bir Wordle. Puan topla, haftalık sıralamada zirveye çık, haftanın ödülünü kap.":"One question and one Wordle every day (in Turkish). Collect points, top the weekly ranking and win the prize.","Günlük soru":"Daily question","Haftalık ödül":"Weekly prize","Yarışmaya katıl ↗":"Join the race ↗","+10 puan":"+10 points","1. sıra":"1st place","senin olabilir":"could be yours","Bugünü Oyna":"Play Today"};
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
   while(w.nextNode()){ const n=w.currentNode, k=n.nodeValue.trim(); if(ek[k]){ const tr=n.parentNode&&nodes.find(x=>x[0]===n); if(!tr){ const eng=n.nodeValue.replace(k,ek[k]); nodes.push([n,n.nodeValue,eng]); if(en) n.nodeValue=eng; } } }
 })();
