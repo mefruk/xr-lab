@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}</style>
+<title>XR Lab Dynamics</title>
+<meta name="claude:search" content="XR Lab Dynamics adlı üç kişilik laboratuvarın animasyonlu, şirket tarzı tanıtım sitesi. İsimlerle açılış animasyonu, parçacıklardan oluşan XR logosu, ürün kartları, konsept projeler, fikir üreteci ve ekip bölümü. Koyu zemin, kırmızı vurgu.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* yerleşim: açılış perdesi, parçacık logolu hero, kayan şerit, üst üste binen ürün kartları, konsept rafı, reaktör, ekip */
+:root{--bg:#08080a;--panel:#121216;--line:#2a2a32;--fg:#f4f2f3;--mut:#a09da6;--red:#ff2e43;--deep:#c4142a;color-scheme:dark;
+--head:Unbounded,"Arial Black",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1140px;margin:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.08;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,5vw,3.2rem);font-weight:800;text-wrap:balance}
+p{margin:0}a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.eye{font:500 12px var(--mono);color:var(--red);letter-spacing:.12em;display:block;margin-bottom:14px}
+
+/* açılış */
+#intro{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;text-align:center;overflow:hidden;cursor:pointer;animation:lift .8s cubic-bezier(.8,0,.2,1) 4.2s forwards}
+#intro .n{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(2.2rem,11vw,8rem) var(--head);opacity:0;animation:name .85s cubic-bezier(.2,.8,.2,1) forwards}
+.n i{font-style:normal;display:inline-block;animation:letter .5s cubic-bezier(.2,1.4,.4,1) both}
+#intro .flash{position:absolute;inset:0;background:var(--deep);transform:scaleY(0);animation:flash .7s ease-in-out 2.45s}
+#intro .brand{opacity:0;animation:brand .9s cubic-bezier(.2,.8,.2,1) 2.8s forwards;font:800 clamp(2rem,9vw,6rem)/1.05 var(--head)}
+.brand small{display:block;font:500 clamp(.7rem,2vw,1rem) var(--mono);letter-spacing:.6em;color:var(--red);margin-top:14px}
+#skip{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom,0px));font:500 12px var(--mono);color:var(--mut);background:none;border:0;cursor:pointer}
+@keyframes name{0%{opacity:0;transform:scale(1.25)}20%,75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-40px)}}
+@keyframes letter{from{transform:translateY(.6em) rotate(8deg);opacity:0}}
+@keyframes flash{50%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+@keyframes brand{from{opacity:0;letter-spacing:.3em}to{opacity:1;letter-spacing:-.02em}}
+@keyframes lift{to{transform:translateY(-101%);visibility:hidden}}
+
+header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:20px}
+.logo{font:800 .95rem var(--head)}.logo b{color:var(--red)}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;font:500 12px var(--mono)}
+nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--red)}
+
+.hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:24px;padding-block:40px 72px}
+.hero>*{min-width:0}
+.hero h1{font-size:clamp(2.1rem,5.6vw,4.3rem);font-weight:800}
+.hero h1 span{display:block}.hero h1 .o{color:var(--bg);-webkit-text-stroke:3px var(--fg);paint-order:stroke fill}.hero h1 .r{color:var(--red)}
+.hero p{margin-top:24px;color:var(--mut);max-width:46ch;font-size:1.05rem}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{font:700 14px Manrope,system-ui,sans-serif;padding:14px 24px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--fg);text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn.red{background:var(--deep);border-color:var(--deep);color:#fff}
+#xr{width:100%;aspect-ratio:1;display:block;touch-action:pan-y}
+
+.tape{background:var(--deep);color:#fff;transform:rotate(-1.5deg) scale(1.03);overflow:hidden;white-space:nowrap;font:800 1.1rem var(--head);padding-block:14px}
+.tape div{display:inline-block;animation:run 24s linear infinite}
+.tape span{padding-right:36px}
+@keyframes run{to{transform:translateX(-50%)}}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:80px}
+.stats div{background:var(--bg);padding:26px 20px;min-width:0}
+.stats strong{display:block;font:800 clamp(2rem,5vw,3.4rem) var(--head);font-variant-numeric:tabular-nums}
+.stats small{font:500 12px var(--mono);color:var(--mut)}
+
+section.s{padding-top:120px}
+.sub{color:var(--mut);max-width:54ch;margin-top:16px}
+.stack{margin-top:48px;display:flex;flex-direction:column;gap:32px}
+.card{display:grid;grid-template-columns:1fr 1fr;gap:36px;padding:clamp(22px,4vw,48px);background:var(--panel);border:1px solid var(--line);border-radius:28px;align-items:center}
+@media (min-width:860px) and (min-height:640px){.card{position:sticky;top:calc(env(safe-area-inset-top,0px) + 28px)}.card+.card{top:calc(env(safe-area-inset-top,0px) + 56px);box-shadow:0 -24px 60px rgba(0,0,0,.7)}}
+.card>*{min-width:0}
+.card h3{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;margin-bottom:14px}
+.card p{color:var(--mut)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pills span{font:500 12px var(--mono);border:1px solid var(--line);border-radius:99px;padding:5px 12px}
+.screen{border-radius:16px;border:1px solid var(--line);background:var(--bg);padding:18px;display:flex;flex-direction:column;gap:12px;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,-8deg));transition:transform .25s}
+.cap{display:flex;justify-content:space-between;gap:8px;font:500 11px var(--mono);color:var(--mut)}
+.posters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.posters i{aspect-ratio:2/3;border-radius:8px;background:linear-gradient(165deg,#6a1a2a,#15151b);animation:float 4s ease-in-out infinite alternate}
+.posters i:nth-child(2){background:linear-gradient(195deg,#20375c,#15151b);animation-delay:-1.5s}
+.posters i:nth-child(3){background:linear-gradient(145deg,#452a5e,#15151b);animation-delay:-3s}
+@keyframes float{to{transform:translateY(-8px)}}
+.field{font:500 13px var(--mono);border:1px solid var(--line);border-radius:8px;padding:12px;color:var(--mut);overflow-wrap:anywhere}
+.run{background:var(--deep);color:#fff;border-radius:8px;padding:12px;text-align:center;font-weight:700}
+.hit{display:flex;justify-content:space-between;font:500 12px var(--mono);border-bottom:1px dashed var(--line);padding-bottom:8px}
+.hit b{color:var(--red);animation:blink 1.6s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.box{border:1px solid var(--line);border-radius:22px;padding:26px;min-width:0;transition:transform .25s,border-color .25s}
+.box:hover{transform:translateY(-8px);border-color:var(--red)}
+.box h3{font-size:1.15rem;font-weight:500;margin-bottom:10px}
+.box p{color:var(--mut);font-size:15px}
+
+.reactor{margin-top:120px;border-radius:32px;padding:clamp(28px,6vw,72px);background:radial-gradient(circle at 80% 0,#4a0c17,transparent 60%),var(--panel);border:1px solid var(--line);text-align:center}
+#idea{font:500 clamp(1.2rem,3vw,2rem)/1.35 var(--head);min-height:4.2em;display:grid;place-items:center;margin:28px 0;text-wrap:balance}
+.reactor .btns{justify-content:center;margin:0}
+
+.person{text-align:left;position:relative;overflow:hidden}
+.person .big{font:800 7rem/1 var(--head);color:var(--bg);-webkit-text-stroke:3px var(--red);paint-order:stroke fill;display:block;margin-bottom:28px;transition:color .25s}
+.person:hover .big{color:var(--red)}
+.person h3{font-size:1.4rem;font-weight:800}
+.log{margin-top:36px;border-top:1px solid var(--line)}
+.log div{display:flex;flex-wrap:wrap;gap:8px 28px;padding:18px 0;border-bottom:1px solid var(--line)}
+.log time{font:500 12px var(--mono);color:var(--red)}
+footer{margin-top:120px;border-top:1px solid var(--line);overflow:hidden}
+footer .huge{font:800 clamp(2.4rem,11vw,8.5rem)/1.2 var(--head);color:var(--bg);-webkit-text-stroke:2px var(--line);paint-order:stroke fill;text-align:center;white-space:nowrap}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-block:24px;color:var(--mut);font-size:14px}
+
+@supports (animation-timeline:view()){.box{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}
+@keyframes rise{from{translate:0 40px}}
+@media (max-width:860px){.hero,.card,.row{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.screen{transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#intro{display:none}.tape div,.posters i,.hit b,.box{animation:none}}
+.box h3~h3{margin-top:22px}
+#lang{font:500 12px var(--mono);background:none;border:1px solid var(--line);border-radius:6px;color:var(--fg);padding:0 10px;cursor:pointer}
+.flow{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
+.flow li{border-top:2px solid var(--red);padding-top:18px;min-width:0}
+.flow b{font:500 12px var(--mono);color:var(--red)}.flow h3{margin:8px 0;font-size:1.15rem}.flow p{color:var(--mut);font-size:15px}
+@supports (animation-timeline:view()){.flow li{border-image:linear-gradient(90deg,var(--red) 50%,var(--line) 50%) 1;animation:fill linear both;animation-timeline:view();animation-range:entry 20% cover 45%}}
+@keyframes fill{from{border-image-source:linear-gradient(90deg,var(--red) 0%,var(--line) 0%)}to{border-image-source:linear-gradient(90deg,var(--red) 100%,var(--line) 100%)}}
+dialog{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,5vw,40px);width:min(620px,calc(100% - 32px));box-sizing:border-box}
+dialog::backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(6px)}
+dialog h3{font-size:1.8rem;margin-bottom:8px}dialog h4{font:500 12px var(--mono);color:var(--red);margin:22px 0 6px}dialog p{color:var(--mut)}dialog .btn{margin-top:26px}
+form{display:flex;flex-direction:column;gap:10px;max-width:560px;margin-top:28px}
+label{font:500 12px var(--mono);color:var(--mut)}
+input,textarea{font:16px Manrope,system-ui,sans-serif;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:12px}
+input:focus,textarea:focus{outline:2px solid var(--red)}
+form .btn{align-self:flex-start}
+@media (max-width:860px){.flow{grid-template-columns:1fr}}
+</style>
+
+<div id="intro">
+  <div class="n" style="animation-delay:.15s">Mefruk</div>
+  <div class="n" style="animation-delay:.9s">Clathrus</div>
+  <div class="n" style="animation-delay:1.65s">Meiso</div>
+  <div class="flash"></div>
+  <div class="brand">XR LAB<small>DYNAMICS</small></div>
+  <button id="skip" type="button">geçmek için dokun</button>
+</div>
+
+<header><div class="wrap">
+  <div class="logo">XR <b>LAB</b> DYNAMICS</div>
+  <nav><a href="#urunler">ÜRÜNLER</a><a href="#surec">SÜREÇ</a><a href="#lab">YOL HARİTASI</a><a href="#fikir">FİKİR KUTUSU</a><a href="#ekip">EKİP</a><button id="lang" type="button" lang="en">EN</button></nav>
+</div></header>
+
+<main class="wrap">
+<div class="hero">
+  <div>
+    <span class="eye">BAĞIMSIZ FİKİR LABORATUVARI</span>
+    <h1><span>Hayal et.</span><span class="o">Dene.</span><span class="r">Yayınla.</span></h1>
+    <p>XR Lab Dynamics; web platformları, dijital araçlar ve oyunlar tasarlayıp geliştiren bağımsız bir teknoloji laboratuvarıdır.</p>
+    <div class="btns"><a class="btn red" href="#urunler">Ürünleri keşfet</a><a class="btn" href="#ekip">Ekiple tanış</a></div>
+  </div>
+  <canvas id="xr" role="img" aria-label="Parçacıklardan oluşan XR logosu"></canvas>
+</div>
+</main>
+
+<div style="overflow:hidden;padding-block:18px"><div class="tape" aria-hidden="true"><div><span>OBSCUXRA ✦ G-ENGINE ✦ WEB OYUNLARI ✦ DENEYLER ✦ YENİ FİKİRLER ✦</span><span>OBSCUXRA ✦ G-ENGINE ✦ WEB OYUNLARI ✦ DENEYLER ✦ YENİ FİKİRLER ✦</span></div></div></div>
+
+<main class="wrap">
+<section class="s" id="urunler">
+  <span class="eye">YAYINDA</span>
+  <h2>Laboratuvardan çıkanlar</h2>
+  <div class="stack">
+    <article class="card">
+      <div>
+        <span class="eye">01 / KEŞİF ARŞİVİ</span>
+        <h3>ObscuXRa</h3>
+        <p>“İzleyecek iyi bir şey bulamıyorum” diyenler için. Popüler listelerin gözden kaçırdığı, her biri izlenerek seçilmiş diziler.</p>
+        <div class="pills"><span>Hidden Gems</span><span>Hall of Legends</span><span>Rastgele öneri</span><span>Topluluk</span></div>
+        <div class="btns"><a class="btn red" href="https://obscuxra.netlify.app/" target="_blank" rel="noopener">ObscuXRa'yı aç ↗</a><button class="btn" type="button" data-story="obs">Proje hikâyesi</button></div>
+      </div>
+      <div class="screen" aria-hidden="true">
+        <div class="cap"><span>ObscuXRa</span><span>Not popular. Worth watching.</span></div>
+        <div class="posters"><i></i><i></i><i></i></div>
+        <div class="run">Bana Bir Şey Öner</div>
+      </div>
+    </article>
+    <article class="card">
+      <div>
+        <span class="eye">02 / DONANIM ARAMA</span>
+        <h3>G-ENGINE</h3>
+        <p>Ürün linkini ya da model adını ver, seçili mağazalarda arama sayfaları otomatik açılsın.</p>
+        <div class="pills"><span>Link analizi</span><span>Model ile arama</span><span>v1.0</span></div>
+        <div class="btns"><a class="btn red" href="https://g-engine.streamlit.app/" target="_blank" rel="noopener">G-ENGINE'i aç ↗</a><button class="btn" type="button" data-story="gen">Proje hikâyesi</button></div>
+      </div>
+      <div class="screen" aria-hidden="true">
+        <div class="cap"><span>G-ENGINE</span><span>Hardware Search</span></div>
+        <div class="field">https://www.itopya.com/...</div>
+        <div class="run">Motoru Çalıştır</div>
+        <div class="hit"><span>Mağaza 1</span><b>aranıyor</b></div>
+        <div class="hit"><span>Mağaza 2</span><b>aranıyor</b></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="s" id="surec">
+  <span class="eye">NASIL ÇALIŞIYORUZ</span>
+  <h2>Fikirden yayına</h2>
+  <ol class="flow">
+    <li><b>01</b><h3>Fikir</h3><p>Gerçek bir ihtiyaç ya da merakla başlarız.</p></li>
+    <li><b>02</b><h3>Prototip</h3><p>Fikri hızlıca çalışan bir ilk sürüme çeviririz.</p></li>
+    <li><b>03</b><h3>Test</h3><p>Deneriz, tepkileri toplar, düzeltiriz.</p></li>
+    <li><b>04</b><h3>Yayın</h3><p>Ürünü açar, geliştirmeye devam ederiz.</p></li>
+  </ol>
+</section>
+
+<section class="s" id="lab">
+  <span class="eye">YOL HARİTASI</span>
+  <h2>Sırada ne var</h2>
+  <div class="row">
+    <div class="box"><span class="eye">● YAYINDA</span><h3>ObscuXRa</h3><p>Dizi ve anime keşif arşivi.</p><h3>G-ENGINE</h3><p>Donanım arama motoru.</p></div>
+    <div class="box"><span class="eye">◐ GELİŞTİRİLİYOR</span><h3>XR Lab Dynamics</h3><p>Laboratuvarın kurumsal web sitesi.</p></div>
+    <div class="box"><span class="eye">○ PLANLANIYOR</span><h3>Sahne Avcısı</h3><p>İpuçlarından dizi tahmin etme oyunu.</p><h3>Bütçe Arenası</h3><p>Verilen bütçeyle bilgisayar toplama oyunu.</p><h3>Karar Çarkı</h3><p>Arkadaş grupları için ortak oylama aracı.</p></div>
+  </div>
+</section>
+
+<section class="reactor" id="reaktor">
+  <span class="eye">FİKİR REAKTÖRÜ</span>
+  <h2>Sıradaki projeyi şans seçsin</h2>
+  <div id="idea" aria-live="polite">Düğmeye bas, reaktör yeni bir fikir üretsin.</div>
+  <div class="btns"><button class="btn red" id="go" type="button">Reaktörü çalıştır</button></div>
+</section>
+
+<section class="s" id="fikir">
+  <span class="eye">FİKİR KUTUSU</span>
+  <h2>Bir fikrin mi var?</h2>
+  <p class="sub">Görmek istediğin bir siteyi, aracı ya da oyunu bize yaz.</p>
+  <form id="form" name="fikir" method="POST" data-netlify="true" netlify-honeypot="bot">
+    <input type="hidden" name="form-name" value="fikir">
+    <p hidden><input name="bot" id="bot" tabindex="-1" autocomplete="off"></p>
+    <label for="ad">Adın (isteğe bağlı)</label><input id="ad" name="ad" autocomplete="nickname">
+    <label for="msg">Fikrin</label><textarea id="msg" name="fikir" rows="4" required></textarea>
+    <button class="btn red" type="submit">Gönder</button>
+    <output id="res" aria-live="polite"></output>
+  </form>
+</section>
+
+<section class="s" id="ekip">
+  <span class="eye">KURUCULAR</span>
+  <h2>Yönetim ekibi</h2>
+  <div class="row">
+    <div class="box person"><span class="big" aria-hidden="true">M</span><h3>Mefruk</h3><p>Kurucu Ortak · İçerik ve Ürün. ObscuXRa platformunun içerik seçkisini ve kullanıcı deneyimini yönetir.</p></div>
+    <div class="box person"><span class="big" aria-hidden="true">C</span><h3>Clathrus</h3><p>Kurucu Ortak · Yazılım Geliştirme. G-ENGINE arama motorunun teknik altyapısını ve geliştirmesini yürütür.</p></div>
+    <div class="box person"><span class="big" aria-hidden="true">M</span><h3>Meiso</h3><p>Kurucu Ortak · Test ve Operasyon. Projelerin deneme süreçlerini, düzenlemelerini ve geri bildirim yönetimini üstlenir.</p></div>
+  </div>
+</section>
+
+<section class="s">
+  <span class="eye">LAB GÜNLÜĞÜ</span>
+  <h2>Son gelişmeler</h2>
+  <div class="log">
+    <div><time datetime="2026-12-12">12.12.2026</time><span>Mefruk, Clathrus ve Meiso XR Lab Dynamics çatısında buluştu.</span></div>
+    <div><time datetime="2026-12-12">12.12.2026</time><span>ObscuXRa ve G-ENGINE laboratuvarın ilk ürünleri oldu.</span></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="huge" aria-hidden="true">XR LAB</div>
+  <div class="wrap"><span>© 2026 XR Lab Dynamics · Bağımsız bir hobi projesidir.</span><button class="btn" id="replay" type="button">Açılışı tekrar izle</button></div>
+</footer>
+
+<dialog id="st-obs">
+  <h3>ObscuXRa</h3>
+  <h4>FİKİR NEREDEN ÇIKTI</h4><p>Mefruk izleyecek dizi ararken aradığını bulamıyordu. Aynı sorunu yaşayan başkaları da olduğunu düşünüp kendi izlediklerini onlara ulaştırmak istedi.</p>
+  <h4>NASIL ÇALIŞIYOR</h4><p>Her dizi izlenerek arşive eklenir. Türlere göre gezinebilir, arama yapabilir ya da rastgele öneri alabilirsin.</p>
+  <h4>SIRADA NE VAR</h4><p>Arşiv yeni diziler ve animelerle büyümeye devam ediyor.</p>
+  <form method="dialog"><button class="btn">Kapat</button></form>
+</dialog>
+<dialog id="st-gen">
+  <h3>G-ENGINE</h3>
+  <h4>AMACI</h4><p>Donanım arayışını hızlandırmak.</p>
+  <h4>NASIL ÇALIŞIYOR</h4><p>Ürün linkini ya da model adını girersin, seçili mağazalarda arama sayfaları otomatik açılır.</p>
+  <h4>ŞU ANKİ SÜRÜM</h4><p>v1.0 yayında. Geliştirme sürüyor.</p>
+  <form method="dialog"><button class="btn">Kapat</button></form>
+</dialog>
+
+<script>
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// açılış
+const intro = document.getElementById("intro"), template = intro.innerHTML;
+function split(){ intro.querySelectorAll(".n").forEach(n=>{
+  const d = parseFloat(n.style.animationDelay);
+  n.innerHTML = "<span>"+[...n.textContent].map((c,i)=>`<i style="animation-delay:${d+i*.035}s">${c}</i>`).join("")+"</span>";
+});}
+split();
+intro.onclick = ()=>intro.hidden = true;
+intro.addEventListener("animationend", e=>{ if(e.target===intro) intro.hidden = true; });
+document.getElementById("replay").onclick = ()=>{
+  intro.innerHTML = template; split();
+  intro.style.animation = "none"; intro.hidden = false; void intro.offsetWidth; intro.style.animation = "";
+};
+
+// parçacık logo
+const cv = document.getElementById("xr"), cx = cv.getContext("2d");
+let dots = [], size = 0, mouse = {x:-999,y:-999};
+function build(){
+  const w = cv.clientWidth, r = Math.min(devicePixelRatio||1, 2);
+  if(!w || w===size) return; size = w;
+  cv.width = cv.height = w*r; cx.setTransform(r,0,0,r,0,0);
+  const o = document.createElement("canvas"); o.width = o.height = w;
+  const g = o.getContext("2d");
+  g.font = `900 ${w*.5}px Unbounded, "Arial Black", sans-serif`;
+  g.textAlign = "center"; g.textBaseline = "middle";
+  const tw = g.measureText("XR").width;
+  if(tw > w*.9) g.font = `900 ${w*.5*w*.9/tw}px Unbounded, "Arial Black", sans-serif`;
+  g.fillText("XR", w/2, w/2);
+  const px = g.getImageData(0,0,w,w).data, step = Math.max(5, Math.round(w/75));
+  dots = [];
+  for(let y=0;y<w;y+=step) for(let x=0;x<w;x+=step)
+    if(px[(y*w+x)*4+3] > 128) dots.push({hx:x,hy:y,x:calm?x:Math.random()*w,y:calm?y:Math.random()*w,vx:0,vy:0,red:Math.random()<.7,s:step*.3});
+  draw(0);
+}
+function draw(t){
+  cx.clearRect(0,0,size,size);
+  for(const d of dots){
+    if(!calm){
+      const dx=d.x-mouse.x, dy=d.y-mouse.y, q=Math.hypot(dx,dy);
+      if(q<70 && q>0){ d.vx+=dx/q*(70-q)*.06; d.vy+=dy/q*(70-q)*.06; }
+      d.vx+=(d.hx + Math.sin(t/700+d.hy/30)*2 - d.x)*.02; d.vy+=(d.hy-d.y)*.02;
+      d.vx*=.86; d.vy*=.86; d.x+=d.vx; d.y+=d.vy;
+    }
+    cx.fillStyle = d.red ? "#ff2e43" : "#f4f2f3";
+    cx.beginPath(); cx.arc(d.x,d.y,d.s,0,7); cx.fill();
+  }
+}
+function loop(t){ draw(t); requestAnimationFrame(loop); }
+cv.onpointermove = e=>{const b=cv.getBoundingClientRect(); mouse={x:e.clientX-b.left,y:e.clientY-b.top};};
+cv.onpointerleave = ()=>mouse={x:-999,y:-999};
+build(); addEventListener("resize", build);
+if(document.fonts) document.fonts.load('800 100px Unbounded').then(()=>{size=0;build();}).catch(()=>{});
+if(!calm) requestAnimationFrame(loop);
+
+// ekran eğimi
+document.querySelectorAll(".card").forEach(c=>{
+  const s=c.querySelector(".screen");
+  c.onpointermove = e=>{ if(calm||e.pointerType!=="mouse") return; const b=c.getBoundingClientRect();
+    s.style.setProperty("--ry",((e.clientX-b.left)/b.width-.5)*16+"deg");
+    s.style.setProperty("--rx",(.5-(e.clientY-b.top)/b.height)*10+"deg"); };
+  c.onpointerleave = ()=>{ s.style.removeProperty("--rx"); s.style.removeProperty("--ry"); };
+});
+
+// sayaçlar
+if(!calm && "IntersectionObserver" in window){
+  const io = new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting) return; io.unobserve(e.target);
+    const n=+e.target.dataset.n; let start;
+    requestAnimationFrame(function f(t){ start??=t; const k=Math.max(0,Math.min(1,(t-start)/900)); e.target.textContent=Math.round(n*k); if(k<1) requestAnimationFrame(f); });
+  }));
+  document.querySelectorAll("[data-n]").forEach(x=>io.observe(x));
+}
+
+// fikir reaktörü
+const tur=["Bir web oyunu","Bir mini araç","Bir keşif sitesi","Bir sıralama tablosu","Bir bilgi yarışması"];
+const konu=["az bilinen diziler","bilgisayar parçaları","anime karakterleri","arkadaş grubu kararları","retro oyunlar","unutulmuş filmler"];
+const sart=["tek tuşla oynanıyor","her gün yeni bir soru soruyor","arkadaşını davet edip yarışıyorsun","sonuçları paylaşılabilir kart oluyor","60 saniyede bitiyor"];
+const pick=a=>a[Math.random()*a.length|0];
+const tur2=["A web game","A mini tool","A discovery site","A leaderboard","A quiz"];
+const konu2=["little-known series","PC parts","anime characters","group decisions","retro games","forgotten films"];
+const sart2=["played with one button","asking a new question daily","where you challenge a friend","with shareable result cards","done in 60 seconds"];
+let timer;
+document.getElementById("go").onclick = ()=>{
+  const out=document.getElementById("idea"); let i=0; clearInterval(timer);
+  const gen=()=>out.textContent = en ? `${pick(tur2)} about ${pick(konu2)}, ${pick(sart2)}.` : `${pick(tur)}: konu ${pick(konu)}, ${pick(sart)}.`;
+  if(calm) return gen();
+  timer=setInterval(()=>{ gen(); if(++i>12) clearInterval(timer); },70);
+};
+
+// proje hikâyeleri
+document.querySelectorAll("[data-story]").forEach(b=>b.onclick=()=>document.getElementById("st-"+b.dataset.story).showModal());
+
+// dil
+const EN = {"OBSCUXRA ✦ G-ENGINE ✦ WEB OYUNLARI ✦ DENEYLER ✦ YENİ FİKİRLER ✦": "OBSCUXRA ✦ G-ENGINE ✦ WEB GAMES ✦ EXPERIMENTS ✦ NEW IDEAS ✦", "geçmek için dokun": "tap to skip", "ÜRÜNLER": "PRODUCTS", "SÜREÇ": "PROCESS", "YOL HARİTASI": "ROADMAP", "FİKİR KUTUSU": "IDEA BOX", "EKİP": "TEAM", "BAĞIMSIZ FİKİR LABORATUVARI": "INDEPENDENT IDEA LAB", "Hayal et.": "Imagine.", "Dene.": "Try.", "Yayınla.": "Ship.", "XR Lab Dynamics; web platformları, dijital araçlar ve oyunlar tasarlayıp geliştiren bağımsız bir teknoloji laboratuvarıdır.": "XR Lab Dynamics is an independent technology lab that designs and builds web platforms, digital tools and games.", "Ürünleri keşfet": "Explore products", "Ekiple tanış": "Meet the team", "YAYINDA": "LIVE", "Laboratuvardan çıkanlar": "Out of the lab", "01 / KEŞİF ARŞİVİ": "01 / DISCOVERY ARCHIVE", "“İzleyecek iyi bir şey bulamıyorum” diyenler için. Popüler listelerin gözden kaçırdığı, her biri izlenerek seçilmiş diziler.": "For anyone who says “I can't find anything good to watch”. Series the popular lists miss, each one watched before it was picked.", "Rastgele öneri": "Random pick", "Topluluk": "Community", "ObscuXRa'yı aç ↗": "Open ObscuXRa ↗", "Proje hikâyesi": "Project story", "Bana Bir Şey Öner": "Suggest Something", "02 / DONANIM ARAMA": "02 / HARDWARE SEARCH", "Ürün linkini ya da model adını ver, seçili mağazalarda arama sayfaları otomatik açılsın.": "Give it a product link or model name and search pages open automatically in selected stores.", "Link analizi": "Link analysis", "Model ile arama": "Model search", "G-ENGINE'i aç ↗": "Open G-ENGINE ↗", "Motoru Çalıştır": "Run Engine", "Mağaza 1": "Store 1", "Mağaza 2": "Store 2", "aranıyor": "searching", "NASIL ÇALIŞIYORUZ": "HOW WE WORK", "Fikirden yayına": "From idea to launch", "Fikir": "Idea", "Prototip": "Prototype", "Yayın": "Launch", "Gerçek bir ihtiyaç ya da merakla başlarız.": "We start with a real need or curiosity.", "Fikri hızlıca çalışan bir ilk sürüme çeviririz.": "We quickly turn it into a working first version.", "Deneriz, tepkileri toplar, düzeltiriz.": "We try it, gather reactions and fix it.", "Ürünü açar, geliştirmeye devam ederiz.": "We launch it and keep improving.", "Sırada ne var": "What's next", "● YAYINDA": "● LIVE", "◐ GELİŞTİRİLİYOR": "◐ IN PROGRESS", "○ PLANLANIYOR": "○ PLANNED", "Dizi ve anime keşif arşivi.": "Series and anime discovery archive.", "Donanım arama motoru.": "Hardware search engine.", "Laboratuvarın kurumsal web sitesi.": "The lab's company website.", "Sahne Avcısı": "Scene Hunter", "Bütçe Arenası": "Budget Arena", "Karar Çarkı": "Decision Wheel", "İpuçlarından dizi tahmin etme oyunu.": "Guess the series from clues.", "Verilen bütçeyle bilgisayar toplama oyunu.": "Build a PC within a budget.", "Arkadaş grupları için ortak oylama aracı.": "A shared voting tool for friend groups.", "FİKİR REAKTÖRÜ": "IDEA REACTOR", "Sıradaki projeyi şans seçsin": "Let chance pick the next project", "Düğmeye bas, reaktör yeni bir fikir üretsin.": "Press the button for a new idea.", "Reaktörü çalıştır": "Run the reactor", "Bir fikrin mi var?": "Got an idea?", "Görmek istediğin bir siteyi, aracı ya da oyunu bize yaz.": "Tell us about a site, tool or game you'd like to see.", "Adın (isteğe bağlı)": "Your name (optional)", "Fikrin": "Your idea", "Gönder": "Send", "KURUCULAR": "FOUNDERS", "Yönetim ekibi": "Leadership team", "Kurucu Ortak · İçerik ve Ürün. ObscuXRa platformunun içerik seçkisini ve kullanıcı deneyimini yönetir.": "Co-founder · Content and Product. Leads content selection and user experience for ObscuXRa.", "Kurucu Ortak · Yazılım Geliştirme. G-ENGINE arama motorunun teknik altyapısını ve geliştirmesini yürütür.": "Co-founder · Software Development. Runs the engineering behind the G-ENGINE search engine.", "Kurucu Ortak · Test ve Operasyon. Projelerin deneme süreçlerini, düzenlemelerini ve geri bildirim yönetimini üstlenir.": "Co-founder · Testing and Operations. Handles project trials, revisions and feedback.", "LAB GÜNLÜĞÜ": "LAB LOG", "Son gelişmeler": "Latest updates", "Mefruk, Clathrus ve Meiso XR Lab Dynamics çatısında buluştu.": "Mefruk, Clathrus and Meiso came together as XR Lab Dynamics.", "ObscuXRa ve G-ENGINE laboratuvarın ilk ürünleri oldu.": "ObscuXRa and G-ENGINE became the lab's first products.", "© 2026 XR Lab Dynamics · Bağımsız bir hobi projesidir.": "© 2026 XR Lab Dynamics · An independent hobby project.", "Açılışı tekrar izle": "Replay intro", "FİKİR NEREDEN ÇIKTI": "WHERE IT STARTED", "NASIL ÇALIŞIYOR": "HOW IT WORKS", "SIRADA NE VAR": "WHAT'S NEXT", "AMACI": "PURPOSE", "ŞU ANKİ SÜRÜM": "CURRENT VERSION", "Kapat": "Close", "Mefruk izleyecek dizi ararken aradığını bulamıyordu. Aynı sorunu yaşayan başkaları da olduğunu düşünüp kendi izlediklerini onlara ulaştırmak istedi.": "Mefruk couldn't find what to watch. Figuring others had the same problem, he set out to share what he had watched.", "Her dizi izlenerek arşive eklenir. Türlere göre gezinebilir, arama yapabilir ya da rastgele öneri alabilirsin.": "Every series is watched before it is added. Browse by genre, search, or get a random pick.", "Arşiv yeni diziler ve animelerle büyümeye devam ediyor.": "The archive keeps growing with new series and anime.", "Donanım arayışını hızlandırmak.": "To speed up the hunt for hardware.", "Ürün linkini ya da model adını girersin, seçili mağazalarda arama sayfaları otomatik açılır.": "Enter a product link or model name and search pages open in selected stores.", "v1.0 yayında. Geliştirme sürüyor.": "v1.0 is live. Development continues."};
+let en = false;
+const nodes = [];
+const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+while(walker.nextNode()){ const n=walker.currentNode, k=n.nodeValue.trim(); if(EN[k]) nodes.push([n,n.nodeValue,n.nodeValue.replace(k,EN[k])]); }
+const say = (tr,eng)=> en ? eng : tr;
+function setLang(v){
+  en = v; nodes.forEach(([n,tr,eng])=>n.nodeValue = v?eng:tr);
+  document.documentElement.lang = v?"en":"tr";
+  const b=document.getElementById("lang"); b.textContent = v?"TR":"EN"; b.lang = v?"tr":"en";
+  document.getElementById("res").textContent = "";
+  try{ localStorage.setItem("dil", v?"en":"tr"); }catch(e){}
+}
+document.getElementById("lang").onclick = ()=>setLang(!en);
+
+// fikir kutusu (Netlify Forms)
+document.getElementById("form").onsubmit = async e=>{
+  e.preventDefault();
+  const f=e.target, out=document.getElementById("res");
+  if(location.protocol==="file:" || /claude|anthropic/.test(location.hostname)){
+    out.textContent = say("Bu bir önizleme, fikir gönderilmedi. Form yayındaki sitede çalışır.","This is a preview, nothing was sent. The form works on the published site."); return;
+  }
+  try{
+    const res = await fetch("/", {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:new URLSearchParams(new FormData(f)).toString()});
+    if(!res.ok) throw 0;
+    f.reset(); out.textContent = say("Fikrin bize ulaştı, teşekkürler.","We got your idea, thank you.");
+  }catch(err){ out.textContent = say("Gönderilemedi. Biraz sonra tekrar dene.","Couldn't send. Please try again shortly."); }
+};
+try{ if(localStorage.getItem("dil")==="en") setLang(true); }catch(e){}
+</script>
