@@ -126,6 +126,17 @@ form .btn{align-self:flex-start}
 @media (max-width:860px){.flow{grid-template-columns:1fr}}
 </style>
 
+<style>
+/* oyun bölümü (ek) */
+.game-art{display:block;width:100%;height:auto;border-radius:10px}
+.game-art .bird{animation:float 1.8s ease-in-out infinite alternate}
+#oyun-dlg{width:min(560px,calc(100% - 16px));height:calc(100dvh - 24px);max-height:960px;padding:0;overflow:hidden}
+#oyun-dlg[open]{display:flex;flex-direction:column}
+.game-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px 10px 18px;border-bottom:1px solid var(--line);font:500 12px var(--mono);color:var(--mut)}
+#oyun-dlg .game-bar .btn{margin:0;padding:8px 18px}
+#oyun-frame{flex:1;width:100%;border:0;background:var(--bg)}
+@media (prefers-reduced-motion:reduce){.game-art .bird{animation:none}}
+</style>
 <div id="intro">
   <div class="n" style="animation-delay:.15s">Mefruk</div>
   <div class="n" style="animation-delay:.9s">Clathrus</div>
@@ -137,7 +148,7 @@ form .btn{align-self:flex-start}
 
 <header><div class="wrap">
   <div class="logo">XR <b>LAB</b> DYNAMICS</div>
-  <nav><a href="#urunler">ÜRÜNLER</a><a href="#surec">SÜREÇ</a><a href="#lab">YOL HARİTASI</a><a href="#fikir">FİKİR KUTUSU</a><a href="#ekip">EKİP</a><button id="lang" type="button" lang="en">EN</button></nav>
+  <nav><a href="#urunler">ÜRÜNLER</a><a href="#oyunlar">OYUNLAR</a><a href="#surec">SÜREÇ</a><a href="#lab">YOL HARİTASI</a><a href="#fikir">FİKİR KUTUSU</a><a href="#ekip">EKİP</a><button id="lang" type="button" lang="en">EN</button></nav>
 </div></header>
 
 <main class="wrap">
@@ -187,6 +198,35 @@ form .btn{align-self:flex-start}
         <div class="run">Motoru Çalıştır</div>
         <div class="hit"><span>Mağaza 1</span><b>aranıyor</b></div>
         <div class="hit"><span>Mağaza 2</span><b>aranıyor</b></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="s" id="oyunlar">
+  <span class="eye">OYUN ODASI</span>
+  <h2>Laboratuvarda oyna</h2>
+  <div class="stack">
+    <article class="card">
+      <div>
+        <span class="eye">OYUN 01 / SİNYAL KOŞUSU</span>
+        <h3>Wifi Kuşu</h3>
+        <p>Sinyali baz istasyonundan az çeken modeme ulaştır. Yolda 999 duvar var, sinyalin de zamanla zayıflıyor.</p>
+        <div class="pills"><span>999 duvar</span><span>Kalkan</span><span>Kostüm mağazası</span></div>
+        <div class="btns"><button class="btn red" id="oyna" type="button">Oyunu oyna</button></div>
+      </div>
+      <div class="screen" aria-hidden="true">
+        <div class="cap"><span>Wifi Kuşu</span><span>999</span></div>
+        <svg class="game-art" viewBox="0 0 320 200">
+          <rect width="320" height="200" fill="#08080a"/>
+          <g fill="#1d1d24"><path d="M56 0h44v62H56zM56 142h44v58H56zM226 0h44v98h-44zM226 176h44v24h-44z"/></g>
+          <g fill="#ff2e43"><path d="M52 62h52v8H52zM52 134h52v8H52zM222 98h52v8h-52zM222 168h52v8h-52z"/></g>
+          <g class="bird" fill="none" stroke="#ff2e43" stroke-width="6" stroke-linecap="round">
+            <path d="M145 100a24 24 0 0 1 34 0M153 108a13 13 0 0 1 18 0M137 92a35 35 0 0 1 50 0"/><circle cx="162" cy="117" r="2"/>
+          </g>
+          <circle cx="248" cy="137" r="9" fill="#ffd54a"/>
+        </svg>
+        <div class="run">Uçmaya Başla</div>
       </div>
     </article>
   </div>
@@ -273,6 +313,397 @@ form .btn{align-self:flex-start}
   <h4>ŞU ANKİ SÜRÜM</h4><p>v1.0 yayında. Geliştirme sürüyor.</p>
   <form method="dialog"><button class="btn">Kapat</button></form>
 </dialog>
+
+<dialog id="oyun-dlg" aria-label="Wifi Kuşu">
+  <div class="game-bar"><span>XR LAB / WIFI KUŞU</span><form method="dialog" style="margin:0"><button class="btn">Kapat</button></form></div>
+  <iframe id="oyun-frame" title="Wifi Kuşu"></iframe>
+</dialog>
+<template id="oyun-kaynak">
+<title>Wifi Kuşu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;500;700&display=swap">
+<style>
+/* Tek tema: gece şehri. Tam ekran tuval + ortada panel. */
+:root{--sky:#08080a;--panel:#121216;--fg:#f4f2f3;--dim:#a09da6;--signal:#ff2e43;--warn:#f4f2f3;color-scheme:dark}
+html,body{height:100%}
+body{background:var(--sky);color:var(--fg);font-family:Manrope,system-ui,sans-serif;overflow:hidden;
+ padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-sizing:border-box}
+#wrap{position:relative;height:100%;padding-block:8px;box-sizing:border-box}
+[hidden]{display:none!important}
+canvas{outline:none;display:block;width:100%;height:100%;border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none}
+#panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(320px,calc(100% - 32px));
+ background:var(--panel);border:1px solid #2a2a32;border-radius:22px;padding:20px;text-align:center;box-sizing:border-box}
+h1{margin:0 0 10px;font:800 22px Unbounded,'Arial Black',system-ui,sans-serif}
+p{margin:0 0 14px;color:var(--dim);font-size:15px;line-height:1.45}
+button{display:block;width:100%;margin-top:8px;padding:12px;font:700 14px Manrope,system-ui,sans-serif;border-radius:99px;cursor:pointer;border:1px solid #c4142a;background:#c4142a;color:#fff}
+button.alt{background:transparent;color:var(--fg);border-color:#2a2a32}
+#panel{max-height:calc(100% - 24px);overflow-y:auto}
+h2{margin:12px 0 6px;font-size:14px;color:var(--dim);text-align:left}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.grid button{margin:0;padding:6px 2px;background:transparent;color:var(--fg);border-color:#2a2a32;font-size:12px}
+.grid button.on{border-color:var(--signal);background:#2a1015}
+.grid button:disabled{opacity:.5;cursor:default}
+.grid canvas{width:56px;height:54px;margin:0 auto;border-radius:0}
+.grid span{display:block}
+button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+</style>
+<div id="wrap">
+  <canvas id="c" aria-label="Wifi Kuşu oyun alanı"></canvas>
+  <div id="panel"><h1 id="t"></h1><p id="d"></p><div id="shop" hidden></div><button id="b1"></button><button id="b2" class="alt"></button><button id="b3" class="alt"></button></div>
+</div>
+<script>
+const EN=document.documentElement.lang==='en', T=(tr,en)=>EN?en:tr;
+const NAMES={turkuaz:'Teal',turuncu:'Orange',pembe:'Pink',mor:'Purple',altin:'Gold',kirmizi:'Red',mavi:'Blue',yesil:'Green',beyaz:'White',gokkusagi:'Rainbow',klasik:'Classic',piksel:'Pixel',cubuk:'Bars',kanatli:'Winged',modem:'Mini Modem',uydu:'Satellite',roket:'Rocket',yok:'Plain',gozluk:'Sunglasses',sapka:'Top Hat',kulaklik:'Headphones',parti:'Party Hat',tac:'Crown',izyok:'No Trail',veri:'0-1 Packets',yildiz:'Stardust',kalpiz:'Hearts',serit:'Rainbow Trail'};
+const GOAL=999, H=640, GROUND=56, SPACING=265, WW=66, R=14;
+const cv=document.getElementById('c'), g=cv.getContext('2d');
+const $=id=>document.getElementById(id);
+const load=k=>{try{return +localStorage.getItem(k)||0}catch(e){return 0}};
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let W=420, scale=1, state='menu', score=0, best=load('wk_best'), cp=load('wk_cp');
+const MAXHP=5, DECAY=10, HEART=15, SHIELD=0.035; // DECAY: saniye
+const str=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
+const COLORS=[['turkuaz','Turkuaz','#3ee8c4',0],['turuncu','Turuncu','#ff9a3d',25],['pembe','Pembe','#ff6fb5',50],['mor','Mor','#b08cff',80],['altin','Altın','#ffd54a',150],['kirmizi','Kırmızı','#ff2e43',0],['mavi','Mavi','#4da3ff',40],['yesil','Yeşil','#7ee05a',60],['beyaz','Beyaz','#f4f7ff',100],['gokkusagi','Gökkuşağı',null,300]];
+const MODELS=[['klasik','Klasik',0],['piksel','Piksel',60],['cubuk','Çubuk',100],['kanatli','Kanatlı',180],['modem','Mini Modem',250],['uydu','Uydu',200],['roket','Roket',320]];
+const ACCS=[['yok','Sade',0],['gozluk','Güneş Gözlüğü',40],['sapka','Silindir Şapka',90],['kulaklik','Kulaklık',120],['parti','Parti Şapkası',70],['tac','Taç',350]];
+const TRAILS=[['izyok','İzsiz',0],['veri','0-1 Paketleri',80],['yildiz','Yıldız Tozu',140],['kalpiz','Kalpler',180],['serit','Gökkuşağı İz',260]];
+let acc=str('wk_acc','yok'), trail=str('wk_trail','izyok'), shield=false, decayT=0, path=[], pathT=0;
+let coins=load('wk_coins'), own=str('wk_own','turkuaz,klasik').split(','), color=str('wk_color','kirmizi'), model=str('wk_model','klasik');
+let hp=MAXHP, inv=0, note='', noteT=0;
+const say=t=>{note=t;noteT=1.4};
+let bird={y:H/2,v:0}, walls=[], dist=0, next=1, lastGap=H/2, modem=null, time=0, deadAt=0;
+
+function resize(){
+  const r=cv.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,2);
+  cv.width=r.width*d; cv.height=r.height*d;
+  scale=Math.min(cv.height/H, cv.width/360); W=cv.width/scale;
+}
+new ResizeObserver(resize).observe(cv); resize();
+const bx=()=>Math.min(W*0.28,220);
+const gapFor=n=>Math.max(152,200-n*0.12);
+const speedFor=n=>Math.min(245,180+n*0.14);
+
+function addWall(x){
+  const gap=gapFor(next), min=60+gap/2, max=H-GROUND-60-gap/2;
+  lastGap=Math.max(min,Math.min(max,lastGap+(Math.random()*300-150)));
+  const item={type:next%HEART===7?'heart':Math.random()<SHIELD?'shield':'coin',dy:Math.random()*60-30,taken:false};
+  walls.push({x,n:next,y:lastGap,gap,item,passed:false}); next++;
+}
+function start(from){
+  score=from; next=from+1; walls=[]; dist=0; modem=null; lastGap=H/2;
+  bird={y:H/2,v:0}; hp=MAXHP; inv=0; noteT=0; shield=false; decayT=0; path=[]; state='ready'; $('panel').hidden=true; cv.focus();
+}
+function show(title,desc,a,fa,b,fb){
+  $('t').textContent=title; $('d').textContent=desc;
+  $('b1').textContent=a; $('b1').onclick=fa;
+  $('b2').hidden=!b; if(b){$('b2').textContent=b; $('b2').onclick=fb}
+  $('shop').hidden=true; $('b3').hidden=false; $('b3').onclick=()=>shop(()=>show(title,desc,a,fa,b,fb));
+  $('panel').hidden=false;
+}
+function shop(back){
+  $('t').textContent=T('Mağaza','Shop'); $('d').textContent=coins+T(' coin. Coin toplamak için duvarların arasından geç.',' coins. Collect them in the gaps between walls.');
+  const box=$('shop'); box.textContent='';
+  const section=(title,list,kind)=>{
+    const h=document.createElement('h2'); h.textContent=title;
+    const grid=document.createElement('div'); grid.className='grid';
+    const current={color,model,acc,trail}[kind];
+    for(const it of list){
+      const id=it[0], price=it[it.length-1], has=!price||own.includes(id), on=current===id;
+      const btn=document.createElement('button'), pv=document.createElement('canvas');
+      pv.width=112; pv.height=108;
+      const c=pv.getContext('2d'); c.translate(56,66); c.scale(1.6,1.6);
+      if(kind==='trail'){ for(let i=2;i>=0;i--) spark(c,id,16-i*16,0,i,tint(color)); if(id==='izyok') icon(c,model,tint(color)) }
+      else { icon(c,kind==='model'?id:model,tint(kind==='color'?id:color)); if(kind==='acc') wear(c,id) }
+      const n=document.createElement('span'), st=document.createElement('span');
+      n.textContent=T(it[1],NAMES[id]); st.textContent=on?T('Seçili','Selected'):has?T('Kullan','Use'):price+' coin';
+      st.style.color=has?'var(--signal)':'var(--warn)';
+      btn.append(pv,n,st); if(on) btn.className='on'; btn.disabled=!has&&coins<price;
+      btn.onclick=()=>{
+        if(!has){coins-=price; own.push(id); save('wk_coins',coins); save('wk_own',own.join(','))}
+        if(kind==='color') color=id; else if(kind==='model') model=id; else if(kind==='acc') acc=id; else trail=id;
+        save('wk_'+kind,id);
+        const top=$('panel').scrollTop; shop(back); $('panel').scrollTop=top;
+      };
+      grid.append(btn);
+    }
+    box.append(h,grid);
+  };
+  section(T('Renk','Color'),COLORS,'color'); section(T('Model','Model'),MODELS,'model'); section(T('Aksesuar','Accessory'),ACCS,'acc'); section(T('İz','Trail'),TRAILS,'trail');
+  box.hidden=false; $('b1').textContent=T('Geri','Back'); $('b1').onclick=back; $('b2').hidden=true; $('b3').hidden=true;
+}
+function menu(){
+  state='menu';
+  show('Wifi Kuşu',T('Salondaki modem tek çubuk çekiyor. Sinyali baz istasyonundan ona ulaştır: yolda 999 duvar var. Sinyalin zamanla zayıflar, kalp alınca dolar. Çarparsan oyun biter; nadir çıkan kalkan seni bir kez kurtarır.','The living room router shows one bar. Carry the signal from the base station to it: 999 walls are in the way. Signal fades over time, hearts refill it. A crash ends the game; a rare shield saves you once.'),
+    cp?T(cp+'. duvardan devam et','Continue from wall '+cp):T('Oyna','Play'), ()=>start(cp),
+    cp?T('Baştan başla','Start over'):null, ()=>{cp=0;save('wk_cp',0);start(0)});
+}
+function die(lost){
+  state='dead'; deadAt=time;
+  show(lost?T('Sinyal bitti','Signal lost'):T('Bağlantı koptu','Connection dropped'),T(score+' duvar geçtin. Rekor: '+best+'. Coin: '+coins+'. Modeme '+(GOAL-score)+' duvar kaldı.','Walls passed: '+score+'. Best: '+best+'. Coins: '+coins+'. Walls left to the router: '+(GOAL-score)+'.'),
+    cp?T(cp+'. duvardan devam et','Continue from wall '+cp):T('Tekrar dene','Try again'), ()=>start(cp),
+    cp?T('Baştan başla','Start over'):null, ()=>{cp=0;save('wk_cp',0);start(0)});
+}
+function win(){
+  state='win'; cp=0; save('wk_cp',0);
+  show(T('Modem full çekiyor!','Full bars!'),T('999 duvarı aştın, sinyal eve ulaştı. Helal reis.','You cleared all 999 walls and the signal made it home.'),T('Bir daha oyna','Play again'),()=>start(0));
+}
+function flap(){
+  if(state==='ready') state='play';
+  if(state==='play' && score<GOAL) bird.v=-430;
+  if(state==='pause') state='play';
+}
+cv.addEventListener('pointerdown',e=>{e.preventDefault();flap()});
+addEventListener('keydown',e=>{
+  if(['Space','ArrowUp','KeyW'].includes(e.code) && $('panel').hidden){e.preventDefault(); if(!e.repeat) flap()}
+  if((e.code==='KeyP'||e.code==='Escape') && (state==='play'||state==='pause')) state=state==='play'?'pause':'play';
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play')state='pause'});
+
+function hurt(){
+  if(inv>0) return false;
+  if(shield){shield=false; inv=1.2; say(T('Kalkan kırıldı!','Shield broken!')); return false}
+  die(); return true;
+}
+function update(dt){
+  if(state!=='play') return;
+  inv=Math.max(0,inv-dt); noteT=Math.max(0,noteT-dt);
+  const sp=speedFor(score), x=bx();
+  dist+=sp*dt;
+  pathT+=dt; if(pathT>=0.05){pathT=0; path.unshift(bird.y); if(path.length>9) path.pop()}
+  if(score<GOAL && (decayT+=dt)>=DECAY){
+    decayT=0; hp--; say(T('Sinyal zayıflıyor','Signal fading'));
+    if(hp<=0) return die(true);
+  }
+  if(score<GOAL){
+    bird.v=Math.min(620,bird.v+1450*dt); bird.y+=bird.v*dt;
+    if(bird.y<R){bird.y=R;bird.v=0}
+  }
+  if(next<=GOAL){
+    const last=walls[walls.length-1];
+    if(!last) addWall(Math.max(W,x+320));
+    else if(last.x<W+10) addWall(last.x+SPACING);
+  }
+  for(const w of walls){
+    w.x-=sp*dt;
+    const it=w.item;
+    if(!it.taken && Math.hypot(w.x+WW/2-x,w.y+it.dy-bird.y)<R+13){
+      it.taken=true;
+      if(it.type==='heart'){hp=MAXHP;decayT=0;say(T('Sinyal full!','Full signal!'))} else if(it.type==='shield'){shield=true;say(T('Kalkan açık!','Shield on!'))} else {coins++;save('wk_coins',coins)}
+    }
+    if(!w.passed && w.x+WW<x-R){
+      w.passed=true; score=w.n;
+      if(score>best){best=score;save('wk_best',best)}
+      if(score%100===0){cp=score;save('wk_cp',cp)}
+      if(score===GOAL) modem={x:W+80};
+    }
+    if(score<GOAL && x+R>w.x && x-R<w.x+WW && (bird.y-R<w.y-w.gap/2 || bird.y+R>w.y+w.gap/2)){ if(hurt()) return; }
+  }
+  walls=walls.filter(w=>w.x>-WW-20);
+  if(modem){
+    modem.x-=sp*dt;
+    bird.y+=(H-GROUND-96-bird.y)*Math.min(1,dt*2); bird.v=0;
+    if(modem.x<=x) win();
+  } else if(bird.y+R>H-GROUND){ bird.y=H-GROUND-R; bird.v=-430; hurt(); }
+}
+
+function wifi(x,y,s,color,level){
+  g.save(); g.translate(x,y); g.scale(s,s); g.lineCap='round'; g.lineWidth=4.5;
+  for(let i=1;i<=3;i++){
+    g.strokeStyle=g.fillStyle=i<=level?color:'#4a4952';
+    g.beginPath(); g.arc(0,11,i*8,-Math.PI*0.75,-Math.PI*0.25); g.stroke();
+  }
+  g.fillStyle=color; g.beginPath(); g.arc(0,11,3.6,0,7); g.fill(); g.restore();
+}
+const tint=id=>(COLORS.find(c=>c[0]===id)||COLORS[0])[2]||`hsl(${(time*90)%360},90%,64%)`;
+function arcs(c,col){
+  c.lineCap='round'; c.lineWidth=4.5; c.strokeStyle=c.fillStyle=col;
+  for(let i=1;i<=3;i++){c.beginPath(); c.arc(0,11,i*8,-Math.PI*0.75,-Math.PI*0.25); c.stroke()}
+  c.beginPath(); c.arc(0,11,3.6,0,7); c.fill();
+}
+function icon(c,m,col){
+  c.save(); c.fillStyle=c.strokeStyle=col;
+  if(m==='piksel'){
+    for(const [px,py] of [[-3,-2],[-2,-3],[-1,-3],[0,-3],[1,-3],[2,-3],[3,-2],[-2,0],[-1,-1],[0,-1],[1,-1],[2,0],[0,2]])
+      c.fillRect(px*5-2.5,py*5,4.6,4.6);
+  } else if(m==='cubuk'){
+    for(let i=0;i<5;i++) c.fillRect(-17+i*7,8-i*5,5,6+i*5);
+  } else if(m==='kanatli'){
+    const f=Math.sin(time*14)*6;
+    c.fillStyle='#f4f2f3';
+    for(const d of [-1,1]){c.beginPath(); c.moveTo(d*7,8); c.quadraticCurveTo(d*26,-10+f,d*27,4+f); c.quadraticCurveTo(d*20,6+f,d*7,13); c.fill()}
+    arcs(c,col);
+  } else if(m==='uydu'){
+    c.lineWidth=3; c.beginPath(); c.arc(-2,-2,15,Math.PI*0.2,Math.PI*1.15); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(-6,5); c.lineTo(8,-9); c.moveTo(-5,11); c.lineTo(-10,18); c.lineTo(3,18); c.closePath(); c.stroke();
+    c.beginPath(); c.arc(9,-10,3.5,0,7); c.fill();
+  } else if(m==='roket'){
+    c.fillStyle='#ffb020'; c.beginPath(); c.moveTo(-14,-5); c.lineTo(-24-Math.sin(time*30)*4,0); c.lineTo(-14,5); c.fill();
+    c.fillStyle=col; c.beginPath(); c.moveTo(20,0); c.quadraticCurveTo(8,-12,-14,-7); c.lineTo(-14,7); c.quadraticCurveTo(8,12,20,0); c.fill();
+    c.beginPath(); c.moveTo(-6,-7); c.lineTo(-15,-15); c.lineTo(-14,-5); c.moveTo(-6,7); c.lineTo(-15,15); c.lineTo(-14,5); c.fill();
+    c.fillStyle='#08080a'; c.beginPath(); c.arc(4,0,4,0,7); c.fill();
+  } else if(m==='modem'){
+    c.lineWidth=3; c.lineCap='round'; c.beginPath(); c.moveTo(-10,4); c.lineTo(-14,-14); c.moveTo(10,4); c.lineTo(14,-14); c.stroke();
+    c.beginPath(); c.roundRect(-18,3,36,13,4); c.fill();
+    c.fillStyle='#08080a'; for(let i=0;i<3;i++) c.fillRect(-8+i*6,8,3,3);
+  } else arcs(c,col);
+  c.restore();
+}
+function wear(c,a){
+  c.save(); c.lineCap='round';
+  if(a==='gozluk'){
+    c.fillStyle='#05070f'; c.strokeStyle='#f4f2f3'; c.lineWidth=1.3;
+    for(const d of [-1,1]){c.beginPath(); c.roundRect(d*7-6,-4,12,8,3); c.fill(); c.stroke()}
+    c.beginPath(); c.moveTo(-1,-1); c.lineTo(1,-1); c.stroke();
+  } else if(a==='sapka'){
+    c.fillStyle='#05070f'; c.strokeStyle='#f4f2f3'; c.lineWidth=1.3;
+    c.beginPath(); c.rect(-8,-30,16,15); c.fill(); c.stroke(); c.fillRect(-13,-16,26,4); c.strokeRect(-13,-16,26,4);
+    c.fillStyle='#ff4d5e'; c.fillRect(-8,-21,16,4);
+  } else if(a==='kulaklik'){
+    c.strokeStyle='#dbe6ff'; c.lineWidth=3; c.beginPath(); c.arc(0,1,20,Math.PI,0); c.stroke();
+    c.fillStyle='#ff4d5e'; for(const d of [-1,1]){c.beginPath(); c.roundRect(d*20-4,-3,8,13,3); c.fill()}
+  } else if(a==='parti'){
+    c.fillStyle='#ff6fb5'; c.beginPath(); c.moveTo(-9,-14); c.lineTo(0,-33); c.lineTo(9,-14); c.fill();
+    c.fillStyle='#ffd54a'; c.beginPath(); c.arc(0,-33,3.5,0,7); c.fill(); c.fillRect(-6,-21,12,3);
+  } else if(a==='tac'){
+    c.fillStyle='#ffd54a'; c.strokeStyle='#a87400'; c.lineWidth=1.2; c.beginPath();
+    c.moveTo(-12,-14); c.lineTo(-13,-28); c.lineTo(-6,-21); c.lineTo(0,-31); c.lineTo(6,-21); c.lineTo(13,-28); c.lineTo(12,-14); c.closePath(); c.fill(); c.stroke();
+  }
+  c.restore();
+}
+function spark(c,t,x,y,i,col){
+  if(t==='izyok') return;
+  c.save(); c.globalAlpha=Math.max(.15,1-i*.11);
+  if(t==='veri'){c.fillStyle=col; c.font='700 11px monospace'; c.textAlign='center'; c.fillText((i+(time*8|0))%2,x,y+4)}
+  else if(t==='yildiz'){c.fillStyle='#ffe58a'; const r=5-i*.35, yy=y+Math.sin(i*2+time*9)*4; c.beginPath();
+    for(let k=0;k<8;k++){const a=k*Math.PI/4, d=k%2?r*.35:r; c.lineTo(x+Math.cos(a)*d,yy+Math.sin(a)*d)} c.fill()}
+  else if(t==='kalpiz'){c.translate(x,y); c.scale(.42,.42); c.fillStyle='#ff6fb5'; c.beginPath(); c.moveTo(0,11);
+    c.bezierCurveTo(-18,-1,-10,-15,0,-5); c.bezierCurveTo(10,-15,18,-1,0,11); c.fill()}
+  else ['#ff5a5f','#ff9a3d','#ffd54a','#7ee05a','#4da3ff','#b08cff'].forEach((h,k)=>{c.fillStyle=h; c.fillRect(x-7,y-9+k*3,14,3)});
+  c.restore();
+}
+function guard(x,y){
+  g.fillStyle='#8ff0ff'; g.strokeStyle='#eaffff'; g.lineWidth=2; g.beginPath(); g.moveTo(x,y-12); g.lineTo(x+11,y-7);
+  g.quadraticCurveTo(x+10,y+7,x,y+13); g.quadraticCurveTo(x-10,y+7,x-11,y-7); g.closePath(); g.fill(); g.stroke();
+}
+function coin(x,y){
+  const w=Math.abs(Math.cos(time*3))*6+3;
+  g.fillStyle='#ffd54a'; g.beginPath(); g.ellipse(x,y,w,10,0,0,7); g.fill();
+  g.fillStyle='#a87400'; g.fillRect(x-1.5,y-5,3,10);
+}
+function heart(x,y){
+  g.fillStyle='#ff4d6d'; g.beginPath(); g.moveTo(x,y+11);
+  g.bezierCurveTo(x-18,y-1,x-10,y-15,x,y-5); g.bezierCurveTo(x+10,y-15,x+18,y-1,x,y+11); g.fill();
+}
+function tower(x){
+  const base=H-GROUND, top=base-250;
+  g.strokeStyle='#a09da6'; g.lineWidth=3; g.beginPath();
+  g.moveTo(x-38,base); g.lineTo(x-7,top); g.lineTo(x+7,top); g.lineTo(x+38,base);
+  for(let i=0;i<6;i++){
+    const a=i/6,b=(i+1)/6, wa=38-31*a, wb=38-31*b, ya=base-250*a, yb=base-250*b;
+    g.moveTo(x-wa,ya); g.lineTo(x+wb,yb); g.moveTo(x+wa,ya); g.lineTo(x-wb,yb);
+  }
+  g.stroke();
+  g.fillStyle='#dbe6ff'; g.fillRect(x-17,top+4,8,30); g.fillRect(x+9,top+4,8,30);
+  g.fillStyle=Math.sin(time*4)>0?'#ff4d5e':'#7a2430'; g.beginPath(); g.arc(x,top-6,6,0,7); g.fill();
+  g.strokeStyle='#ff2e43'; g.lineWidth=2;
+  for(let i=0;i<3;i++){
+    const p=(time*0.6+i/3)%1; g.globalAlpha=1-p; g.beginPath(); g.arc(x,top-6,12+p*70,0,7); g.stroke();
+  }
+  g.globalAlpha=1;
+}
+function router(x){
+  const y=H-GROUND-60, on=state==='win';
+  g.fillStyle='#6b4a32'; g.fillRect(x-60,y+34,120,8); g.fillRect(x-50,y+42,8,18); g.fillRect(x+42,y+42,8,18);
+  g.strokeStyle='#c9d4ee'; g.lineWidth=5; g.lineCap='round'; g.beginPath();
+  g.moveTo(x-34,y+10); g.lineTo(x-44,y-34); g.moveTo(x+34,y+10); g.lineTo(x+44,y-34); g.stroke();
+  g.fillStyle='#e8eefc'; g.beginPath(); g.roundRect(x-48,y+6,96,28,7); g.fill();
+  for(let i=0;i<4;i++){
+    g.fillStyle=on?'#1fbf6b':(i===0&&Math.sin(time*6)>0?'#ff8a00':'#9aa6c4');
+    g.beginPath(); g.arc(x-24+i*16,y+20,3.5,0,7); g.fill();
+  }
+  wifi(x,y-62,1.5,on?'#3ee8c4':'#ffb020',on?3:1);
+}
+function wall(x,y,h){
+  if(h<=0) return;
+  g.fillStyle='#1d1d24'; g.fillRect(x,y,WW,h);
+  g.save(); g.beginPath(); g.rect(x,y,WW,h); g.clip();
+  g.fillStyle='#2f2f39';
+  for(let r=0,yy=y;yy<y+h;r++,yy+=18){
+    g.fillRect(x,yy,WW,2);
+    for(let xx=x+(r%2?11:33);xx<x+WW;xx+=44) g.fillRect(xx,yy,2,18);
+  }
+  g.restore();
+}
+function text(s,x,y,size,color,align='center'){
+  g.font=size>=30?`800 ${size-6}px Unbounded,'Arial Black',sans-serif`:`700 ${size}px Manrope,system-ui,sans-serif`; g.textAlign=align; g.textBaseline='middle';
+  g.lineWidth=4; g.lineJoin='round'; g.strokeStyle='#08080a'; g.strokeText(s,x,y); g.fillStyle=color; g.fillText(s,x,y);
+}
+function draw(){
+  g.setTransform(scale,0,0,scale,0,0);
+  const vh=cv.height/scale;
+  g.fillStyle='#08080a'; g.fillRect(0,0,W,vh);
+  g.translate(0,(vh-H)/2);
+  g.fillStyle='#6d6a73';
+  for(let i=0;i<50;i++) g.fillRect(((i*137-dist*0.04)%W+W)%W,(i*i*53+i*29)%380,2,2);
+  for(let i=-1;i<W/70+2;i++){
+    const off=(dist*0.25)%70, id=i+Math.floor(dist*0.25/70), h=80+((id*57%130)+130)%130, x=i*70-off;
+    g.fillStyle='#141419'; g.fillRect(x,H-GROUND-h,60,h);
+    g.fillStyle='#f5d77a';
+    for(let k=0;k<h/24-1;k++) if((id*7+k*3)%5===0) g.fillRect(x+12+((k+id)&1)*24,H-GROUND-h+12+k*24,9,9);
+  }
+  const x=bx(), tx=x-20-dist;
+  if(score===0 && tx>-90) tower(tx);
+  for(const w of walls){
+    const t=w.y-w.gap/2, b=w.y+w.gap/2;
+    wall(w.x,-(vh-H)/2,t+(vh-H)/2); wall(w.x,b,H-GROUND-b);
+    g.fillStyle='#ff2e43'; g.fillRect(w.x-4,t-10,WW+8,10); g.fillRect(w.x-4,b,WW+8,10);
+    if(!w.item.taken) ({heart,coin,shield:guard})[w.item.type](w.x+WW/2,w.y+w.item.dy);
+    if(w.n%100===0) text(w.n,w.x+WW/2,w.y-w.gap/2+16,20,'#ffb020');
+  }
+  if(modem) router(modem.x);
+  g.fillStyle='#121216'; g.fillRect(0,H-GROUND,W,vh);
+  g.fillStyle='#ff2e43'; g.fillRect(0,H-GROUND,W,3);
+
+  const by=state==='menu'?120+Math.sin(time*3)*6 : state==='ready'?H/2+Math.sin(time*5)*5 : bird.y;
+  if(state==='ready') bird.y=H/2;
+  if(state!=='menu') for(let i=path.length-1;i>=0;i--) spark(g,trail,x-24-i*12,path[i],i,tint(color));
+  if(shield){
+    const r=33+Math.sin(time*6)*2, halo=g.createRadialGradient(x,by,12,x,by,r);
+    halo.addColorStop(0,'rgba(143,240,255,0)'); halo.addColorStop(1,'rgba(143,240,255,.55)');
+    g.fillStyle=halo; g.strokeStyle='#bff6ff'; g.lineWidth=2.5; g.beginPath(); g.arc(x,by,r,0,7); g.fill(); g.stroke();
+  }
+  g.save(); g.translate(x,by); g.rotate(state==='play'?Math.max(-0.35,Math.min(0.5,bird.v/1100)):0);
+  g.fillStyle='rgba(255,46,67,.18)'; g.beginPath(); g.arc(0,0,23,0,7); g.fill();
+  if(inv>0&&Math.sin(time*30)>0) g.globalAlpha=.3;
+  icon(g,model,state==='dead'?'#6d6a73':tint(color)); wear(g,acc); g.restore();
+
+  g.setTransform(scale,0,0,scale,0,0);
+  if(state!=='menu'){
+    text(score+' / '+GOAL,W/2,52,34,'#f4f2f3');
+    const l=40, r=W-52, px=l+(r-l)*score/GOAL;
+    g.fillStyle='#2a2a32'; g.fillRect(l,88,r-l,5);
+    g.fillStyle='#ff2e43'; g.fillRect(l,88,px-l,5);
+    g.beginPath(); g.arc(px,90.5,7,0,7); g.fill();
+    g.strokeStyle='#dbe6ff'; g.lineWidth=2; g.beginPath(); g.moveTo(14,100); g.lineTo(22,78); g.lineTo(30,100); g.moveTo(18,90); g.lineTo(26,90); g.stroke();
+    wifi(W-26,87,0.75,'#ffb020',state==='win'?3:1);
+    text(T('Rekor ','Best ')+best,W/2,116,15,'#a09da6');
+    for(let i=0;i<MAXHP;i++){
+      g.fillStyle=i<hp?(hp<=2?'#ff2e43':'#f4f2f3'):'#2a2a32';
+      g.fillRect(16+i*11,120-i*3,8,7+i*3);
+    }
+    text(String(coins),W-16,117,18,'#ffd54a','right'); coin(W-30-g.measureText(String(coins)).width,117);
+    if(noteT>0) text(note,W/2,150,17,hp<=2?'#ffb020':'#f4f2f3');
+  }
+  if(state==='ready') text(T('Uçmak için dokun','Tap to fly'),W/2,vh/2+70,20,'#f4f2f3');
+  if(state==='pause') text(T('Durakladı · devam için dokun','Paused · tap to resume'),W/2,vh/2,19,'#ffb020');
+}
+let prev=performance.now(), lag=0;
+function loop(now){
+  lag+=Math.min(0.1,(now-prev)/1000); prev=now;
+  while(lag>=1/120){update(1/120); time+=1/120; lag-=1/120}
+  draw(); requestAnimationFrame(loop);
+}
+cv.tabIndex=0; $('b3').textContent=T('Mağaza','Shop'); menu(); requestAnimationFrame(loop);
+</script>
+</template>
 
 <script>
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -399,4 +830,19 @@ document.getElementById("form").onsubmit = async e=>{
   }catch(err){ out.textContent = say("Gönderilemedi. Biraz sonra tekrar dene.","Couldn't send. Please try again shortly."); }
 };
 try{ if(localStorage.getItem("dil")==="en") setLang(true); }catch(e){}
+</script>
+<script>
+// oyun bölümü (ek): pencereyi aç/kapat ve yeni metinlerin İngilizcesi
+(()=>{
+  const dlg=document.getElementById("oyun-dlg"), frame=document.getElementById("oyun-frame");
+  document.getElementById("oyna").onclick=()=>{
+    frame.srcdoc='<!doctype html><html lang="'+(en?"en":"tr")+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}</style>'+document.getElementById("oyun-kaynak").innerHTML;
+    frame.onload=()=>frame.contentWindow.focus();
+    dlg.showModal();
+  };
+  dlg.addEventListener("close",()=>{ frame.onload=null; frame.removeAttribute("srcdoc"); });
+  const ek={"OYUNLAR":"GAMES","OYUN ODASI":"GAME ROOM","Laboratuvarda oyna":"Play in the lab","OYUN 01 / SİNYAL KOŞUSU":"GAME 01 / SIGNAL RUN","Sinyali baz istasyonundan az çeken modeme ulaştır. Yolda 999 duvar var, sinyalin de zamanla zayıflıyor.":"Carry the signal from the base station to a weak router. 999 walls are in the way, and your signal fades over time.","999 duvar":"999 walls","Kalkan":"Shield","Kostüm mağazası":"Costume shop","Oyunu oyna":"Play the game","Uçmaya Başla":"Start Flying"};
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  while(w.nextNode()){ const n=w.currentNode, k=n.nodeValue.trim(); if(ek[k]){ const tr=n.parentNode&&nodes.find(x=>x[0]===n); if(!tr){ const eng=n.nodeValue.replace(k,ek[k]); nodes.push([n,n.nodeValue,eng]); if(en) n.nodeValue=eng; } } }
+})();
 </script>
