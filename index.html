@@ -162,6 +162,56 @@ form .btn{align-self:flex-start}
 @media not all and (min-width:860px) and (min-height:640px){#buyu-kart{position:relative}}
 @media (min-width:860px) and (min-height:640px){#oyunlar #buyu-kart{top:calc(env(safe-area-inset-top,0px) + 112px)}}
 </style>
+
+<style>
+/* PC toplama sihirbazı + kapsamlı çevre birimleri & ekipman admin paneli (ek) */
+.pcw-shell{margin-top:36px;background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,4vw,36px)}
+.pcw-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.pcw-nav{display:flex;gap:8px;margin:20px 0;flex-wrap:wrap}
+.pcw-nav button{flex:1 1 140px;background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--line);border-radius:12px;color:var(--mut);padding:10px 12px;text-align:left;font:500 12px var(--mono);cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.pcw-nav button:hover{color:var(--fg);border-color:var(--red)}
+.pcw-nav button[aria-current]{border-top-color:var(--red);border-color:var(--red);background:rgba(255,46,67,.14);color:var(--fg);font-weight:700}
+.pcw-box{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3.5vw,26px)}
+.pcw-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.pcw-opt{text-align:left;padding:15px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--fg);font:inherit;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.pcw-opt:hover{transform:translateY(-2px);border-color:var(--red)}
+.pcw-opt b{display:block;font-family:var(--head);font-size:.92rem;margin-bottom:4px}
+.pcw-opt span{color:var(--mut);font-size:.86rem;display:block}
+.pcw-opt[aria-pressed="true"]{border-color:var(--red);background:rgba(255,46,67,.14);box-shadow:inset 0 0 0 1px var(--red)}
+.pcw-big{font-family:var(--head);font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:800;font-variant-numeric:tabular-nums;margin-bottom:8px}
+.pcw-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}
+.pcw-btn{font:700 13px Manrope,system-ui,sans-serif;padding:11px 20px;border-radius:99px;border:1px solid var(--deep);background:var(--deep);color:#fff;cursor:pointer;transition:transform .2s,background .2s,border-color .2s}
+.pcw-btn:hover{transform:translateY(-2px);background:var(--red);border-color:var(--red)}
+.pcw-btn.sm{padding:8px 14px;font-size:12px}
+.pcw-btn.alt{background:transparent;color:var(--fg);border-color:var(--line)}
+.pcw-btn.alt:hover{border-color:var(--red);color:var(--red);background:transparent}
+.pcw-btn.warn{background:rgba(196,20,42,.22);color:#ff6b7a;border-color:var(--deep)}
+.pcw-btn.warn:hover{background:var(--deep);color:#fff}
+.pcw-part{display:grid;grid-template-columns:155px minmax(0,1fr) 130px;gap:8px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.pcw-part label{font-weight:700;font-size:.88rem;color:var(--fg)}
+.pcw-box select,.pcw-box input[type=number],.pcw-admin input,.pcw-admin textarea{width:100%;box-sizing:border-box;min-width:0;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:500 .9rem Manrope,system-ui,sans-serif}
+.pcw-box input[type=number],.pcw-admin input[type=number]{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.pcw-box input[type=range]{width:100%;accent-color:var(--red);cursor:pointer;margin-block:8px}
+.pcw-part a{grid-column:2;font:500 12px var(--mono);color:var(--red);text-decoration:none;justify-self:start}
+.pcw-part a:hover{text-decoration:underline}
+.pcw-msg{padding:12px 14px;border-radius:14px;margin-top:12px;font-size:.9rem;background:var(--panel);border:1px solid var(--line);color:var(--fg)}
+.pcw-msg.bad{background:rgba(196,20,42,.22);border-color:var(--deep);color:#ff6b7a}
+.pcw-admin{margin-bottom:20px;background:radial-gradient(circle at 90% 0,rgba(196,20,42,.22),transparent 55%),var(--bg);border:1px solid var(--red);border-radius:20px;padding:20px}
+.pcw-auth{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;background:var(--panel);padding:14px;border-radius:14px;border:1px solid var(--line)}
+.pcw-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.pcw-tab{background:var(--panel);border:1px solid var(--line);color:var(--mut);border-radius:99px;padding:7px 14px;font:500 12px var(--mono);cursor:pointer}
+.pcw-tab:hover{color:var(--fg);border-color:var(--red)}
+.pcw-tab[aria-selected="true"]{border-color:var(--red);background:var(--deep);color:#fff}
+.pcw-add{display:grid;grid-template-columns:minmax(0,1.2fr) 130px minmax(0,1.4fr) auto;gap:10px;align-items:end;background:var(--panel);padding:14px;border-radius:14px;border:1px solid var(--line);margin-bottom:14px}
+.pcw-list{display:flex;flex-direction:column;gap:8px}
+.pcw-item{display:grid;grid-template-columns:minmax(0,1.1fr) 120px minmax(0,1.3fr) auto;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+#pcw-dlg{width:min(900px,calc(100% - 16px));height:calc(100dvh - 24px);max-height:960px;padding:0;overflow:hidden}
+#pcw-dlg[open]{display:flex;flex-direction:column}
+#pcw-frame{flex:1;width:100%;border:0;background:var(--bg)}
+@media(max-width:760px){.pcw-add,.pcw-item{grid-template-columns:1fr}.pcw-auth{grid-template-columns:1fr}}
+@media(max-width:560px){.pcw-part{grid-template-columns:minmax(0,1fr) 115px}.pcw-part label{grid-column:1/-1}.pcw-part a{grid-column:1}}
+</style>
+
 <div id="intro">
   <div class="n" style="animation-delay:.15s">Mefruk</div>
   <div class="n" style="animation-delay:.9s">Clathrus</div>
@@ -173,7 +223,7 @@ form .btn{align-self:flex-start}
 
 <header><div class="wrap">
   <div class="logo">XR <b>LAB</b> DYNAMICS</div>
-  <nav><a href="#urunler">ÜRÜNLER</a><a href="#oyunlar">OYUNLAR</a><a href="#surec">SÜREÇ</a><a href="#lab">YOL HARİTASI</a><a href="#fikir">FİKİR KUTUSU</a><a href="#ekip">EKİP</a><button id="lang" type="button" lang="en">EN</button></nav>
+  <nav><a href="#urunler">ÜRÜNLER</a><a href="#oyunlar">OYUNLAR</a><a href="#sihirbaz">PC SİHİRBAZI</a><a href="#surec">SÜREÇ</a><a href="#lab">YOL HARİTASI</a><a href="#fikir">FİKİR KUTUSU</a><a href="#ekip">EKİP</a><button id="lang" type="button" lang="en">EN</button></nav>
 </div></header>
 
 <main class="wrap">
@@ -318,6 +368,94 @@ form .btn{align-self:flex-start}
   </div>
 </section>
 
+<section class="s" id="sihirbaz">
+  <span class="eye">DONANIM SİHİRBAZI & ŞİFRELİ ADMIN PANELİ</span>
+  <h2>PC toplama sihirbazı</h2>
+  <p class="sub">Bütçeni ve kullanım amacını seç, uyumlu kasa listesini gör; tüm çevre birimleri ve masaüstü ekipmanlarını şifreli admin panelinden isim, para ve link ile yönet.</p>
+  <div class="pcw-shell" id="pcw-app">
+    <div class="pcw-top">
+      <div>
+        <span class="eye" style="margin-bottom:4px">KASA + TAM EKİPMAN LİSTESİ</span>
+        <h3 style="font-size:1.35rem;font-weight:800;margin:0">Sistem & Ekipman Planlayıcı</h3>
+        <p class="mute" style="margin:4px 0 0">Fiyatlar 13 Aralık 2026 civarında derlendi. Bütçe kasa (kule) içindir; çevre birimleri ve ek ekipmanlar ayrıca eklenir.</p>
+      </div>
+      <div class="pcw-row" style="margin:0">
+        <button type="button" class="pcw-btn sm alt" id="pcw-toggle-admin" aria-expanded="false" aria-controls="pcw-admin">Admin Paneli</button>
+        <button type="button" class="pcw-btn sm alt" id="pcw-open-modal">Tam Ekran Pencere</button>
+      </div>
+    </div>
+
+    <div id="pcw-admin" class="pcw-admin" hidden>
+      <div class="pcw-top" style="padding-bottom:12px">
+        <div>
+          <span class="eye" style="margin-bottom:4px">ŞİFRELİ YÖNETİM</span>
+          <h3 style="font-size:1.1rem;font-weight:800;margin:0">Ürün & Ekipman Admin Paneli</h3>
+          <p class="mute" style="margin:4px 0 0">Admin girişi için şifre gerekir (varsayılan: <code>xr1234</code>).</p>
+        </div>
+        <div class="pcw-row" style="margin:0" id="pcw-lock-actions" hidden>
+          <button type="button" class="pcw-btn sm alt" id="pcw-export">JSON Kopyala / Göster</button>
+          <button type="button" class="pcw-btn sm warn" id="pcw-reset-peri">Varsayılana Dön</button>
+          <button type="button" class="pcw-btn sm alt" id="pcw-lock-btn">Kilitle</button>
+        </div>
+      </div>
+
+      <form id="pcw-auth-form" class="pcw-auth" style="margin-top:14px">
+        <div>
+          <label for="pcw-pass-input">Admin şifresi</label>
+          <input type="password" id="pcw-pass-input" placeholder="Şifreyi girin" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="pcw-btn sm">Giriş Yap</button>
+      </form>
+      <div id="pcw-auth-err" class="pcw-msg bad" hidden>Şifre hatalı. Tekrar deneyin.</div>
+
+      <div id="pcw-admin-body" hidden>
+        <div class="pcw-tabs" role="tablist" aria-label="Kategori seçimi">
+          <button type="button" class="pcw-tab" role="tab" data-cat="mon" aria-selected="true">Monitör</button>
+          <button type="button" class="pcw-tab" role="tab" data-cat="mouse" aria-selected="false">Mouse</button>
+          <button type="button" class="pcw-tab" role="tab" data-cat="kb" aria-selected="false">Klavye</button>
+          <button type="button" class="pcw-tab" role="tab" data-cat="headset" aria-selected="false">Kulaklık</button>
+          <button type="button" class="pcw-tab" role="tab" data-cat="pad" aria-selected="false">Mousepad</button>
+          <button type="button" class="pcw-tab" role="tab" data-cat="mic" aria-selected="false">Mikrofon</button>
+          <button type="button" class="pcw-tab" role="tab" data-cat="cam" aria-selected="false">Webcam</button>
+          <button type="button" class="pcw-tab" role="tab" data-cat="fan" aria-selected="false">Kasa Fanı / Soğutma</button>
+          <button type="button" class="pcw-tab" role="tab" data-cat="ups" aria-selected="false">UPS / Priz</button>
+          <button type="button" class="pcw-tab" role="tab" data-cat="arm" aria-selected="false">Monitör Kolu</button>
+        </div>
+
+        <form id="pcw-add-form" class="pcw-add" style="margin-top:0">
+          <div>
+            <label for="pcw-new-name">Ürün / Model İsmi</label>
+            <input type="text" id="pcw-new-name" placeholder="Örn: Wraith W1 Wireless" required>
+          </div>
+          <div>
+            <label for="pcw-new-price">Para (TL)</label>
+            <input type="number" id="pcw-new-price" min="0" step="1" placeholder="2499" required>
+          </div>
+          <div>
+            <label for="pcw-new-url">Ürün Linki</label>
+            <input type="url" id="pcw-new-url" placeholder="https://...">
+          </div>
+          <button type="submit" class="pcw-btn sm">Ekle</button>
+        </form>
+
+        <div id="pcw-admin-items" class="pcw-list"></div>
+        <div id="pcw-io" hidden style="margin-top:14px">
+          <label for="pcw-json" style="display:block;margin-bottom:6px">Çevre birimi ve ekipman verisi (JSON):</label>
+          <textarea id="pcw-json" rows="6"></textarea>
+          <div class="pcw-row" style="margin-top:8px">
+            <button type="button" class="pcw-btn sm" id="pcw-import">JSON'dan Yükle</button>
+            <button type="button" class="pcw-btn sm alt" id="pcw-close-io">Kapat</button>
+          </div>
+        </div>
+        <div id="pcw-admin-msg" class="pcw-msg" hidden></div>
+      </div>
+    </div>
+
+    <nav class="pcw-nav" id="pcw-nav"></nav>
+    <div class="pcw-box" id="pcw-view" aria-live="polite"></div>
+  </div>
+</section>
+
 <section class="s" id="surec">
   <span class="eye">NASIL ÇALIŞIYORUZ</span>
   <h2>Fikirden yayına</h2>
@@ -424,6 +562,11 @@ form .btn{align-self:flex-start}
   <form method="dialog"><button class="btn">Kapat</button></form>
 </dialog>
 
+<dialog id="pcw-dlg" aria-label="PC toplama sihirbazı">
+  <div class="game-bar"><span>XR LAB / PC TOPLAMA SİHİRBAZI</span><form method="dialog" style="margin:0"><button class="btn">Kapat</button></form></div>
+  <iframe id="pcw-frame" title="PC toplama sihirbazı penceresi"></iframe>
+</dialog>
+
 <dialog id="oyun-dlg" aria-label="Wifi Kuşu">
   <div class="game-bar"><span>XR LAB / WIFI KUŞU</span><form method="dialog" style="margin:0"><button class="btn">Kapat</button></form></div>
   <iframe id="oyun-frame" title="Wifi Kuşu"></iframe>
@@ -432,7 +575,6 @@ form .btn{align-self:flex-start}
 <title>Wifi Kuşu</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;500;700&display=swap">
 <style>
-/* Tek tema: gece şehri. Tam ekran tuval + ortada panel. */
 :root{--sky:#08080a;--panel:#121216;--fg:#f4f2f3;--dim:#a09da6;--signal:#ff2e43;--warn:#f4f2f3;color-scheme:dark}
 html,body{height:100%}
 body{background:var(--sky);color:var(--fg);font-family:Manrope,system-ui,sans-serif;overflow:hidden;
@@ -469,7 +611,7 @@ const $=id=>document.getElementById(id);
 const load=k=>{try{return +localStorage.getItem(k)||0}catch(e){return 0}};
 const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 let W=420, scale=1, state='menu', score=0, best=load('wk_best'), cp=load('wk_cp');
-const MAXHP=5, DECAY=10, HEART=15, SHIELD=0.035; // DECAY: saniye
+const MAXHP=5, DECAY=10, HEART=15, SHIELD=0.035;
 const str=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
 const COLORS=[['turkuaz','Turkuaz','#3ee8c4',0],['turuncu','Turuncu','#ff9a3d',25],['pembe','Pembe','#ff6fb5',50],['mor','Mor','#b08cff',80],['altin','Altın','#ffd54a',150],['kirmizi','Kırmızı','#ff2e43',0],['mavi','Mavi','#4da3ff',40],['yesil','Yeşil','#7ee05a',60],['beyaz','Beyaz','#f4f7ff',100],['gokkusagi','Gökkuşağı',null,300]];
 const MODELS=[['klasik','Klasik',0],['piksel','Piksel',60],['cubuk','Çubuk',100],['kanatli','Kanatlı',180],['modem','Mini Modem',250],['uydu','Uydu',200],['roket','Roket',320]];
@@ -881,16 +1023,6 @@ document.querySelectorAll(".card").forEach(c=>{
   c.onpointerleave = ()=>{ s.style.removeProperty("--rx"); s.style.removeProperty("--ry"); };
 });
 
-// sayaçlar
-if(!calm && "IntersectionObserver" in window){
-  const io = new IntersectionObserver(es=>es.forEach(e=>{
-    if(!e.isIntersecting) return; io.unobserve(e.target);
-    const n=+e.target.dataset.n; let start;
-    requestAnimationFrame(function f(t){ start??=t; const k=Math.max(0,Math.min(1,(t-start)/900)); e.target.textContent=Math.round(n*k); if(k<1) requestAnimationFrame(f); });
-  }));
-  document.querySelectorAll("[data-n]").forEach(x=>io.observe(x));
-}
-
 // fikir reaktörü
 const tur=["Bir web oyunu","Bir mini araç","Bir keşif sitesi","Bir sıralama tablosu","Bir bilgi yarışması"];
 const konu=["az bilinen diziler","bilgisayar parçaları","anime karakterleri","arkadaş grubu kararları","retro oyunlar","unutulmuş filmler"];
@@ -911,7 +1043,7 @@ document.getElementById("go").onclick = ()=>{
 document.querySelectorAll("[data-story]").forEach(b=>b.onclick=()=>document.getElementById("st-"+b.dataset.story).showModal());
 
 // dil
-const EN = {"OBSCUXRA ✦ G-ENGINE ✦ WEB OYUNLARI ✦ DENEYLER ✦ YENİ FİKİRLER ✦": "OBSCUXRA ✦ G-ENGINE ✦ WEB GAMES ✦ EXPERIMENTS ✦ NEW IDEAS ✦", "geçmek için dokun": "tap to skip", "ÜRÜNLER": "PRODUCTS", "SÜREÇ": "PROCESS", "YOL HARİTASI": "ROADMAP", "FİKİR KUTUSU": "IDEA BOX", "EKİP": "TEAM", "BAĞIMSIZ FİKİR LABORATUVARI": "INDEPENDENT IDEA LAB", "Hayal et.": "Imagine.", "Dene.": "Try.", "Yayınla.": "Ship.", "XR Lab Dynamics; web platformları, dijital araçlar ve oyunlar tasarlayıp geliştiren bağımsız bir teknoloji laboratuvarıdır.": "XR Lab Dynamics is an independent technology lab that designs and builds web platforms, digital tools and games.", "Ürünleri keşfet": "Explore products", "Ekiple tanış": "Meet the team", "YAYINDA": "LIVE", "Laboratuvardan çıkanlar": "Out of the lab", "01 / KEŞİF ARŞİVİ": "01 / DISCOVERY ARCHIVE", "“İzleyecek iyi bir şey bulamıyorum” diyenler için. Popüler listelerin gözden kaçırdığı, her biri izlenerek seçilmiş diziler.": "For anyone who says “I can't find anything good to watch”. Series the popular lists miss, each one watched before it was picked.", "Rastgele öneri": "Random pick", "Topluluk": "Community", "ObscuXRa'yı aç ↗": "Open ObscuXRa ↗", "Proje hikâyesi": "Project story", "Bana Bir Şey Öner": "Suggest Something", "02 / DONANIM ARAMA": "02 / HARDWARE SEARCH", "Ürün linkini ya da model adını ver, seçili mağazalarda arama sayfaları otomatik açılsın.": "Give it a product link or model name and search pages open automatically in selected stores.", "Link analizi": "Link analysis", "Model ile arama": "Model search", "G-ENGINE'i aç ↗": "Open G-ENGINE ↗", "Motoru Çalıştır": "Run Engine", "Mağaza 1": "Store 1", "Mağaza 2": "Store 2", "aranıyor": "searching", "NASIL ÇALIŞIYORUZ": "HOW WE WORK", "Fikirden yayına": "From idea to launch", "Fikir": "Idea", "Prototip": "Prototype", "Yayın": "Launch", "Gerçek bir ihtiyaç ya da merakla başlarız.": "We start with a real need or curiosity.", "Fikri hızlıca çalışan bir ilk sürüme çeviririz.": "We quickly turn it into a working first version.", "Deneriz, tepkileri toplar, düzeltiriz.": "We try it, gather reactions and fix it.", "Ürünü açar, geliştirmeye devam ederiz.": "We launch it and keep improving.", "Sırada ne var": "What's next", "● YAYINDA": "● LIVE", "◐ GELİŞTİRİLİYOR": "◐ IN PROGRESS", "○ PLANLANIYOR": "○ PLANNED", "Dizi ve anime keşif arşivi.": "Series and anime discovery archive.", "Donanım arama motoru.": "Hardware search engine.", "Laboratuvarın kurumsal web sitesi.": "The lab's company website.", "Sahne Avcısı": "Scene Hunter", "Bütçe Arenası": "Budget Arena", "Karar Çarkı": "Decision Wheel", "İpuçlarından dizi tahmin etme oyunu.": "Guess the series from clues.", "Verilen bütçeyle bilgisayar toplama oyunu.": "Build a PC within a budget.", "Arkadaş grupları için ortak oylama aracı.": "A shared voting tool for friend groups.", "FİKİR REAKTÖRÜ": "IDEA REACTOR", "Sıradaki projeyi şans seçsin": "Let chance pick the next project", "Düğmeye bas, reaktör yeni bir fikir üretsin.": "Press the button for a new idea.", "Reaktörü çalıştır": "Run the reactor", "Bir fikrin mi var?": "Got an idea?", "Görmek istediğin bir siteyi, aracı ya da oyunu bize yaz.": "Tell us about a site, tool or game you'd like to see.", "Adın (isteğe bağlı)": "Your name (optional)", "Fikrin": "Your idea", "Gönder": "Send", "KURUCULAR": "FOUNDERS", "Yönetim ekibi": "Leadership team", "Kurucu Ortak · İçerik ve Ürün. ObscuXRa platformunun içerik seçkisini ve kullanıcı deneyimini yönetir.": "Co-founder · Content and Product. Leads content selection and user experience for ObscuXRa.", "Kurucu Ortak · Yazılım Geliştirme. G-ENGINE arama motorunun teknik altyapısını ve geliştirmesini yürütür.": "Co-founder · Software Development. Runs the engineering behind the G-ENGINE search engine.", "Kurucu Ortak · Test ve Operasyon. Projelerin deneme süreçlerini, düzenlemelerini ve geri bildirim yönetimini üstlenir.": "Co-founder · Testing and Operations. Handles project trials, revisions and feedback.", "LAB GÜNLÜĞÜ": "LAB LOG", "Son gelişmeler": "Latest updates", "Mefruk, Clathrus ve Meiso XR Lab Dynamics çatısında buluştu.": "Mefruk, Clathrus and Meiso came together as XR Lab Dynamics.", "ObscuXRa ve G-ENGINE laboratuvarın ilk ürünleri oldu.": "ObscuXRa and G-ENGINE became the lab's first products.", "© 2026 XR Lab Dynamics · Bağımsız bir hobi projesidir.": "© 2026 XR Lab Dynamics · An independent hobby project.", "Açılışı tekrar izle": "Replay intro", "FİKİR NEREDEN ÇIKTI": "WHERE IT STARTED", "NASIL ÇALIŞIYOR": "HOW IT WORKS", "SIRADA NE VAR": "WHAT'S NEXT", "AMACI": "PURPOSE", "ŞU ANKİ SÜRÜM": "CURRENT VERSION", "Kapat": "Close", "Mefruk izleyecek dizi ararken aradığını bulamıyordu. Aynı sorunu yaşayan başkaları da olduğunu düşünüp kendi izlediklerini onlara ulaştırmak istedi.": "Mefruk couldn't find what to watch. Figuring others had the same problem, he set out to share what he had watched.", "Her dizi izlenerek arşive eklenir. Türlere göre gezinebilir, arama yapabilir ya da rastgele öneri alabilirsin.": "Every series is watched before it is added. Browse by genre, search, or get a random pick.", "Arşiv yeni diziler ve animelerle büyümeye devam ediyor.": "The archive keeps growing with new series and anime.", "Donanım arayışını hızlandırmak.": "To speed up the hunt for hardware.", "Ürün linkini ya da model adını girersin, seçili mağazalarda arama sayfaları otomatik açılır.": "Enter a product link or model name and search pages open in selected stores.", "v1.0 yayında. Geliştirme sürüyor.": "v1.0 is live. Development continues."};
+const EN = {"OBSCUXRA ✦ G-ENGINE ✦ WEB OYUNLARI ✦ DENEYLER ✦ YENİ FİKİRLER ✦": "OBSCUXRA ✦ G-ENGINE ✦ WEB GAMES ✦ EXPERIMENTS ✦ NEW IDEAS ✦", "geçmek için dokun": "tap to skip", "ÜRÜNLER": "PRODUCTS", "PC SİHİRBAZI": "PC BUILDER", "SÜREÇ": "PROCESS", "YOL HARİTASI": "ROADMAP", "FİKİR KUTUSU": "IDEA BOX", "EKİP": "TEAM", "BAĞIMSIZ FİKİR LABORATUVARI": "INDEPENDENT IDEA LAB", "Hayal et.": "Imagine.", "Dene.": "Try.", "Yayınla.": "Ship.", "XR Lab Dynamics; web platformları, dijital araçlar ve oyunlar tasarlayıp geliştiren bağımsız bir teknoloji laboratuvarıdır.": "XR Lab Dynamics is an independent technology lab that designs and builds web platforms, digital tools and games.", "Ürünleri keşfet": "Explore products", "Ekiple tanış": "Meet the team", "YAYINDA": "LIVE", "Laboratuvardan çıkanlar": "Out of the lab", "01 / KEŞİF ARŞİVİ": "01 / DISCOVERY ARCHIVE", "“İzleyecek iyi bir şey bulamıyorum” diyenler için. Popüler listelerin gözden kaçırdığı, her biri izlenerek seçilmiş diziler.": "For anyone who says “I can't find anything good to watch”. Series the popular lists miss, each one watched before it was picked.", "Rastgele öneri": "Random pick", "Topluluk": "Community", "ObscuXRa'yı aç ↗": "Open ObscuXRa ↗", "Proje hikâyesi": "Project story", "Bana Bir Şey Öner": "Suggest Something", "02 / DONANIM ARAMA": "02 / HARDWARE SEARCH", "Ürün linkini ya da model adını ver, seçili mağazalarda arama sayfaları otomatik açılsın.": "Give it a product link or model name and search pages open automatically in selected stores.", "Link analizi": "Link analysis", "Model ile arama": "Model search", "G-ENGINE'i aç ↗": "Open G-ENGINE ↗", "Motoru Çalıştır": "Run Engine", "Mağaza 1": "Store 1", "Mağaza 2": "Store 2", "aranıyor": "searching", "NASIL ÇALIŞIYORUZ": "HOW WE WORK", "Fikirden yayına": "From idea to launch", "Fikir": "Idea", "Prototip": "Prototype", "Yayın": "Launch", "Gerçek bir ihtiyaç ya da merakla başlarız.": "We start with a real need or curiosity.", "Fikri hızlıca çalışan bir ilk sürüme çeviririz.": "We quickly turn it into a working first version.", "Deneriz, tepkileri toplar, düzeltiriz.": "We try it, gather reactions and fix it.", "Ürünü açar, geliştirmeye devam ederiz.": "We launch it and keep improving.", "Sırada ne var": "What's next", "● YAYINDA": "● LIVE", "◐ GELİŞTİRİLİYOR": "◐ IN PROGRESS", "○ PLANLANIYOR": "○ PLANNED", "Dizi ve anime keşif arşivi.": "Series and anime discovery archive.", "Donanım arama motoru.": "Hardware search engine.", "Laboratuvarın kurumsal web sitesi.": "The lab's company website.", "Sahne Avcısı": "Scene Hunter", "Bütçe Arenası": "Budget Arena", "Karar Çarkı": "Decision Wheel", "İpuçlarından dizi tahmin etme oyunu.": "Guess the series from clues.", "Verilen bütçeyle bilgisayar toplama oyunu.": "Build a PC within a budget.", "Arkadaş grupları için ortak oylama aracı.": "A shared voting tool for friend groups.", "FİKİR REAKTÖRÜ": "IDEA REACTOR", "Sıradaki projeyi şans seçsin": "Let chance pick the next project", "Düğmeye bas, reaktör yeni bir fikir üretsin.": "Press the button for a new idea.", "Reaktörü çalıştır": "Run the reactor", "Bir fikrin mi var?": "Got an idea?", "Görmek istediğin bir siteyi, aracı ya da oyunu bize yaz.": "Tell us about a site, tool or game you'd like to see.", "Adın (isteğe bağlı)": "Your name (optional)", "Fikrin": "Your idea", "Gönder": "Send", "KURUCULAR": "FOUNDERS", "Yönetim ekibi": "Leadership team", "Kurucu Ortak · İçerik ve Ürün. ObscuXRa platformunun içerik seçkisini ve kullanıcı deneyimini yönetir.": "Co-founder · Content and Product. Leads content selection and user experience for ObscuXRa.", "Kurucu Ortak · Yazılım Geliştirme. G-ENGINE arama motorunun teknik altyapısını ve geliştirmesini yürütür.": "Co-founder · Software Development. Runs the engineering behind the G-ENGINE search engine.", "Kurucu Ortak · Test ve Operasyon. Projelerin deneme süreçlerini, düzenlemelerini ve geri bildirim yönetimini üstlenir.": "Co-founder · Testing and Operations. Handles project trials, revisions and feedback.", "LAB GÜNLÜĞÜ": "LAB LOG", "Son gelişmeler": "Latest updates", "Mefruk, Clathrus ve Meiso XR Lab Dynamics çatısında buluştu.": "Mefruk, Clathrus and Meiso came together as XR Lab Dynamics.", "ObscuXRa ve G-ENGINE laboratuvarın ilk ürünleri oldu.": "ObscuXRa and G-ENGINE became the lab's first products.", "© 2026 XR Lab Dynamics · Bağımsız bir hobi projesidir.": "© 2026 XR Lab Dynamics · An independent hobby project.", "Açılışı tekrar izle": "Replay intro", "FİKİR NEREDEN ÇIKTI": "WHERE IT STARTED", "NASIL ÇALIŞIYOR": "HOW IT WORKS", "SIRADA NE VAR": "WHAT'S NEXT", "AMACI": "PURPOSE", "ŞU ANKİ SÜRÜM": "CURRENT VERSION", "Kapat": "Close", "Mefruk izleyecek dizi ararken aradığını bulamıyordu. Aynı sorunu yaşayan başkaları da olduğunu düşünüp kendi izlediklerini onlara ulaştırmak istedi.": "Mefruk couldn't find what to watch. Figuring others had the same problem, he set out to share what he had watched.", "Her dizi izlenerek arşive eklenir. Türlere göre gezinebilir, arama yapabilir ya da rastgele öneri alabilirsin.": "Every series is watched before it is added. Browse by genre, search, or get a random pick.", "Arşiv yeni diziler ve animelerle büyümeye devam ediyor.": "The archive keeps growing with new series and anime.", "Donanım arayışını hızlandırmak.": "To speed up the hunt for hardware.", "Ürün linkini ya da model adını girersin, seçili mağazalarda arama sayfaları otomatik açılır.": "Enter a product link or model name and search pages open in selected stores.", "v1.0 yayında. Geliştirme sürüyor.": "v1.0 is live. Development continues.", "DONANIM SİHİRBAZI & ŞİFRELİ ADMIN PANELİ": "PC BUILDER & PASSWORD ADMIN PANEL", "PC toplama sihirbazı": "PC Build Wizard", "Bütçeni ve kullanım amacını seç, uyumlu kasa listesini gör; tüm çevre birimleri ve masaüstü ekipmanlarını şifreli admin panelinden isim, para ve link ile yönet.": "Pick your budget and use case for a compatible tower list; manage all peripherals and desk gear with name, price and link in the password-protected admin panel.", "KASA + TAM EKİPMAN LİSTESİ": "TOWER + FULL GEAR LIST", "Sistem & Ekipman Planlayıcı": "System & Gear Planner", "Fiyatlar 13 Aralık 2026 civarında derlendi. Bütçe kasa (kule) içindir; çevre birimleri ve ek ekipmanlar ayrıca eklenir.": "Prices compiled around Dec 13, 2026. Budget covers the tower; peripherals and extra gear are added separately.", "Admin Paneli": "Admin Panel", "Tam Ekran Pencere": "Fullscreen Modal", "JSON Kopyala / Göster": "Copy / Show JSON", "Varsayılana Dön": "Reset to Default", "Kilitle": "Lock", "Admin şifresi": "Admin password", "Şifreyi girin": "Enter password", "Giriş Yap": "Sign In", "Monitör": "Monitor", "Klavye": "Keyboard", "Kulaklık": "Headset", "Mikrofon": "Microphone", "Kasa Fanı / Soğutma": "Case Fans / Cooling", "UPS / Priz": "UPS / Surge Strip", "Monitör Kolu": "Monitor Arm", "Ürün / Model İsmi": "Product / Model Name", "Para (TL)": "Price (TRY)", "Ürün Linki": "Product Link", "Ekle": "Add", "JSON'dan Yükle": "Load from JSON"};
 let en = false;
 const nodes = [];
 const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -942,7 +1074,7 @@ document.getElementById("form").onsubmit = async e=>{
 try{ if(localStorage.getItem("dil")==="en") setLang(true); }catch(e){}
 </script>
 <script>
-// oyun bölümü (ek): pencereyi aç/kapat ve yeni metinlerin İngilizcesi
+// oyun bölümü (ek)
 (()=>{
   const dlg=document.getElementById("oyun-dlg"), frame=document.getElementById("oyun-frame");
   document.getElementById("oyna").onclick=()=>{
@@ -957,7 +1089,7 @@ try{ if(localStorage.getItem("dil")==="en") setLang(true); }catch(e){}
 })();
 </script>
 <script>
-// oyun 03 (ek): yeni metinlerin İngilizcesi
+// oyun 03 (ek)
 (()=>{
   const ek={"OYUN 03 / KART SAVAŞI":"GAME 03 / CARD BATTLE","Kale Savaşı":"Castle Clash","Desteni kur, kartlarını meydana sürükle ve rakip kaleyi yık. İster patronlara karşı, ister arkadaşınla.":"Build your deck, drag your cards onto the field and bring down the enemy castle. Fight bosses or a friend (in Turkish).","Sefer haritası":"Campaign map","Deste kurma":"Deck building","Arkadaşla oyna":"Play with a friend","Savaşa gir ↗":"Enter the battle ↗","Kapıyı Aç":"Open the Gate"};
   const w=document.createTreeWalker(document.getElementById("kale-kart"),NodeFilter.SHOW_TEXT);
@@ -965,10 +1097,473 @@ try{ if(localStorage.getItem("dil")==="en") setLang(true); }catch(e){}
 })();
 </script>
 <script>
-// oyun 04 (ek): yeni metinlerin İngilizcesi
+// oyun 04 (ek)
 (()=>{
   const ek={"OYUN 04 / BÜYÜ DÜELLOSU":"GAME 04 / SPELL DUEL","Büyü Düellosu":"Spell Duel","Rakibin büyüsünü yakala, geri fırlat ya da kendininkiyle birleştir. Her zaferde yeni rakipler ve güçler açılır.":"Catch your rival's spell, throw it back or combine it with yours. Every win unlocks new rivals and powers (in Turkish).","Boss dövüşleri":"Boss fights","Deste kurma":"Deck building","Gelişim ağacı":"Skill tree","Düelloya gir ↗":"Enter the duel ↗","Asanı Çek":"Draw Your Wand"};
   const w=document.createTreeWalker(document.getElementById("buyu-kart"),NodeFilter.SHOW_TEXT);
   while(w.nextNode()){ const n=w.currentNode, k=n.nodeValue.trim(); if(ek[k] && !nodes.some(x=>x[0]===n)){ const eng=n.nodeValue.replace(k,ek[k]); nodes.push([n,n.nodeValue,eng]); if(en) n.nodeValue=eng; } }
 })();
 </script>
+<script>
+// PC toplama sihirbazı + kapsamlı çevre birimleri & ekipman admin paneli (ek)
+(()=>{
+  const ADMIN_PASS = "xr1234";
+
+  // [isim, fiyat, {url, ...meta}]
+  const DEFAULT_PERI = {
+    mon:[
+      ["İstemiyorum",0,{url:""}],
+      ["MSI G244F E2 24\" 1080p 180Hz",7000,{url:"https://www.akakce.com/arama/?q=MSI+G244F+E2"}],
+      ["AOC Q27G42XE 27\" 1440p 180Hz",9299,{url:"https://www.akakce.com/arama/?q=AOC+Q27G42XE"}],
+      ["MSI MAG 325QF 31.5\" 1440p 180Hz",13939,{url:"https://www.akakce.com/arama/?q=MSI+MAG+325QF"}],
+      ["ASUS ROG Strix XG27UCS 27\" 4K 160Hz",18895,{url:"https://www.akakce.com/arama/?q=ASUS+ROG+Strix+XG27UCS"}]
+    ],
+    mouse:[
+      ["İstemiyorum",0,{url:""}],
+      ["Logitech G102 (kablolu)",699,{url:"https://www.akakce.com/arama/?q=Logitech+G102"}],
+      ["Logitech G305 (kablosuz)",1528,{url:"https://www.akakce.com/arama/?q=Logitech+G305"}],
+      ["Logitech G502 Hero (kablolu)",1749,{url:"https://www.akakce.com/arama/?q=Logitech+G502+Hero"}],
+      ["Razer Viper V3 Pro (kablosuz)",3794,{url:"https://www.akakce.com/arama/?q=Razer+Viper+V3+Pro"}]
+    ],
+    kb:[
+      ["İstemiyorum",0,{url:""}],
+      ["MSI Vigor GK20 (membran)",1669,{url:"https://www.akakce.com/arama/?q=MSI+Vigor+GK20"}],
+      ["MSI Vigor GK30 (mekanik hisli)",2719,{url:"https://www.akakce.com/arama/?q=MSI+Vigor+GK30"}],
+      ["MSI Forge GK600 TKL (mekanik, kablosuz)",3899,{url:"https://www.akakce.com/arama/?q=MSI+Forge+GK600+TKL"}]
+    ],
+    headset:[
+      ["İstemiyorum",0,{url:""}],
+      ["Logitech G435 Lightspeed (kablosuz)",2699,{url:"https://www.akakce.com/arama/?q=Logitech+G435"}],
+      ["HyperX Cloud III (kablolu)",3499,{url:"https://www.akakce.com/arama/?q=HyperX+Cloud+III"}],
+      ["SteelSeries Arctis Nova 5 Wireless",5899,{url:"https://www.akakce.com/arama/?q=SteelSeries+Arctis+Nova+5"}]
+    ],
+    pad:[
+      ["İstemiyorum",0,{url:""}],
+      ["XL Masa Boyu Deskmat (90x40 cm)",549,{url:"https://www.akakce.com/arama/?q=90x40+mousepad"}],
+      ["SteelSeries QcK Heavy Large",999,{url:"https://www.akakce.com/arama/?q=SteelSeries+QcK+Heavy"}]
+    ],
+    mic:[
+      ["İstemiyorum",0,{url:""}],
+      ["USB Yayıncı Mikrofonu",1899,{url:"https://www.akakce.com/arama/?q=USB+oyuncu+mikrofonu"}],
+      ["FIFINE AmpliGame AM8",3299,{url:"https://www.akakce.com/arama/?q=FIFINE+AM8"}]
+    ],
+    cam:[
+      ["İstemiyorum",0,{url:""}],
+      ["1080p 60fps Webcam",1699,{url:"https://www.akakce.com/arama/?q=1080p+60fps+webcam"}],
+      ["Logitech Brio / C920 HD Pro",3499,{url:"https://www.akakce.com/arama/?q=Logitech+C920"}]
+    ],
+    fan:[
+      ["İstemiyorum",0,{url:""}],
+      ["3'lü ARGB 120mm Kasa Fan Seti",1299,{url:"https://www.akakce.com/arama/?q=3lu+120mm+argb+kasa+fani"}],
+      ["240mm Sıvı Soğutucu (AIO)",3499,{url:"https://www.akakce.com/arama/?q=240mm+sivi+sogutucu"}],
+      ["360mm Sıvı Soğutucu (AIO)",4999,{url:"https://www.akakce.com/arama/?q=360mm+sivi+sogutucu"}]
+    ],
+    ups:[
+      ["İstemiyorum",0,{url:""}],
+      ["Akım Korumalı 6'lı Grup Priz",899,{url:"https://www.akakce.com/arama/?q=akim+korumali+priz"}],
+      ["Line-Interactive 1000VA UPS",4799,{url:"https://www.akakce.com/arama/?q=1000VA+UPS"}]
+    ],
+    arm:[
+      ["İstemiyorum",0,{url:""}],
+      ["Tekli Amortisörlü Monitör Kolu",1299,{url:"https://www.akakce.com/arama/?q=tekli+monitor+kolu"}],
+      ["İkili Amortisörlü Monitör Kolu",2299,{url:"https://www.akakce.com/arama/?q=ikili+monitor+kolu"}]
+    ]
+  };
+
+  const P = {
+    cpu:[["AMD Ryzen 5 5600",6256,{s:"AM4",w:65,g:55,c:40}],["AMD Ryzen 5 7500F",6890,{s:"AM5",w:65,g:70,c:50}],["AMD Ryzen 5 7600",8279,{s:"AM5",w:65,g:72,c:52,i:1}],["AMD Ryzen 5 9600X",9953,{s:"AM5",w:65,g:80,c:60,i:1}],["AMD Ryzen 7 7700",10637,{s:"AM5",w:65,g:76,c:68,i:1}],["AMD Ryzen 7 7800X3D",16249,{s:"AM5",w:120,g:97,c:68,i:1}],["Intel Core i7-14700KF",17899,{s:"LGA1700",w:250,g:85,c:98}],["AMD Ryzen 9 9900X",21834,{s:"AM5",w:120,g:82,c:100,i:1}],["AMD Ryzen 7 9800X3D",22949,{s:"AM5",w:120,g:110,c:80,i:1}]],
+    gpu:[["Ekran kartı yok (dahili grafik)",0,{p:0,w:0,v:0}],["RTX 5050 8GB",26499,{p:40,w:130,v:8}],["RTX 5060 8GB",34399,{p:52,w:145,v:8}],["RX 9060 XT 8GB",35649,{p:56,w:160,v:8}],["RTX 5060 Ti 8GB",39999,{p:61,w:180,v:8}],["RX 9060 XT 16GB",43530,{p:64,w:160,v:16}],["RX 9070 GRE 12GB",48999,{p:76,w:220,v:12}],["RTX 5070 12GB",56499,{p:84,w:250,v:12}],["RX 9070 XT 16GB",64999,{p:100,w:305,v:16}],["RTX 5070 Ti 16GB",92348,{p:108,w:300,v:16}]],
+    mb:[["MSI PRO B550M-P (AM4, DDR4)",4599,{s:"AM4",r:4}],["Gigabyte A620M H (AM5, DDR5)",4299,{s:"AM5",r:5}],["Gigabyte B650M S2H (AM5, DDR5)",4899,{s:"AM5",r:5}],["ASUS Prime B850M-K (AM5, DDR5)",7499,{s:"AM5",r:5}],["MSI MAG B850 Tomahawk WiFi (AM5, DDR5)",15619,{s:"AM5",r:5}],["MSI B760 Gaming Plus WiFi (LGA1700, DDR5)",7319,{s:"LGA1700",r:5}]],
+    ram:[["16GB (2x8) DDR4 3200",7999,{r:4,n:16}],["32GB (2x16) DDR4 3200",16469,{r:4,n:32}],["16GB (tek modül) DDR5 6000",14999,{r:5,n:16}],["32GB (2x16) DDR5 6000",34859,{r:5,n:32}]],
+    ssd:[["Kingston NV3 1TB",8069,{}],["WD Blue SN5100 1TB",9599,{}],["Samsung 990 Pro 1TB",13598,{}]],
+    cool:[["Thermalright Assassin X 120 Refined SE",1079,{max:95}],["Thermalright Phantom Spirit 120 SE",3199,{max:260}]],
+    psu:[["MSI MAG A550BNL 550W",2685,{w:550}],["MSI MAG A650BN 650W",3399,{w:650}],["750W (Asus ATS-750G)",3959,{w:750}],["MSI MAG A850GN 850W",5599,{w:850}]],
+    case:[["Gameforce Wmesh fanlı ATX",1700,{}],["Gamecase Tropicano RGB 4 fanlı ATX",2000,{}],["Üst segment mesh ATX (tahmini fiyat)",5000,{}]],
+    mon: structuredClone(DEFAULT_PERI.mon),
+    mouse: structuredClone(DEFAULT_PERI.mouse),
+    kb: structuredClone(DEFAULT_PERI.kb),
+    headset: structuredClone(DEFAULT_PERI.headset),
+    pad: structuredClone(DEFAULT_PERI.pad),
+    mic: structuredClone(DEFAULT_PERI.mic),
+    cam: structuredClone(DEFAULT_PERI.cam),
+    fan: structuredClone(DEFAULT_PERI.fan),
+    ups: structuredClone(DEFAULT_PERI.ups),
+    arm: structuredClone(DEFAULT_PERI.arm)
+  };
+
+  const E = {
+    mon:"Monitör", mouse:"Mouse", kb:"Klavye", headset:"Kulaklık",
+    pad:"Mousepad", mic:"Mikrofon", cam:"Webcam", fan:"Kasa Fanı / Soğutma",
+    ups:"UPS / Priz", arm:"Monitör Kolu"
+  };
+  const PERI = {
+    g1080:[1,2,2,1,1,0,0,0,1,0],
+    g1440:[2,2,2,2,1,0,0,1,1,0],
+    g4k:[4,2,2,3,2,1,1,2,2,1],
+    work:[2,1,1,1,1,1,1,1,2,1],
+    office:[1,1,1,0,1,0,0,0,1,0]
+  };
+  const L = {cpu:"İşlemci", gpu:"Ekran kartı", mb:"Anakart", ram:"RAM", ssd:"SSD", cool:"Soğutucu", psu:"Güç kaynağı", case:"Kasa"};
+  const USE = {
+    g1080:["1080p oyun","E-spor ve güncel oyunlar, yüksek kare hızı",.4],
+    g1440:["1440p oyun","Daha keskin görüntü, ağırlık ekran kartında",.25],
+    g4k:["4K oyun","En az 12GB ekran belleği",.15],
+    work:["Video, 3D, yazılım","Çok çekirdek ve 32GB RAM öncelikli",0],
+    office:["Ofis ve günlük","Ekran kartsız, ekonomik",0]
+  };
+
+  let S = {step:0, budget:80000, use:"g1440", pref:"any", build:null, price:{}, customPeri:null};
+  let activeCat = "mon";
+  let adminUnlocked = false;
+
+  try{ Object.assign(S, JSON.parse(localStorage.getItem("pcw") || "{}")); }catch(e){}
+  try{ adminUnlocked = sessionStorage.getItem("pcw_admin_auth") === "1"; }catch(e){}
+
+  function sanitizeUrl(raw){
+    const s = String(raw || "").trim();
+    if(!s) return "";
+    try{
+      const u = new URL(s);
+      if(u.protocol === "https:" || u.protocol === "http:") return u.href;
+    }catch(e){}
+    return "";
+  }
+
+  function applyPeriData(){
+    for(const k of Object.keys(E)){
+      const src = S.customPeri && Array.isArray(S.customPeri[k]) && S.customPeri[k].length ? S.customPeri[k] : DEFAULT_PERI[k];
+      P[k] = src.map(item => {
+        const meta = typeof item[2] === "object" && item[2] ? {...item[2]} : {};
+        meta.url = sanitizeUrl(meta.url || "");
+        return [String(item[0] ?? ""), Math.max(0, Number(item[1]) || 0), meta];
+      });
+    }
+  }
+  function clampPeriIndices(b){
+    if(!b) return;
+    for(const k of Object.keys(E)){
+      if(typeof b[k] !== "number" || b[k] < 0 || b[k] >= P[k].length) b[k] = 0;
+    }
+  }
+  const withPeri = b => {
+    if(b){
+      const defs = PERI[S.use] || [];
+      Object.keys(E).forEach((k, idx) => {
+        if(b[k] === undefined) b[k] = defs[idx] ?? 0;
+      });
+      clampPeriIndices(b);
+    }
+    return b;
+  };
+  const save = () => { try{ localStorage.setItem("pcw", JSON.stringify(S)); }catch(e){} };
+  const tl = n => Math.round(n).toLocaleString("tr-TR") + " TL";
+  const price = (k,i) => S.price[k+i] ?? (P[k][i] ? P[k][i][1] : 0);
+  const x = (k,b) => P[k][b[k]][2];
+  const sum = b => Object.keys(L).reduce((t,k) => t + price(k, b[k]), 0);
+  const extra = b => Object.keys(E).reduce((t,k) => t + price(k, b[k]), 0);
+  const need = b => Math.ceil((x("cpu",b).w + x("gpu",b).w + 100) * 1.25);
+  const esc = str => String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+  function itemLink(k, i){
+    if(!price(k, i)) return "";
+    const customUrl = P[k][i]?.[2]?.url;
+    if(customUrl) return customUrl;
+    return "https://www.akakce.com/arama/?q=" + encodeURIComponent(P[k][i][0].replace(/\(.*?\)/g,""));
+  }
+
+  function make(c,g,r){
+    const C = P.cpu[c][2];
+    const mb = C.s=="AM4" ? 0 : C.s=="LGA1700" ? 5 : C.w>65 ? 3 : 2;
+    const b = {cpu:c, gpu:g, ram:r, mb, ssd:0, cool:C.w>95?1:0, psu:0, case:0};
+    b.psu = P.psu.findIndex(p => p[2].w >= need(b));
+    return b;
+  }
+  function recommend(){ return withPeri(pickCase()); }
+  function pickCase(){
+    const u = S.use, all = [];
+    P.cpu.forEach((c,ci) => {
+      const C = c[2];
+      if(S.pref=="amd" && C.s=="LGA1700") return;
+      if(S.pref=="intel" && C.s!="LGA1700") return;
+      P.gpu.forEach((g,gi) => {
+        const G = g[2];
+        if(u=="office"){ if(gi || !C.i) return; }
+        else if(!gi) return;
+        if(u=="g4k" && G.v<12) return;
+        P.ram.forEach((r,ri) => {
+          if(r[2].r != (C.s=="AM4"?4:5)) return;
+          const b = make(ci,gi,ri);
+          if(b.psu<0) return;
+          const big = r[2].n==32;
+          let s;
+          if(u=="office") s=1;
+          else if(u=="work") s = C.c**.6 * G.p**.4 * (big?1.15:1);
+          else s = G.p**(1-USE[u][2]) * C.g**USE[u][2] * (big?1.05:1);
+          all.push({b, s, t:sum(b)});
+        });
+      });
+    });
+    all.sort((a,b) => a.t - b.t);
+    if(!all.length) return null;
+    let fit = all.filter(a => a.t <= S.budget);
+    if(!fit.length) return all[0].b;
+    const top = Math.max(...fit.map(a => a.s));
+    const best = {...fit.find(a => a.s >= top*.985).b};
+    const up = (k,i) => { const n = {...best, [k]:i}; if(sum(n) <= S.budget) best[k] = i; };
+    if(u!="office"){
+      if(best.mb==3 && S.budget>150000) up("mb",4);
+      if(S.budget>70000) up("ssd",1);
+      if(S.budget>130000){ up("ssd",2); up("case",2); }
+      else up("case",1);
+    }
+    return best;
+  }
+  function checks(b){
+    const e=[], C=x("cpu",b), M=x("mb",b), R=x("ram",b);
+    if(C.s!=M.s) e.push(`İşlemci ${C.s} soketli, anakart ${M.s}. Aynı soketli bir anakart seç.`);
+    if(M.r!=R.r) e.push(`Anakart DDR${M.r} istiyor, seçili RAM DDR${R.r}.`);
+    if(!b.gpu && !C.i) e.push("Bu işlemcide dahili grafik yok. Ekran kartı eklemelisin.");
+    if(x("psu",b).w < need(b)) e.push(`Güç kaynağı zayıf. En az ${need(b)}W önerilir.`);
+    if(x("cool",b).max < C.w) e.push("Bu işlemci için daha güçlü soğutucu gerekir.");
+    return e;
+  }
+
+  const navEl = document.getElementById("pcw-nav"), viewEl = document.getElementById("pcw-view");
+  const names = ["Bütçe","Kullanım","Tercih","Parça listesi"];
+  const opt = (on,v,t,d) => `<button type="button" class="pcw-opt" data-v="${v}" aria-pressed="${on}"><b>${t}</b><span>${d}</span></button>`;
+  const nextRow = last => `<div class="pcw-row">${S.step?'<button type="button" class="pcw-btn alt" data-go="-1">Geri</button>':''}<button type="button" class="pcw-btn" data-go="1">${last||"Devam"}</button></div>`;
+
+  function go(n){ S.step = n; if(n==3 && !S.build) S.build = recommend(); render(); }
+
+  function render(){
+    applyPeriData(); withPeri(S.build); save();
+    navEl.innerHTML = names.map((n,i) => `<button type="button" data-step="${i}" ${i==S.step?'aria-current="step"':''}>0${i+1} / ${n}</button>`).join("");
+    if(S.step==0){
+      viewEl.innerHTML = `<span class="eye">ADIM 01</span><h3 style="font-size:1.25rem;font-weight:800">Kasaya ne kadar ayırıyorsun?</h3><div class="pcw-big" id="pcw-bv">${tl(S.budget)}</div><input type="range" id="pcw-bud" min="40000" max="220000" step="5000" value="${S.budget}" aria-label="Bütçe"><p class="mute">Çevre birimleri ve masaüstü ekipmanlarını son adımda ayrıca ekleyeceksin, bu bütçeye dahil değiller. Windows da dahil değil.</p>${nextRow()}`;
+    }
+    if(S.step==1){
+      viewEl.innerHTML = `<span class="eye">ADIM 02</span><h3 style="font-size:1.25rem;font-weight:800">Bilgisayarı en çok ne için kullanacaksın?</h3><div class="pcw-opts" data-key="use">${Object.entries(USE).map(([k,v]) => opt(S.use==k,k,v[0],v[1])).join("")}</div>${nextRow()}`;
+    }
+    if(S.step==2){
+      viewEl.innerHTML = `<span class="eye">ADIM 03</span><h3 style="font-size:1.25rem;font-weight:800">İşlemci tercihin var mı?</h3><div class="pcw-opts" data-key="pref">${opt(S.pref=="any","any","Fark etmez","Bütçeye en uygun olanı seç")}${opt(S.pref=="amd","amd","AMD","Ryzen")}${opt(S.pref=="intel","intel","Intel","Core i7 ve üstü bütçe ister")}</div>${nextRow("Listeyi çıkar")}`;
+    }
+    if(S.step==3) result();
+    if(!document.getElementById("pcw-admin").hidden) syncAdminLockUI();
+  }
+
+  function result(){
+    const b = S.build;
+    if(!b){
+      viewEl.innerHTML = `<h3 style="font-size:1.2rem;font-weight:800">Bu seçimlere uyan liste yok</h3><p class="mute">Ofis kullanımında bu listede yalnızca dahili grafikli AMD işlemciler var. İşlemci tercihini değiştir.</p>${nextRow().replace(/<button type="button" class="pcw-btn" .*?<\/button>/,"")}`;
+      return;
+    }
+    const t=sum(b), d=S.budget-t, e=checks(b);
+    viewEl.innerHTML = `<span class="eye">SONUÇ LİSTESİ</span><h3 style="font-size:1.3rem;font-weight:800">${USE[S.use][0]} için parça listen</h3><div class="pcw-big">${tl(t)}</div>
+<div class="pcw-msg ${d<0?'bad':''}">${d<0?`Bütçeyi ${tl(-d)} aşıyor. Bütçeyi artır ya da parçaları küçült.`:`Bütçende ${tl(d)} artıyor.`}</div>
+${e.length?e.map(m=>`<div class="pcw-msg bad">${m}</div>`).join(""):`<div class="pcw-msg">Soket, RAM tipi ve güç kontrolleri uyumlu.</div>`}
+${x("ram",b).n==16&&x("ram",b).r==5?`<div class="pcw-msg">16GB DDR5 tek modül çalışır ama performans biraz düşer. Bütçe olursa 32GB (2x16) al.</div>`:""}
+${[L,E].map((grp,n)=>(n?`<h3 style="font-size:1.15rem;font-weight:800;margin-top:26px">Çevre birimleri ve masaüstü ekipmanları</h3><p class="mute">Kasa bütçesinin üstüne eklenir. İstemediğini "İstemiyorum" yap.</p>`:"")+Object.keys(grp).map(k=>{
+  const href = itemLink(k, b[k]);
+  return `<div class="pcw-part"><label for="pcw-s-${k}">${grp[k]}</label><select id="pcw-s-${k}" data-part="${k}">${P[k].map((p,i)=>`<option value="${i}" ${i==b[k]?'selected':''}>${esc(p[0])}</option>`).join("")}</select><input type="number" id="pcw-f-${k}" data-price="${k}" min="0" value="${price(k,b[k])}" aria-label="${grp[k]} fiyatı (TL)">${href?`<a target="_blank" rel="noopener" href="${esc(href)}">Güncel fiyata bak ↗</a>`:""}</div>`;
+}).join("")).join("")}
+<div class="pcw-msg">Kasa: <b>${tl(t)}</b><br>Çevre birimleri ve ekipmanlar: <b>${tl(extra(b))}</b><br>Genel toplam: <b style="font-family:var(--head);font-size:1.25rem;color:var(--red)">${tl(t+extra(b))}</b></div>
+<div class="pcw-row"><button type="button" class="pcw-btn" id="pcw-copy">Listeyi kopyala</button><button type="button" class="pcw-btn alt" id="pcw-reset">Öneriye dön</button><button type="button" class="pcw-btn alt" data-go="-3">Baştan başla</button></div>
+<textarea id="pcw-out" hidden rows="10" style="width:100%;margin-top:10px"></textarea>`;
+  }
+
+  function ensureCustomPeri(){
+    if(!S.customPeri){
+      S.customPeri = {};
+      for(const k of Object.keys(E)) S.customPeri[k] = structuredClone(P[k]);
+    }
+  }
+  function showMsg(text, bad=false){
+    const el = document.getElementById("pcw-admin-msg");
+    el.textContent = text; el.className = "pcw-msg" + (bad ? " bad" : ""); el.hidden = false;
+  }
+
+  function syncAdminLockUI(){
+    document.getElementById("pcw-auth-form").hidden = adminUnlocked;
+    document.getElementById("pcw-admin-body").hidden = !adminUnlocked;
+    document.getElementById("pcw-lock-actions").hidden = !adminUnlocked;
+    if(adminUnlocked) renderAdmin();
+  }
+
+  function renderAdmin(){
+    if(!adminUnlocked) return;
+    document.querySelectorAll("#pcw-admin .pcw-tab").forEach(tab => tab.setAttribute("aria-selected", String(tab.dataset.cat === activeCat)));
+    const listEl = document.getElementById("pcw-admin-items"), items = P[activeCat] || [];
+    listEl.innerHTML = items.map((item, idx) => {
+      const urlVal = item[2]?.url || "";
+      return `
+      <div class="pcw-item">
+        <div><input type="text" data-edit-name="${activeCat}" data-idx="${idx}" value="${esc(item[0])}" aria-label="${E[activeCat]} ${idx+1} ismi"></div>
+        <div><input type="number" data-edit-price="${activeCat}" data-idx="${idx}" min="0" value="${item[1]}" aria-label="${E[activeCat]} ${idx+1} parası"></div>
+        <div><input type="url" data-edit-url="${activeCat}" data-idx="${idx}" value="${esc(urlVal)}" placeholder="https://..." aria-label="${E[activeCat]} ${idx+1} linki"></div>
+        <div>${items.length > 1 ? `<button type="button" class="pcw-btn sm warn" data-del="${activeCat}" data-idx="${idx}">Sil</button>` : `<span class="mute" style="font-size:.78rem">Son öğe</span>`}</div>
+      </div>
+    `;
+    }).join("");
+  }
+
+  document.getElementById("pcw-auth-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const passEl = document.getElementById("pcw-pass-input");
+    const errEl = document.getElementById("pcw-auth-err");
+    if(passEl.value === ADMIN_PASS){
+      adminUnlocked = true;
+      errEl.hidden = true;
+      passEl.value = "";
+      try{ sessionStorage.setItem("pcw_admin_auth", "1"); }catch(err){}
+      syncAdminLockUI();
+    }else{
+      errEl.hidden = false;
+      passEl.select();
+    }
+  });
+
+  document.getElementById("pcw-lock-btn").addEventListener("click", () => {
+    adminUnlocked = false;
+    try{ sessionStorage.removeItem("pcw_admin_auth"); }catch(e){}
+    document.getElementById("pcw-io").hidden = true;
+    document.getElementById("pcw-admin-msg").hidden = true;
+    syncAdminLockUI();
+  });
+
+  document.getElementById("pcw-toggle-admin").addEventListener("click", () => {
+    const panel = document.getElementById("pcw-admin"), btn = document.getElementById("pcw-toggle-admin"), open = panel.hidden;
+    panel.hidden = !open; btn.setAttribute("aria-expanded", String(open));
+    if(open){
+      syncAdminLockUI();
+      if(!adminUnlocked) setTimeout(() => document.getElementById("pcw-pass-input")?.focus(), 20);
+    }
+  });
+
+  document.querySelectorAll("#pcw-admin .pcw-tab").forEach(tab => tab.addEventListener("click", () => { activeCat = tab.dataset.cat; renderAdmin(); }));
+
+  document.getElementById("pcw-add-form").addEventListener("submit", e => {
+    e.preventDefault();
+    if(!adminUnlocked) return;
+    const nEl = document.getElementById("pcw-new-name"), pEl = document.getElementById("pcw-new-price"), uEl = document.getElementById("pcw-new-url");
+    const name = nEl.value.trim(), val = Math.max(0, Math.round(Number(pEl.value) || 0)), url = sanitizeUrl(uEl.value);
+    if(!name) return;
+    ensureCustomPeri();
+    S.customPeri[activeCat].push([name, val, {url}]);
+    nEl.value = ""; pEl.value = ""; uEl.value = "";
+    save(); render();
+    showMsg(`${E[activeCat]} kategorisine "${name}" (${tl(val)}) eklendi.`);
+  });
+
+  document.getElementById("pcw-admin-items").addEventListener("change", e => {
+    if(!adminUnlocked) return;
+    const nc = e.target.dataset.editName, pc = e.target.dataset.editPrice, uc = e.target.dataset.editUrl, idx = Number(e.target.dataset.idx);
+    if(nc){
+      const v = e.target.value.trim(); if(!v) return;
+      ensureCustomPeri(); S.customPeri[nc][idx][0] = v; delete S.price[nc+idx]; save(); render(); showMsg("İsim güncellendi.");
+    }else if(pc){
+      const v = Math.max(0, Math.round(Number(e.target.value) || 0));
+      ensureCustomPeri(); S.customPeri[pc][idx][1] = v; delete S.price[pc+idx]; save(); render(); showMsg("Para güncellendi.");
+    }else if(uc){
+      const v = sanitizeUrl(e.target.value);
+      ensureCustomPeri();
+      const meta = typeof S.customPeri[uc][idx][2] === "object" && S.customPeri[uc][idx][2] ? S.customPeri[uc][idx][2] : {};
+      meta.url = v;
+      S.customPeri[uc][idx][2] = meta;
+      save(); render(); showMsg(v ? "Link güncellendi." : "Link temizlendi.");
+    }
+  });
+
+  document.getElementById("pcw-admin-items").addEventListener("click", e => {
+    if(!adminUnlocked) return;
+    const dc = e.target.dataset.del; if(!dc) return;
+    const idx = Number(e.target.dataset.idx); ensureCustomPeri();
+    const removed = S.customPeri[dc].splice(idx, 1)[0]; S.price = {};
+    if(S.build){ if(S.build[dc] === idx) S.build[dc] = 0; else if(S.build[dc] > idx) S.build[dc]--; }
+    save(); render(); showMsg(`"${removed?.[0] || "Öğe"}" silindi.`);
+  });
+
+  document.getElementById("pcw-export").addEventListener("click", () => {
+    if(!adminUnlocked) return;
+    const io = document.getElementById("pcw-io"), ta = document.getElementById("pcw-json");
+    const snap = {};
+    for(const k of Object.keys(E)) snap[k] = P[k];
+    ta.value = JSON.stringify(snap, null, 2);
+    io.hidden = false; ta.focus(); ta.select();
+    navigator.clipboard?.writeText(ta.value).then(() => showMsg("JSON verisi panoya kopyalandı.")).catch(() => {});
+  });
+  document.getElementById("pcw-import").addEventListener("click", () => {
+    if(!adminUnlocked) return;
+    const ta = document.getElementById("pcw-json");
+    try{
+      const parsed = JSON.parse(ta.value);
+      for(const k of Object.keys(E)) if(!Array.isArray(parsed[k]) || !parsed[k].length) throw new Error(`${E[k]} dizisi eksik veya boş.`);
+      const nextPeri = {};
+      for(const k of Object.keys(E)) nextPeri[k] = parsed[k];
+      S.customPeri = nextPeri; S.price = {}; save(); render(); showMsg("JSON verisi yüklendi.");
+    }catch(err){ showMsg("JSON okunamadı: " + err.message, true); }
+  });
+  document.getElementById("pcw-close-io").addEventListener("click", () => { document.getElementById("pcw-io").hidden = true; });
+  document.getElementById("pcw-reset-peri").addEventListener("click", () => {
+    if(!adminUnlocked) return;
+    S.customPeri = null; S.price = {};
+    if(S.build){
+      const defs = PERI[S.use] || [];
+      Object.keys(E).forEach((k, idx) => { S.build[k] = defs[idx] ?? 0; });
+    }
+    save(); render(); showMsg("Çevre birimleri ve ekipmanlar varsayılana sıfırlandı.");
+  });
+
+  const appEl = document.getElementById("pcw-app");
+  appEl.addEventListener("click", ev => {
+    const t = ev.target.closest("button"); if(!t || t.closest("#pcw-admin")) return;
+    if(t.dataset.step) return go(+t.dataset.step);
+    if(t.dataset.go) return go(Math.max(0, S.step + +t.dataset.go));
+    if(t.dataset.v){ S[t.parentElement.dataset.key] = t.dataset.v; S.build = null; return render(); }
+    if(t.id=="pcw-reset"){ S.price = {}; S.build = recommend(); return render(); }
+    if(t.id=="pcw-copy"){
+      const N = {...L, ...E}, out = document.getElementById("pcw-out");
+      const s = Object.keys(N).filter(k => !(k in E) || S.build[k]).map(k => {
+        const u = (k in E) ? P[k][S.build[k]]?.[2]?.url : "";
+        return `${N[k]}: ${P[k][S.build[k]][0]} - ${tl(price(k,S.build[k]))}${u ? ` (${u})` : ""}`;
+      }).join("\n") + `\nKasa: ${tl(sum(S.build))}\nGenel toplam: ${tl(sum(S.build)+extra(S.build))}`;
+      const fb = () => { out.hidden = false; out.value = s; out.select(); };
+      navigator.clipboard ? navigator.clipboard.writeText(s).then(() => t.textContent = "Kopyalandı", fb) : fb();
+    }
+  });
+  appEl.addEventListener("input", ev => {
+    if(ev.target.id=="pcw-bud"){ S.budget = +ev.target.value; S.build = null; document.getElementById("pcw-bv").textContent = tl(S.budget); save(); }
+  });
+  appEl.addEventListener("change", ev => {
+    if(ev.target.closest("#pcw-admin")) return;
+    const d = ev.target.dataset;
+    if(d.part){ S.build[d.part] = +ev.target.value; }
+    else if(d.price){ S.price[d.price + S.build[d.price]] = Math.max(0, +ev.target.value); }
+    else return;
+    const id = ev.target.id; render(); document.getElementById(id)?.focus();
+  });
+
+  const dlg = document.getElementById("pcw-dlg"), frame = document.getElementById("pcw-frame");
+  document.getElementById("pcw-open-modal").addEventListener("click", () => {
+    const doc = `<!doctype html><html lang="${en?"en":"tr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap"><style>${[...document.querySelectorAll("style")].map(s=>s.textContent).join("\n")}body{background:var(--bg);color:var(--fg);padding:16px}</style></head><body>${appEl.outerHTML}<script>(${initModal.toString()})()<\/script></body></html>`;
+    frame.srcdoc = doc;
+    dlg.showModal();
+  });
+  function initModal(){
+    const mApp = document.getElementById("pcw-app");
+    mApp.querySelector("#pcw-open-modal")?.remove();
+    mApp.querySelector("#pcw-toggle-admin")?.addEventListener("click", () => {
+      const p = mApp.querySelector("#pcw-admin"); p.hidden = !p.hidden;
+    });
+  }
+  dlg.addEventListener("close", () => { frame.removeAttribute("srcdoc"); render(); });
+
+  const ek = {"PC SİHİRBAZI":"PC BUILDER","DONANIM SİHİRBAZI & ŞİFRELİ ADMIN PANELİ":"PC BUILDER & PASSWORD ADMIN PANEL","PC toplama sihirbazı":"PC Build Wizard","Bütçeni ve kullanım amacını seç, uyumlu kasa listesini gör; tüm çevre birimleri ve masaüstü ekipmanlarını şifreli admin panelinden isim, para ve link ile yönet.":"Pick your budget and use case for a compatible tower list; manage all peripherals and desk gear with name, price and link in the password-protected admin panel.","KASA + TAM EKİPMAN LİSTESİ":"TOWER + FULL GEAR LIST","Sistem & Ekipman Planlayıcı":"System & Gear Planner","Fiyatlar 13 Aralık 2026 civarında derlendi. Bütçe kasa (kule) içindir; çevre birimleri ve ek ekipmanlar ayrıca eklenir.":"Prices compiled around Dec 13, 2026. Budget covers the tower; peripherals and extra gear are added separately.","Admin Paneli":"Admin Panel","Tam Ekran Pencere":"Fullscreen Modal","JSON Kopyala / Göster":"Copy / Show JSON","Varsayılana Dön":"Reset to Default","Kilitle":"Lock","Admin şifresi":"Admin password","Şifreyi girin":"Enter password","Giriş Yap":"Sign In","Monitör":"Monitor","Klavye":"Keyboard","Kulaklık":"Headset","Mikrofon":"Microphone","Kasa Fanı / Soğutma":"Case Fans / Cooling","UPS / Priz":"UPS / Surge Strip","Monitör Kolu":"Monitor Arm","Ürün / Model İsmi":"Product / Model Name","Para (TL)":"Price (TRY)","Ürün Linki":"Product Link","Ekle":"Add","JSON'dan Yükle":"Load from JSON"};
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while(w.nextNode()){ const n=w.currentNode, k=n.nodeValue.trim(); if(ek[k] && !nodes.some(x=>x[0]===n)){ const eng=n.nodeValue.replace(k,ek[k]); nodes.push([n,n.nodeValue,eng]); if(en) n.nodeValue=eng; } }
+
+  applyPeriData();
+  if(S.step==3 && !S.build) S.build = recommend();
+  render();
+})();
+</script>
+</html>
