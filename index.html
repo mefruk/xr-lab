@@ -140,6 +140,16 @@ form .btn{align-self:flex-start}
 .tiles .g{background:var(--deep);border-color:var(--deep);color:#fff}.tiles .y{border-color:var(--red);color:var(--red)}
 @media (prefers-reduced-motion:reduce){.game-art .bird{animation:none}}
 </style>
+<style>
+/* oyun 03 (ek): kartın her yeri oyuna gider */
+#kale-kart{transition:border-color .25s}
+#kale-kart:hover,#kale-kart:focus-within{border-color:var(--red)}
+#kale-kart .btn.red::after{content:"";position:absolute;inset:0;border-radius:28px;z-index:2}
+#kale-kart .btn.red:hover{transform:none}
+@media not all and (min-width:860px) and (min-height:640px){#kale-kart{position:relative}}
+@media (min-width:860px) and (min-height:640px){#oyunlar #kale-kart{top:calc(env(safe-area-inset-top,0px) + 84px)}}
+.castle-art{display:block;width:100%;height:auto;border-radius:10px}
+</style>
 <div id="intro">
   <div class="n" style="animation-delay:.15s">Mefruk</div>
   <div class="n" style="animation-delay:.9s">Clathrus</div>
@@ -245,6 +255,31 @@ form .btn{align-self:flex-start}
         <div class="tiles"><i class="g">S</i><i class="y">O</i><i>R</i><i class="g">U</i><i class="g">?</i></div>
         <div class="hit"><span>1. sıra</span><b>senin olabilir</b></div>
         <div class="run">Bugünü Oyna</div>
+      </div>
+    </article>
+    <article class="card" id="kale-kart">
+      <div>
+        <span class="eye">OYUN 03 / KART SAVAŞI</span>
+        <h3>Kale Savaşı</h3>
+        <p>Desteni kur, kartlarını meydana sürükle ve rakip kaleyi yık. İster patronlara karşı, ister arkadaşınla.</p>
+        <div class="pills"><span>Sefer haritası</span><span>Deste kurma</span><span>Arkadaşla oyna</span></div>
+        <div class="btns"><a class="btn red" href="https://game-website-5cb506.netlify.app/" target="_blank" rel="noopener">Savaşa gir ↗</a></div>
+      </div>
+      <div class="screen" aria-hidden="true">
+        <div class="cap"><span>Kale Savaşı</span><span>⚔</span></div>
+        <svg class="castle-art" viewBox="0 0 320 200">
+          <rect width="320" height="200" fill="#08080a"/>
+          <circle cx="160" cy="74" r="46" fill="#c4142a" opacity=".35"/>
+          <path fill="#1d1d24" d="M40 200V92h10V80h10v12h10V80h10v12h10v48h30V66h10V52h10v14h10V44l10-18 10 18v22h10V52h10v14h10v74h30V92h10V80h10v12h10V80h10v12h10v108Z"/>
+          <path fill="#08080a" d="M146 200v-38a14 14 0 0 1 28 0v38Z"/>
+          <g fill="#121216" stroke="#ff2e43" stroke-width="2.5">
+            <rect x="92" y="112" width="50" height="70" rx="6" transform="rotate(-16 117 147)"/>
+            <rect x="178" y="112" width="50" height="70" rx="6" transform="rotate(16 203 147)"/>
+            <rect x="135" y="100" width="50" height="72" rx="6"/>
+          </g>
+          <path fill="#f4f2f3" d="M160 108l5 10v28h-10v-28ZM147 146h26v6h-26ZM157 152h6v10h-6Z"/><circle cx="160" cy="165" r="4" fill="#f4f2f3"/>
+        </svg>
+        <div class="run">Kapıyı Aç</div>
       </div>
     </article>
   </div>
@@ -862,5 +897,13 @@ try{ if(localStorage.getItem("dil")==="en") setLang(true); }catch(e){}
   const ek={"OYUNLAR":"GAMES","OYUN ODASI":"GAME ROOM","Laboratuvarda oyna":"Play in the lab","OYUN 01 / SİNYAL KOŞUSU":"GAME 01 / SIGNAL RUN","Sinyali baz istasyonundan az çeken modeme ulaştır. Yolda 999 duvar var, sinyalin de zamanla zayıflıyor.":"Carry the signal from the base station to a weak router. 999 walls are in the way, and your signal fades over time.","999 duvar":"999 walls","Kalkan":"Shield","Kostüm mağazası":"Costume shop","Oyunu oyna":"Play the game","Uçmaya Başla":"Start Flying","OYUN 02 / HAFTALIK YARIŞ":"GAME 02 / WEEKLY RACE","Günün Sorusu":"Question of the Day","Her gün bir soru ve bir Wordle. Puan topla, haftalık sıralamada zirveye çık, haftanın ödülünü kap.":"One question and one Wordle every day (in Turkish). Collect points, top the weekly ranking and win the prize.","Günlük soru":"Daily question","Haftalık ödül":"Weekly prize","Yarışmaya katıl ↗":"Join the race ↗","+10 puan":"+10 points","1. sıra":"1st place","senin olabilir":"could be yours","Bugünü Oyna":"Play Today"};
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
   while(w.nextNode()){ const n=w.currentNode, k=n.nodeValue.trim(); if(ek[k]){ const tr=n.parentNode&&nodes.find(x=>x[0]===n); if(!tr){ const eng=n.nodeValue.replace(k,ek[k]); nodes.push([n,n.nodeValue,eng]); if(en) n.nodeValue=eng; } } }
+})();
+</script>
+<script>
+// oyun 03 (ek): yeni metinlerin İngilizcesi
+(()=>{
+  const ek={"OYUN 03 / KART SAVAŞI":"GAME 03 / CARD BATTLE","Kale Savaşı":"Castle Clash","Desteni kur, kartlarını meydana sürükle ve rakip kaleyi yık. İster patronlara karşı, ister arkadaşınla.":"Build your deck, drag your cards onto the field and bring down the enemy castle. Fight bosses or a friend (in Turkish).","Sefer haritası":"Campaign map","Deste kurma":"Deck building","Arkadaşla oyna":"Play with a friend","Savaşa gir ↗":"Enter the battle ↗","Kapıyı Aç":"Open the Gate"};
+  const w=document.createTreeWalker(document.getElementById("kale-kart"),NodeFilter.SHOW_TEXT);
+  while(w.nextNode()){ const n=w.currentNode, k=n.nodeValue.trim(); if(ek[k] && !nodes.some(x=>x[0]===n)){ const eng=n.nodeValue.replace(k,ek[k]); nodes.push([n,n.nodeValue,eng]); if(en) n.nodeValue=eng; } }
 })();
 </script>
