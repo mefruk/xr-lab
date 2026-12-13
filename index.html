@@ -153,6 +153,15 @@ form .btn{align-self:flex-start}
 @media (min-width:860px) and (min-height:640px){#oyunlar #kale-kart{top:calc(env(safe-area-inset-top,0px) + 84px)}}
 .castle-art{display:block;width:100%;height:auto;border-radius:10px}
 </style>
+<style>
+/* oyun 04 (ek): kartın her yeri oyuna gider */
+#buyu-kart{transition:border-color .25s}
+#buyu-kart:hover,#buyu-kart:focus-within{border-color:var(--red)}
+#buyu-kart .btn.red::after{content:"";position:absolute;inset:0;border-radius:28px;z-index:2}
+#buyu-kart .btn.red:hover{transform:none}
+@media not all and (min-width:860px) and (min-height:640px){#buyu-kart{position:relative}}
+@media (min-width:860px) and (min-height:640px){#oyunlar #buyu-kart{top:calc(env(safe-area-inset-top,0px) + 112px)}}
+</style>
 <div id="intro">
   <div class="n" style="animation-delay:.15s">Mefruk</div>
   <div class="n" style="animation-delay:.9s">Clathrus</div>
@@ -283,6 +292,27 @@ form .btn{align-self:flex-start}
           <path fill="#f4f2f3" d="M160 108l5 10v28h-10v-28ZM147 146h26v6h-26ZM157 152h6v10h-6Z"/><circle cx="160" cy="165" r="4" fill="#f4f2f3"/>
         </svg>
         <div class="run">Kapıyı Aç</div>
+      </div>
+    </article>
+    <article class="card" id="buyu-kart">
+      <div>
+        <span class="eye">OYUN 04 / BÜYÜ DÜELLOSU</span>
+        <h3>Büyü Düellosu</h3>
+        <p>Rakibin büyüsünü yakala, geri fırlat ya da kendininkiyle birleştir. Her zaferde yeni rakipler ve güçler açılır.</p>
+        <div class="pills"><span>Boss dövüşleri</span><span>Deste kurma</span><span>Gelişim ağacı</span></div>
+        <div class="btns"><a class="btn red" href="https://sonbuyu.netlify.app/" target="_blank" rel="noopener">Düelloya gir ↗</a></div>
+      </div>
+      <div class="screen" aria-hidden="true">
+        <div class="cap"><span>Büyü Düellosu</span><span>✦</span></div>
+        <svg class="game-art" viewBox="0 0 320 200">
+          <rect width="320" height="200" fill="#08080a"/>
+          <path d="M40 150L92 112M280 150L228 112" stroke="#a09da6" stroke-width="7" stroke-linecap="round"/>
+          <path d="M94 110l18-12 12 6 18-10 16 8" fill="none" stroke="#ff2e43" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M226 110l-18-14-14 8-16-12-20 10" fill="none" stroke="#f4f2f3" stroke-width="5" stroke-linejoin="round"/>
+          <circle cx="160" cy="101" r="30" fill="#c4142a" opacity=".4"/>
+          <path d="M160 74l7 20 20 7-20 7-7 20-7-20-20-7 20-7Z" fill="#ffd54a"/>
+        </svg>
+        <div class="run">Asanı Çek</div>
       </div>
     </article>
   </div>
@@ -931,6 +961,14 @@ try{ if(localStorage.getItem("dil")==="en") setLang(true); }catch(e){}
 (()=>{
   const ek={"OYUN 03 / KART SAVAŞI":"GAME 03 / CARD BATTLE","Kale Savaşı":"Castle Clash","Desteni kur, kartlarını meydana sürükle ve rakip kaleyi yık. İster patronlara karşı, ister arkadaşınla.":"Build your deck, drag your cards onto the field and bring down the enemy castle. Fight bosses or a friend (in Turkish).","Sefer haritası":"Campaign map","Deste kurma":"Deck building","Arkadaşla oyna":"Play with a friend","Savaşa gir ↗":"Enter the battle ↗","Kapıyı Aç":"Open the Gate"};
   const w=document.createTreeWalker(document.getElementById("kale-kart"),NodeFilter.SHOW_TEXT);
+  while(w.nextNode()){ const n=w.currentNode, k=n.nodeValue.trim(); if(ek[k] && !nodes.some(x=>x[0]===n)){ const eng=n.nodeValue.replace(k,ek[k]); nodes.push([n,n.nodeValue,eng]); if(en) n.nodeValue=eng; } }
+})();
+</script>
+<script>
+// oyun 04 (ek): yeni metinlerin İngilizcesi
+(()=>{
+  const ek={"OYUN 04 / BÜYÜ DÜELLOSU":"GAME 04 / SPELL DUEL","Büyü Düellosu":"Spell Duel","Rakibin büyüsünü yakala, geri fırlat ya da kendininkiyle birleştir. Her zaferde yeni rakipler ve güçler açılır.":"Catch your rival's spell, throw it back or combine it with yours. Every win unlocks new rivals and powers (in Turkish).","Boss dövüşleri":"Boss fights","Deste kurma":"Deck building","Gelişim ağacı":"Skill tree","Düelloya gir ↗":"Enter the duel ↗","Asanı Çek":"Draw Your Wand"};
+  const w=document.createTreeWalker(document.getElementById("buyu-kart"),NodeFilter.SHOW_TEXT);
   while(w.nextNode()){ const n=w.currentNode, k=n.nodeValue.trim(); if(ek[k] && !nodes.some(x=>x[0]===n)){ const eng=n.nodeValue.replace(k,ek[k]); nodes.push([n,n.nodeValue,eng]); if(en) n.nodeValue=eng; } }
 })();
 </script>
