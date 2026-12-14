@@ -343,6 +343,19 @@ html:has(#pcw-dlg[open]){overflow:hidden}
   transition:max-width .35s ease,opacity .25s ease,margin .35s ease
 }
 
+
+/* Monopoly öncesi Firebase kurulum uyarısı */
+#monopoly-setup-overlay{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.78);backdrop-filter:blur(7px)}
+#monopoly-setup-overlay.show{display:flex}
+#monopoly-setup-card{width:min(620px,100%);max-height:90vh;overflow:auto;background:var(--panel,#171717);color:var(--fg,#fff);border:1px solid var(--line,#444);border-radius:20px;padding:clamp(20px,4vw,30px);box-shadow:0 24px 90px #0009}
+#monopoly-setup-card h2{margin:0 0 10px;font:700 1.45rem var(--head,inherit)}
+#monopoly-setup-card p{color:var(--mut,#aaa);line-height:1.55;margin:8px 0 14px}
+#monopoly-setup-card pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#090d0b;color:#c9f7d5;border:1px solid #31523b;border-radius:12px;padding:14px;font:12px/1.55 ui-monospace,monospace;max-height:34vh;overflow:auto}
+.monopoly-setup-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.monopoly-setup-actions button{cursor:pointer;border:1px solid var(--line,#555);border-radius:10px;padding:11px 16px;font:600 14px inherit}
+#monopoly-setup-copy{background:#245b38;color:white;border-color:#36784d}
+#monopoly-setup-go{background:var(--red,#c4142a);color:white;border-color:transparent}
+
 </style>
 </head>
 <body>
@@ -497,6 +510,29 @@ html:has(#pcw-dlg[open]){overflow:hidden}
           <div class="pod-tags"><span>Sefer haritası</span><span>Deste kurma</span></div>
           <div class="pod-actions">
             <a class="btn red sm" href="https://game-website-5cb506.netlify.app/" target="_blank" rel="noopener">Savaşa gir ↗</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Oyun 04: Monopoly -->
+    <article class="logo-pod" id="monopoly-kart" tabindex="0" aria-label="Monopoly">
+      <a class="pod-emblem" style="background:#153d2b;color:#fff;text-decoration:none" href="https://remarkable-truffle-eec88d.netlify.app" target="_blank" rel="noopener" aria-label="Monopoly oyununu aç">
+        <svg viewBox="0 0 64 64" role="img" aria-label="Monopoly">
+          <rect x="7" y="7" width="50" height="50" rx="9" fill="#f5e8c8" stroke="#d5bd83" stroke-width="2"/>
+          <path d="M16 48V17h8l8 14 8-14h8v31h-8V30l-8 13-8-13v18z" fill="#153d2b"/>
+          <circle cx="49" cy="15" r="5" fill="#c4142a"/>
+        </svg>
+        <span class="pod-badge">MONOPOLY</span>
+      </a>
+      <div class="pod-drawer">
+        <div class="pod-inner">
+          <span class="pod-kicker">OYUN 04 / EMLAK & STRATEJİ</span>
+          <h3>Monopoly</h3>
+          <p>Mülkleri satın al, kira topla ve rakiplerini geride bırakarak tahtanın hâkimi ol.</p>
+          <div class="pod-tags"><span>Strateji</span><span>Ekonomi</span></div>
+          <div class="pod-actions">
+            <a class="btn red sm" href="https://remarkable-truffle-eec88d.netlify.app" target="_blank" rel="noopener">Monopoly'yi oyna ↗</a>
           </div>
         </div>
       </div>
@@ -1264,6 +1300,11 @@ const EN = {
   "OYUN ODASI": "GAME ROOM",
   "Laboratuvarda oyna": "Play in the lab",
   "Oyunları incelemek ve başlatmak için logoların üzerine gelin.": "Hover over the logos to inspect and launch games.",
+  "OYUN 04 / EMLAK & STRATEJİ": "GAME 04 / PROPERTY & STRATEGY",
+  "Mülkleri satın al, kira topla ve rakiplerini geride bırakarak tahtanın hâkimi ol.": "Buy properties, collect rent and outplay your rivals to dominate the board.",
+  "Strateji": "Strategy",
+  "Ekonomi": "Economy",
+  "Monopoly'yi oyna ↗": "Play Monopoly ↗",
   "OYUN 01 / SİNYAL KOŞUSU": "GAME 01 / SIGNAL RUN",
   "Sinyali baz istasyonundan modeme ulaştır. Yolda 999 duvar var, sinyalin zamanla zayıflıyor.": "Carry the signal from the base station to the router. 999 walls are in the way, and your signal fades over time.",
   "999 duvar": "999 walls",
@@ -1905,5 +1946,47 @@ ${[L,E].map((grp,n)=>(n?`<h3 style="font-size:1.15rem;font-weight:800;margin-top
   document.getElementById("lang")?.addEventListener("click", updateLabel);
 })();
 </script>
+
+<div id="monopoly-setup-overlay" role="dialog" aria-modal="true" aria-labelledby="monopoly-setup-title">
+  <section id="monopoly-setup-card">
+    <h2 id="monopoly-setup-title">⚠️ Monopoly'ye girmeden önce</h2>
+    <p>Oyuna giriş yapmadan önce aşağıdaki Firebase kodunu kopyalayın ve Monopoly sitesinin <strong>sağ üst köşesindeki bağlantı alanına</strong> yapıştırın.</p>
+    <pre id="monopoly-firebase-config">{
+  "apiKey": "AIzaSyBGVo8TI7nOEC2XEYkFumX4na2swZbdws",
+  "authDomain": "monoply-oyun.firebaseapp.com",
+  "projectId": "monoply-oyun",
+  "storageBucket": "monoply-oyun.firebasestorage.app",
+  "messagingSenderId": "972097454350",
+  "appId": "1:972097454350:web:650181b8cba70be1fd975f",
+  "measurementId": "G-MGG7TR66LL"
+}</pre>
+    <div class="monopoly-setup-actions">
+      <button type="button" id="monopoly-setup-copy">Kodu kopyala</button>
+      <button type="button" id="monopoly-setup-go">Devam et ve Monopoly'yi aç ↗</button>
+      <button type="button" id="monopoly-setup-close">Vazgeç</button>
+    </div>
+  </section>
+</div>
+<script>
+(()=>{
+  const overlay=document.getElementById('monopoly-setup-overlay');
+  const gameUrl='https://remarkable-truffle-eec88d.netlify.app';
+  const config=document.getElementById('monopoly-firebase-config').textContent.trim();
+  let pending=false;
+  document.querySelectorAll('#monopoly-kart a[href="'+gameUrl+'"], #monopoly-kart a[href="'+gameUrl+'/"]')
+    .forEach(link=>link.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();pending=true;overlay.classList.add('show');document.getElementById('monopoly-setup-copy').focus();},true));
+  document.getElementById('monopoly-setup-copy').addEventListener('click',async()=>{
+    const btn=document.getElementById('monopoly-setup-copy');
+    try{await navigator.clipboard.writeText(config);btn.textContent='Kopyalandı ✓';}
+    catch(_){const area=document.createElement('textarea');area.value=config;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();try{document.execCommand('copy');btn.textContent='Kopyalandı ✓';}catch(e){btn.textContent='Kopyalanamadı; kodu seçip kopyalayın';}area.remove();}
+  });
+  document.getElementById('monopoly-setup-go').addEventListener('click',()=>{if(!pending)return;pending=false;overlay.classList.remove('show');window.open(gameUrl,'_blank','noopener');});
+  const close=()=>{pending=false;overlay.classList.remove('show');};
+  document.getElementById('monopoly-setup-close').addEventListener('click',close);
+  overlay.addEventListener('click',e=>{if(e.target===overlay)close();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('show'))close();});
+})();
+</script>
+
 </body>
 </html>
