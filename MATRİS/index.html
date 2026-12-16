@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MATRİS — Yeni Nesil Akıllı QR Kod Stüdyosu</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- QRCode.js Kütüphanesi -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #060913;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Arka Plan Dijital Kareli Matris Izgara Dokusu */
+    .matrix-grid-bg {
+      background-size: 36px 36px;
+      background-image: 
+        linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse 85% 70% at 50% 15%, #000 60%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 15%, #000 60%, transparent 100%);
+    }
+
+    /* Cam Panel Efekti */
+    .glass-panel {
+      background: rgba(13, 19, 35, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(56, 189, 248, 0.14);
+      box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Aktif Sekme Stili */
+    .tab-active {
+      background: linear-gradient(135deg, #06b6d4 0%, #2563eb 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 20px -2px rgba(6, 182, 212, 0.4);
+    }
+
+    /* Özel Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #060913; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative selection:bg-cyan-500 selection:text-slate-950">
+
+  <!-- Arka Plan Işık Hüzmeleri ve Matris Dokusu -->
+  <div class="fixed inset-0 pointer-events-none z-0">
+    <div class="absolute inset-0 matrix-grid-bg"></div>
+    <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[750px] h-[380px] bg-cyan-500/15 blur-[130px] rounded-full"></div>
+    <div class="absolute top-1/3 -right-32 w-[450px] h-[450px] bg-indigo-600/12 blur-[140px] rounded-full"></div>
+    <div class="absolute bottom-0 -left-32 w-[400px] h-[400px] bg-sky-500/10 blur-[140px] rounded-full"></div>
+  </div>
+
+  <!-- Bilgilendirme Bildirimi (Toast Mesaj Kutusu - alert() yerine) -->
+  <div id="toast-box" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="glass-panel border-cyan-500/40 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-xs sm:text-sm font-medium text-white">
+      <span id="toast-icon" class="text-base">ℹ️</span>
+      <span id="toast-msg">Bildirim mesajı</span>
+    </div>
+  </div>
+
+  <!-- Üst Menü (Navbar) -->
+  <header class="relative z-40 border-b border-slate-800/70 bg-slate-950/75 backdrop-blur-xl sticky top-0">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Sol: MATRİS Özel Pikselli M Amblemi -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 via-sky-500 to-indigo-600 p-[1.5px] shadow-lg shadow-cyan-500/20">
+          <div class="w-full h-full bg-[#090e1c] rounded-[10.5px] flex items-center justify-center">
+            <!-- Özel Pikselli Matris M Logosu -->
+            <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none">
+              <defs>
+                <linearGradient id="mGrad" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#22d3ee"/>
+                  <stop offset="1" stop-color="#6366f1"/>
+                </linearGradient>
+              </defs>
+              <!-- Sol üst QR hedef karesi -->
+              <rect x="4" y="4" width="8" height="8" rx="1.5" stroke="url(#mGrad)" stroke-width="2.2"/>
+              <rect x="6.8" y="6.8" width="2.4" height="2.4" fill="#22d3ee"/>
+              <!-- Dijital piksel dağılımı -->
+              <path d="M15 6H18V9H15V6ZM15 12H18V15H15V12ZM11 15H14V18H11V15Z" fill="url(#mGrad)"/>
+              <!-- Geometrik M çizgisi -->
+              <path d="M6 16V26H11V21L16 25L26 16V26" stroke="url(#mGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M21 6H26V11" stroke="url(#mGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span class="font-extrabold text-xl tracking-wider bg-gradient-to-r from-white via-cyan-200 to-sky-400 bg-clip-text text-transparent">MATRİS</span>
+          <span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[10px] font-bold tracking-wider uppercase bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+            v2.0 Studio
+          </span>
+        </div>
+      </div>
+
+      <!-- Sağ: Siteye Dön Butonu -->
+      <a href="https://xr-labs-dynamics.netlify.app/" id="back-to-hub-btn"
+         class="group inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 hover:border-cyan-500/40 px-4 py-2 rounded-xl transition-all shadow-sm">
+        <span class="text-cyan-400 group-hover:-translate-x-0.5 transition-transform">←</span>
+        <span>Siteye Dön</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero (Karşılama) Alanı -->
+  <section class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-10 pb-6 text-center">
+    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-900/90 border border-slate-800 text-xs text-slate-300 mb-4 shadow-inner">
+      <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+      <span>Sınırsız • Reklamsız • Süresi Dolmayan QR Kodlar</span>
+    </div>
+    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white max-w-3xl mx-auto leading-tight">
+      Verilerinizi Saniyeler İçinde <span class="bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-400 bg-clip-text text-transparent">Akıllı Matrislere</span> Dönüştürün
+    </h1>
+    <p class="mt-3 text-sm sm:text-base text-slate-400 max-w-2xl mx-auto">
+      Web bağlantıları, tek dokunuşla Wi-Fi girişi, IBAN transferleri ve WhatsApp mesajları için logolu ve etiketli yüksek çözünürlüklü QR kodlar tasarlayın.
+    </p>
+
+    <!-- 3 Güven & Özellik Rozeti -->
+    <div class="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-5 text-xs text-slate-300">
+      <span class="flex items-center gap-2 bg-slate-900/75 border border-slate-800/90 px-3.5 py-2 rounded-xl shadow-sm">
+        <span class="text-cyan-400">⚡</span> Anında Canlı Önizleme
+      </span>
+      <span class="flex items-center gap-2 bg-slate-900/75 border border-slate-800/90 px-3.5 py-2 rounded-xl shadow-sm">
+        <span class="text-emerald-400">🔒</span> %100 Tarayıcı İçi Gizlilik
+      </span>
+      <span class="flex items-center gap-2 bg-slate-900/75 border border-slate-800/90 px-3.5 py-2 rounded-xl shadow-sm">
+        <span class="text-indigo-400">🖼️</span> Merkeze Logo & Etiket Desteği
+      </span>
+    </div>
+  </section>
+
+  <!-- Ana Çalışma Alanı -->
+  <main class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 py-4 flex-grow">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+
+      <!-- SOL KOLON: Kontrol Paneli (7 birim) -->
+      <div class="lg:col-span-7 space-y-6">
+        
+        <!-- 4 Kategori Sekmesi -->
+        <div class="glass-panel p-2 rounded-2xl grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button onclick="switchTab('url')" id="tab-url" class="tab-active py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2">
+            <span>🔗</span> Link / Metin
+          </button>
+          <button onclick="switchTab('wifi')" id="tab-wifi" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all flex items-center justify-center gap-2">
+            <span>📶</span> Wi-Fi Ağı
+          </button>
+          <button onclick="switchTab('iban')" id="tab-iban" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all flex items-center justify-center gap-2">
+            <span>💳</span> IBAN
+          </button>
+          <button onclick="switchTab('whatsapp')" id="tab-whatsapp" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all flex items-center justify-center gap-2">
+            <span>💬</span> WhatsApp
+          </button>
+        </div>
+
+        <!-- Veri Girişi ve Tasarım Ayarları Kartı -->
+        <div class="glass-panel p-6 rounded-2xl space-y-6">
+          
+          <!-- 1. URL / Metin Formu -->
+          <div id="form-url" class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold uppercase tracking-wider text-cyan-400">1. İçerik Bilgisi</label>
+              <span class="text-[11px] text-slate-500">URL veya düz metin</span>
+            </div>
+            <textarea id="input-url" rows="3" placeholder="https://ornek.com veya herhangi bir metin yazın..."
+              class="w-full bg-slate-950/80 border border-slate-800 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 rounded-xl p-3.5 text-sm text-white placeholder-slate-600 outline-none transition-all">https://mefruk.github.io/matris/</textarea>
+          </div>
+
+          <!-- 2. Wi-Fi Formu -->
+          <div id="form-wifi" class="hidden space-y-4">
+            <label class="block text-xs font-bold uppercase tracking-wider text-cyan-400">1. Wi-Fi Bağlantı Bilgileri</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium text-slate-400 mb-1.5">Ağ Adı (SSID)</label>
+                <input type="text" id="wifi-ssid" placeholder="Örn: Ev_WiFi_5G"
+                  class="w-full bg-slate-950/80 border border-slate-800 focus:border-cyan-500 rounded-xl p-3 text-sm text-white outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-400 mb-1.5">Güvenlik Türü</label>
+                <select id="wifi-type" class="w-full bg-slate-950/80 border border-slate-800 focus:border-cyan-500 rounded-xl p-3 text-sm text-white outline-none">
+                  <option value="WPA">WPA / WPA2 (Standart)</option>
+                  <option value="WEP">WEP</option>
+                  <option value="nopass">Şifresiz Ağ</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1.5">Wi-Fi Şifresi</label>
+              <input type="text" id="wifi-pass" placeholder="Ağ şifresini girin..."
+                class="w-full bg-slate-950/80 border border-slate-800 focus:border-cyan-500 rounded-xl p-3 text-sm text-white outline-none" />
+            </div>
+          </div>
+
+          <!-- 3. IBAN Formu (4'lü Blok Formatlı) -->
+          <div id="form-iban" class="hidden space-y-4">
+            <label class="block text-xs font-bold uppercase tracking-wider text-cyan-400">1. Banka & IBAN Bilgileri</label>
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1.5">Alıcı Adı Soyadı / Ünvan</label>
+              <input type="text" id="iban-name" placeholder="Örn: Ahmet Yılmaz"
+                class="w-full bg-slate-950/80 border border-slate-800 focus:border-cyan-500 rounded-xl p-3 text-sm text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1.5">IBAN Numarası (Otomatik 4'lü Blok Formatlı)</label>
+              <input type="text" id="iban-no" maxlength="32" placeholder="TR00 0000 0000 0000 0000 0000 00"
+                class="w-full bg-slate-950/80 border border-slate-800 focus:border-cyan-500 rounded-xl p-3 text-sm font-mono-code text-white uppercase outline-none" />
+            </div>
+          </div>
+
+          <!-- 4. WhatsApp Formu -->
+          <div id="form-whatsapp" class="hidden space-y-4">
+            <label class="block text-xs font-bold uppercase tracking-wider text-cyan-400">1. WhatsApp Sohbet Bilgileri</label>
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1.5">Telefon Numarası (Başında + olmadan ülke kodu ile)</label>
+              <input type="tel" id="wa-phone" placeholder="905551234567"
+                class="w-full bg-slate-950/80 border border-slate-800 focus:border-cyan-500 rounded-xl p-3 text-sm text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1.5">Otomatik Mesaj (İsteğe Bağlı)</label>
+              <input type="text" id="wa-msg" placeholder="Merhaba, bilgi almak istiyorum."
+                class="w-full bg-slate-950/80 border border-slate-800 focus:border-cyan-500 rounded-xl p-3 text-sm text-white outline-none" />
+            </div>
+          </div>
+
+          <hr class="border-slate-800/80" />
+
+          <!-- Renk & Tema Seçimi -->
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">2. Renk & Tema Seçimi</span>
+              <!-- 5 Hazır Renk Teması Butonu -->
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] text-slate-500 mr-1">Hazır Temalar:</span>
+                <button onclick="applyPreset('#090d16', '#ffffff', 'Klasik Siyah')" title="Klasik Siyah" class="w-6 h-6 rounded-full bg-slate-950 border-2 border-white shadow hover:scale-110 transition-transform"></button>
+                <button onclick="applyPreset('#0284c7', '#f0f9ff', 'Siber Mavi')" title="Siber Mavi" class="w-6 h-6 rounded-full bg-sky-600 border-2 border-sky-100 shadow hover:scale-110 transition-transform"></button>
+                <button onclick="applyPreset('#059669', '#ecfdf5', 'Zümrüt Yeşili')" title="Zümrüt Yeşili" class="w-6 h-6 rounded-full bg-emerald-600 border-2 border-emerald-100 shadow hover:scale-110 transition-transform"></button>
+                <button onclick="applyPreset('#4f46e5', '#eef2ff', 'İndigo Mor')" title="İndigo Mor" class="w-6 h-6 rounded-full bg-indigo-600 border-2 border-indigo-100 shadow hover:scale-110 transition-transform"></button>
+                <button onclick="applyPreset('#38bdf8', '#090d16', 'Karanlık Mod Matris')" title="Karanlık Mod Matris" class="w-6 h-6 rounded-full bg-cyan-400 border-2 border-slate-900 shadow hover:scale-110 transition-transform"></button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+              <!-- Ön Plan (Matris) Rengi -->
+              <div class="bg-slate-950/70 p-3 rounded-xl border border-slate-800/90">
+                <label class="block text-[11px] text-slate-400 mb-1.5">Matris Rengi</label>
+                <div class="flex items-center gap-2">
+                  <input type="color" id="color-dark" value="#090d16" class="w-7 h-7 rounded-lg cursor-pointer bg-transparent border-0" />
+                  <span id="color-dark-text" class="text-xs font-mono-code text-slate-300">#090D16</span>
+                </div>
+              </div>
+
+              <!-- Arka Plan (Zemin) Rengi -->
+              <div class="bg-slate-950/70 p-3 rounded-xl border border-slate-800/90">
+                <label class="block text-[11px] text-slate-400 mb-1.5">Zemin Rengi</label>
+                <div class="flex items-center gap-2">
+                  <input type="color" id="color-light" value="#ffffff" class="w-7 h-7 rounded-lg cursor-pointer bg-transparent border-0" />
+                  <span id="color-light-text" class="text-xs font-mono-code text-slate-300">#FFFFFF</span>
+                </div>
+              </div>
+
+              <!-- Çözünürlük Seçimi -->
+              <div class="bg-slate-950/70 p-3 rounded-xl border border-slate-800/90 col-span-2 sm:col-span-1">
+                <label class="block text-[11px] text-slate-400 mb-1.5">Çıktı Çözünürlüğü</label>
+                <select id="qr-size" class="w-full bg-slate-900 text-xs text-white rounded-lg p-1.5 border border-slate-700 outline-none">
+                  <option value="512">512px (Web)</option>
+                  <option value="1024" selected>1024px (HD)</option>
+                  <option value="2048">2048px (Baskı)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Alt Etiket Yazısı (Frame Text) & Merkeze Logo Ekleme -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+              <!-- Alt Etiket Girişi -->
+              <div class="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800/90">
+                <label class="block text-xs font-medium text-slate-300 mb-1.5">Alt Etiket Yazısı (Frame)</label>
+                <input type="text" id="frame-text" maxlength="22" placeholder="Örn: BENİ OKUT / WI-FI"
+                  class="w-full bg-slate-900 border border-slate-700 focus:border-cyan-500 rounded-lg px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none" />
+              </div>
+
+              <!-- Merkeze Logo / İkon Yükleme -->
+              <div class="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800/90 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 overflow-hidden">
+                  <div class="w-9 h-9 rounded-lg bg-slate-900 flex-shrink-0 flex items-center justify-center text-base border border-slate-700 overflow-hidden" id="logo-preview-thumb">
+                    🖼️
+                  </div>
+                  <div class="truncate">
+                    <p class="text-xs font-medium text-slate-200 truncate">Merkez Logo</p>
+                    <p class="text-[10px] text-slate-500 truncate">PNG / JPG / SVG</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 flex-shrink-0">
+                  <label class="cursor-pointer bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-cyan-400 px-3 py-1.5 rounded-lg border border-slate-700 transition-all">
+                    Seç
+                    <input type="file" id="logo-upload" accept="image/*" class="hidden" />
+                  </label>
+                  <button onclick="removeLogo()" id="remove-logo-btn" class="hidden text-xs text-rose-400 hover:text-rose-300 px-2 py-1.5 rounded-lg hover:bg-rose-500/10" title="Logoyu Kaldır">
+                    ✕
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Son Üretilen Matrisler Geçmişi (localStorage) -->
+        <div id="history-section" class="hidden glass-panel p-5 rounded-2xl space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Son Üretilen Matrisler</h3>
+            <button onclick="clearHistory()" class="text-xs text-slate-500 hover:text-rose-400 transition-colors">Geçmişi Temizle</button>
+          </div>
+          <div id="history-list" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- SAĞ KOLON: Canlı Önizleme ve İndirme (5 birim) -->
+      <div class="lg:col-span-5 lg:sticky lg:top-24">
+        <div class="glass-panel p-6 sm:p-7 rounded-2xl flex flex-col items-center text-center space-y-6 relative overflow-hidden">
+          <!-- Üst Gradyan Çizgisi -->
+          <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cyan-400 via-sky-500 to-indigo-600"></div>
+
+          <div class="w-full flex items-center justify-between text-xs">
+            <span class="flex items-center gap-2 font-medium text-slate-300">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Canlı Önizleme
+            </span>
+            <span id="badge-type" class="bg-cyan-500/10 text-cyan-400 border border-cyan-500/25 px-3 py-1 rounded-full font-semibold text-[11px]">URL / Metin</span>
+          </div>
+
+          <!-- QR Kod Çizim Canvas'ı -->
+          <div class="p-4 bg-slate-900/90 border border-slate-800 rounded-2xl shadow-2xl flex items-center justify-center">
+            <canvas id="final-qr-canvas" class="max-w-[245px] max-h-[290px] w-full h-auto rounded-xl shadow-md"></canvas>
+          </div>
+          <!-- Gizli yardımcı QR üretici konteyneri -->
+          <div id="hidden-qr-container" class="hidden"></div>
+
+          <div class="space-y-1">
+            <p class="text-xs font-medium text-slate-300">Yüksek Hata Düzeltme Koruması (Seviye H)</p>
+            <p class="text-[11px] text-slate-500">Telefon kameranızı ekrana tutarak anında test edebilirsiniz.</p>
+          </div>
+
+          <!-- Aksiyon Butonları -->
+          <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button onclick="downloadQR()" class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold py-3.5 px-4 rounded-xl shadow-lg shadow-cyan-500/25 transition-all flex items-center justify-center gap-2 text-sm">
+              <span>⬇️</span> PNG İndir
+            </button>
+            <button onclick="copyQRToClipboard()" id="copy-btn" class="w-full bg-slate-900 hover:bg-slate-800 text-slate-200 font-semibold py-3.5 px-4 rounded-xl border border-slate-700 hover:border-slate-600 transition-all flex items-center justify-center gap-2 text-sm">
+              <span>📋</span> Panoya Kopyala
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 3 Sütunlu "Neden MATRİS?" Bilgi Kartları -->
+    <section class="mt-14 pt-10 border-t border-slate-800/60">
+      <div class="text-center mb-8">
+        <h2 class="text-lg sm:text-xl font-bold text-white">Neden MATRİS?</h2>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">Klasik QR oluşturucuların aksine hız, gizlilik ve görsel kalite odaklı tasarlandı.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="glass-panel p-5 rounded-2xl space-y-2.5 hover:border-cyan-500/30 transition-colors">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-lg">🛡️</div>
+          <h3 class="text-sm font-bold text-white">Sıfır Veri Kaydı</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Girdiğiniz Wi-Fi şifreleri, IBAN numaraları veya özel bağlantılar hiçbir sunucuya gönderilmez; tamamen cihazınızda işlenir.</p>
+        </div>
+        <div class="glass-panel p-5 rounded-2xl space-y-2.5 hover:border-indigo-500/30 transition-colors">
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-lg">♾️</div>
+          <h3 class="text-sm font-bold text-white">Süresiz ve Doğrudan</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Araya reklam veya yönlendirme linki koymaz. Ürettiğiniz QR kodlar ömür boyu doğrudan hedef veriye bağlanır.</p>
+        </div>
+        <div class="glass-panel p-5 rounded-2xl space-y-2.5 hover:border-emerald-500/30 transition-colors">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-lg">📐</div>
+          <h3 class="text-sm font-bold text-white">Baskıya Hazır Çözünürlük</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">2048x2048 piksele kadar net çıktı alarak kartvizit, menü, afiş ve vitrin tasarımlarınızda bozulma olmadan kullanabilirsiniz.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Alt Bilgi (Footer) -->
+  <footer class="relative z-10 mt-12 border-t border-slate-800/60 bg-slate-950/50 py-6">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-slate-300">MATRİS</span>
+        <span>•</span>
+        <span>Akıllı 2D Matris & QR Kod Stüdyosu</span>
+      </div>
+      <div>
+        Ortak Web Projesi Kapsamında Geliştirilmiştir
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let currentTab = 'url';
+    let uploadedLogoImg = null;
+    let toastTimeout = null;
+
+    const tabLabels = {
+      url: 'URL / Metin',
+      wifi: 'Wi-Fi Ağı',
+      iban: 'IBAN Transfer',
+      whatsapp: 'WhatsApp'
+    };
+
+    // Özel Toast Bildirim Fonksiyonu (alert() yerine)
+    function showToast(message, icon = 'ℹ️') {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-msg').textContent = message;
+      document.getElementById('toast-icon').textContent = icon;
+      
+      box.classList.remove('translate-y-24', 'opacity-0');
+      box.classList.add('translate-y-0', 'opacity-100');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add('translate-y-24', 'opacity-0');
+        box.classList.remove('translate-y-0', 'opacity-100');
+      }, 3000);
+    }
+
+    // Sekme Değiştirme
+    function switchTab(tab) {
+      currentTab = tab;
+      ['url', 'wifi', 'iban', 'whatsapp'].forEach(t => {
+        document.getElementById(`form-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`tab-${t}`);
+        btn.classList.remove('tab-active');
+        btn.classList.add('text-slate-400');
+      });
+      document.getElementById(`form-${tab}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`tab-${tab}`);
+      activeBtn.classList.add('tab-active');
+      activeBtn.classList.remove('text-slate-400');
+      document.getElementById('badge-type').textContent = tabLabels[tab];
+      generateQR();
+    }
+
+    // Hazır Renk Teması Uygulama
+    function applyPreset(dark, light, themeName) {
+      document.getElementById('color-dark').value = dark;
+      document.getElementById('color-light').value = light;
+      document.getElementById('color-dark-text').textContent = dark.toUpperCase();
+      document.getElementById('color-light-text').textContent = light.toUpperCase();
+      generateQR();
+      if (themeName) showToast(`${themeName} teması uygulandı`, '🎨');
+    }
+
+    // IBAN 4'lü Blok Formatlama
+    document.getElementById('iban-no').addEventListener('input', function (e) {
+      let val = e.target.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+      e.target.value = val.replace(/(.{4})/g, '$1 ').trim();
+      generateQR();
+    });
+
+    // Tüm Inputları Canlı Dinle
+    ['input-url', 'wifi-ssid', 'wifi-type', 'wifi-pass', 'iban-name', 'wa-phone', 'wa-msg', 'qr-size', 'frame-text'].forEach(id => {
+      document.getElementById(id).addEventListener('input', generateQR);
+    });
+
+    document.getElementById('color-dark').addEventListener('input', (e) => {
+      document.getElementById('color-dark-text').textContent = e.target.value.toUpperCase();
+      generateQR();
+    });
+    document.getElementById('color-light').addEventListener('input', (e) => {
+      document.getElementById('color-light-text').textContent = e.target.value.toUpperCase();
+      generateQR();
+    });
+
+    // Logo Yükleme
+    document.getElementById('logo-upload').addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        const img = new Image();
+        img.onload = function () {
+          uploadedLogoImg = img;
+          document.getElementById('logo-preview-thumb').innerHTML = `<img src="${event.target.result}" class="w-full h-full object-cover" />`;
+          document.getElementById('remove-logo-btn').classList.remove('hidden');
+          generateQR();
+          showToast('Logo merkeze yerleştirildi', '🖼️');
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Logo Kaldırma
+    function removeLogo() {
+      uploadedLogoImg = null;
+      document.getElementById('logo-upload').value = '';
+      document.getElementById('logo-preview-thumb').innerHTML = '🖼️';
+      document.getElementById('remove-logo-btn').classList.add('hidden');
+      generateQR();
+      showToast('Merkez logo kaldırıldı', '🗑️');
+    }
+
+    // Aktif Sekmeye Göre QR İçeriğini Hazırla
+    function getQRPayload() {
+      if (currentTab === 'url') {
+        return document.getElementById('input-url').value.trim() || 'https://mefruk.github.io/matris/';
+      }
+      if (currentTab === 'wifi') {
+        const ssid = document.getElementById('wifi-ssid').value.trim() || 'AgAdi';
+        const type = document.getElementById('wifi-type').value;
+        const pass = document.getElementById('wifi-pass').value;
+        return `WIFI:T:${type};S:${ssid};P:${pass};;`;
+      }
+      if (currentTab === 'iban') {
+        const name = document.getElementById('iban-name').value.trim();
+        const iban = document.getElementById('iban-no').value.replace(/\s+/g, '');
+        return name ? `Alıcı: ${name}\nIBAN: ${iban}` : (iban || 'TR000000000000000000000000');
+      }
+      if (currentTab === 'whatsapp') {
+        const phone = document.getElementById('wa-phone').value.replace(/[^0-9]/g, '') || '905550000000';
+        const msg = encodeURIComponent(document.getElementById('wa-msg').value.trim());
+        return `https://wa.me/${phone}${msg ? '?text=' + msg : ''}`;
+      }
+    }
+
+    // Ana QR Kod Çizim Fonksiyonu (Yüksek Hata Düzeltme Seviye H, Padding, Etiket Şeridi ve Logo)
+    function generateQR() {
+      const payload = getQRPayload();
+      const size = parseInt(document.getElementById('qr-size').value);
+      const colorDark = document.getElementById('color-dark').value;
+      const colorLight = document.getElementById('color-light').value;
+      const frameText = document.getElementById('frame-text').value.trim();
+
+      const hiddenContainer = document.getElementById('hidden-qr-container');
+      hiddenContainer.innerHTML = '';
+
+      try {
+        new QRCode(hiddenContainer, {
+          text: payload,
+          width: size,
+          height: size,
+          colorDark: colorDark,
+          colorLight: colorLight,
+          correctLevel: QRCode.CorrectLevel.H
+        });
+      } catch (err) {
+        console.error('QR üretim hatası:', err);
+        return;
+      }
+
+      setTimeout(() => {
+        const sourceCanvas = hiddenContainer.querySelector('canvas');
+        if (!sourceCanvas) return;
+
+        const finalCanvas = document.getElementById('final-qr-canvas');
+        const padding = Math.round(size * 0.065);
+        const extraBottom = frameText ? Math.round(size * 0.14) : 0;
+
+        finalCanvas.width = size + padding * 2;
+        finalCanvas.height = size + padding * 2 + extraBottom;
+
+        const ctx = finalCanvas.getContext('2d');
+        // Arka plan (Quiet Zone)
+        ctx.fillStyle = colorLight;
+        ctx.fillRect(0, 0, finalCanvas.width, finalCanvas.height);
+
+        // QR Matrisini Çiz
+        ctx.drawImage(sourceCanvas, padding, padding, size, size);
+
+        // Alt Etiket Şeridi Varsa Çiz
+        if (frameText) {
+          const badgeHeight = Math.round(size * 0.10);
+          const badgeY = size + padding * 1.4;
+          const badgeWidth = size * 0.74;
+          const badgeX = (finalCanvas.width - badgeWidth) / 2;
+
+          ctx.fillStyle = colorDark;
+          roundRect(ctx, badgeX, badgeY, badgeWidth, badgeHeight, Math.round(badgeHeight * 0.35));
+          ctx.fill();
+
+          ctx.fillStyle = colorLight;
+          ctx.font = `bold ${Math.round(size * 0.05)}px "Inter", sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(frameText.toUpperCase(), finalCanvas.width / 2, badgeY + badgeHeight / 2 + 1);
+        }
+
+        // Merkez Logo Varsa Çiz
+        if (uploadedLogoImg) {
+          const logoSize = Math.round(size * 0.22);
+          const logoX = (finalCanvas.width - logoSize) / 2;
+          const logoY = padding + (size - logoSize) / 2;
+          const bgPad = Math.round(logoSize * 0.14);
+
+          ctx.fillStyle = colorLight;
+          roundRect(ctx, logoX - bgPad, logoY - bgPad, logoSize + bgPad * 2, logoSize + bgPad * 2, 16);
+          ctx.fill();
+
+          ctx.save();
+          roundRect(ctx, logoX, logoY, logoSize, logoSize, 12);
+          ctx.clip();
+          ctx.drawImage(uploadedLogoImg, logoX, logoY, logoSize, logoSize);
+          ctx.restore();
+        }
+      }, 30);
+    }
+
+    // Yuvarlatılmış Dikdörtgen Yardımcı Fonksiyonu
+    function roundRect(ctx, x, y, width, height, radius) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
+    // PNG İndirme
+    function downloadQR() {
+      const canvas = document.getElementById('final-qr-canvas');
+      const link = document.createElement('a');
+      link.download = `matris-qr-${Date.now()}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      saveToHistory();
+      showToast('QR kod PNG olarak indirildi!', '⬇️');
+    }
+
+    // Panoya Görsel Kopyalama
+    async function copyQRToClipboard() {
+      const canvas = document.getElementById('final-qr-canvas');
+      const btn = document.getElementById('copy-btn');
+      try {
+        canvas.toBlob(async (blob) => {
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+          const originalHTML = btn.innerHTML;
+          btn.innerHTML = '<span>✅</span> Kopyalandı!';
+          btn.classList.add('border-emerald-500', 'text-emerald-400');
+          saveToHistory();
+          showToast('QR kod görseli panoya kopyalandı!', '📋');
+          setTimeout(() => {
+            btn.innerHTML = originalHTML;
+            btn.classList.remove('border-emerald-500', 'text-emerald-400');
+          }, 2000);
+        });
+      } catch (err) {
+        showToast('Görsel kopyalama desteklenmiyor, PNG İndir butonunu kullanın.', '⚠️');
+      }
+    }
+
+    // Yerel Geçmişe Kaydetme (localStorage)
+    function saveToHistory() {
+      const payload = getQRPayload();
+      const canvas = document.getElementById('final-qr-canvas');
+      const thumb = canvas.toDataURL('image/png');
+
+      let history = JSON.parse(localStorage.getItem('matris_qr_history') || '[]');
+      history = history.filter(item => item.payload !== payload);
+      history.unshift({
+        tab: currentTab,
+        label: tabLabels[currentTab],
+        payload: payload,
+        thumb: thumb
+      });
+      if (history.length > 4) history.pop();
+      localStorage.setItem('matris_qr_history', JSON.stringify(history));
+      renderHistory();
+    }
+
+    // Geçmişi Ekrana Çizme
+    function renderHistory() {
+      const history = JSON.parse(localStorage.getItem('matris_qr_history') || '[]');
+      const section = document.getElementById('history-section');
+      const list = document.getElementById('history-list');
+
+      if (history.length === 0) {
+        section.classList.add('hidden');
+        return;
+      }
+
+      section.classList.remove('hidden');
+      list.innerHTML = history.map((item, idx) => `
+        <button onclick="loadFromHistory(${idx})" class="bg-slate-950/80 hover:bg-slate-900 border border-slate-800 hover:border-cyan-500/40 p-2.5 rounded-xl flex flex-col items-center text-center transition-all">
+          <img src="${item.thumb}" class="w-16 h-16 rounded-lg mb-2 bg-white p-1 object-contain" />
+          <span class="text-[11px] font-bold text-cyan-400">${item.label}</span>
+          <span class="text-[10px] text-slate-400 truncate w-full mt-0.5">${item.payload}</span>
+        </button>
+      `).join('');
+    }
+
+    // Geçmişten Geri Yükleme
+    function loadFromHistory(index) {
+      const history = JSON.parse(localStorage.getItem('matris_qr_history') || '[]');
+      const item = history[index];
+      if (!item) return;
+      switchTab('url');
+      document.getElementById('input-url').value = item.payload;
+      generateQR();
+      showToast('Geçmişten matris yüklendi', '🔄');
+    }
+
+    // Geçmişi Temizleme
+    function clearHistory() {
+      localStorage.removeItem('matris_qr_history');
+      renderHistory();
+      showToast('Geçmiş temizlendi', '🧹');
+    }
+
+    // Sayfa Yüklendiğinde Başlat
+    window.onload = function () {
+      generateQR();
+      renderHistory();
+    };
+  </script>
+</body>
+</html>
+```[cite: 1]
+
+Başka bir düzenleme yapmak ister misiniz?
