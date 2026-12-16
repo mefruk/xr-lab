@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ObscuXRa | Not popular. Worth watching.</title><style>
+    :root{
+      --bg:#0D0D0D;
+      --card:#161616;
+      --accent:#7C3AED;
+      --accent2:#A855F7;
+      --text:#fff;
+      --muted:#b8b8c7;
+      --line:rgba(255,255,255,.1);
+      --bad:#ff6b6b;
+      --good:#b794ff;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:Inter,Segoe UI,Arial,sans-serif;
+      background:
+        radial-gradient(circle at 20% 0%,rgba(124,58,237,.25),transparent 30%),
+        radial-gradient(circle at 80% 10%,rgba(168,85,247,.18),transparent 25%),
+        var(--bg);
+      color:var(--text);
+      min-height:100vh;
+    }
+    body.modal-open{overflow:hidden}
+    a{color:inherit;text-decoration:none}
+    .nav{
+      position:sticky;top:0;z-index:10;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:18px 6%;
+      background:rgba(13,13,13,.78);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid var(--line);
+    }
+    .logo{font-size:28px;font-weight:900;letter-spacing:.5px}
+    .logo span{color:var(--accent2);text-shadow:0 0 18px rgba(124,58,237,.7)}
+    .navlinks{display:flex;gap:22px;color:var(--muted);font-size:14px}
+    .navlinks a:hover{color:#fff}
+    .hero{
+      min-height:78vh;
+      padding:90px 6% 60px;
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:40px;
+      align-items:center;
+    }
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 13px;border:1px solid rgba(124,58,237,.45);
+      border-radius:999px;color:#ddd;background:rgba(124,58,237,.12);
+      margin-bottom:20px;font-size:14px;
+    }
+    h1{font-size:clamp(46px,8vw,94px);line-height:.92;margin-bottom:18px}
+    .hero p{font-size:20px;color:var(--muted);line-height:1.65;max-width:680px}
+    .actions{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+    .trust-note{
+      margin-top:24px;
+      padding:16px 18px;
+      border:1px solid rgba(124,58,237,.35);
+      background:rgba(124,58,237,.10);
+      border-radius:18px;
+      color:#ddd;
+      line-height:1.55;
+      max-width:720px;
+    }
+    .trust-note strong{color:#fff}
+
+    .stat-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+    .stat-box{padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+    .stat-box strong{display:block;font-size:22px;color:#fff}
+    .stat-box span{color:var(--muted);font-size:13px}
+
+    .mini-stats{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin:12px 0 10px;
+    }
+    .mini-stat{
+      font-size:12px;
+      color:#e8ddff;
+      background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.12);
+      padding:6px 9px;
+      border-radius:999px;
+    }
+    .btn{
+      border:0;border-radius:14px;padding:14px 18px;cursor:pointer;
+      font-weight:800;background:#fff;color:#111;transition:.25s;
+    }
+    .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+    .btn:hover{transform:translateY(-3px);box-shadow:0 12px 35px rgba(124,58,237,.28)}
+    .spotlight{
+      position:relative;min-height:460px;border-radius:30px;overflow:hidden;
+      background:
+        linear-gradient(to top,rgba(0,0,0,.95),rgba(0,0,0,.15)),
+        url("https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/f4f7e7d4-eb0f-45f9-824f-539e80f47c4a/5265c790-273f-11f0-8628-127c64292ff7?host=wbd-images.prod-vod.h264.io&partner=beamcom&w=500");
+      background-size:cover;background-position:center;
+      border:1px solid var(--line);
+      box-shadow:0 30px 80px rgba(0,0,0,.45);
+      cursor:pointer;
+    }
+    .spotlight:after{
+      content:"";position:absolute;inset:0;
+      background:radial-gradient(circle at 70% 20%,rgba(124,58,237,.35),transparent 35%);
+    }
+    .spot-content{position:absolute;bottom:0;padding:30px;z-index:1}
+    .spot-content h2{font-size:34px;margin-bottom:8px}
+    .rating{color:#d8c5ff;font-weight:900;margin-top:12px}
+    section{padding:45px 6%}
+    .section-head{
+      display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px
+    }
+    .section-head h2{font-size:32px}
+    .section-head p{color:var(--muted);max-width:620px;line-height:1.5}
+    .controls{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0 28px}
+    .search,.select{
+      background:rgba(255,255,255,.07);border:1px solid var(--line);
+      color:#fff;border-radius:14px;padding:13px 14px;outline:none;
+    }
+    .search{min-width:min(100%,360px)}
+    .select option{background:#111}
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:18px;
+    }
+    .card{
+      background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));
+      border:1px solid var(--line);
+      border-radius:22px;
+      overflow:hidden;
+      transition:.25s;
+      position:relative;
+      cursor:pointer;
+    }
+    .card:hover{transform:translateY(-7px);border-color:rgba(124,58,237,.55);box-shadow:0 18px 55px rgba(0,0,0,.35)}
+    .poster{
+      height:285px;
+      background-size:cover;
+      background-position:center;
+      position:relative;
+      display:flex;
+      align-items:flex-end;
+      padding:16px;
+      isolation:isolate;
+    }
+    .poster:before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.08)),
+        radial-gradient(circle at 30% 20%,rgba(124,58,237,.35),transparent 32%);
+      z-index:-1;
+    }
+    .poster-title{
+      font-size:25px;
+      font-weight:950;
+      line-height:1;
+      text-shadow:0 4px 20px #000;
+    }
+    .card-body{padding:18px}
+    .tag{font-size:12px;color:#d6c7ff;background:rgba(124,58,237,.18);padding:6px 9px;border-radius:999px;display:inline-block;margin-bottom:12px}
+    .card h3{font-size:20px;margin-bottom:8px}
+    .card p{color:var(--muted);line-height:1.45;font-size:14px;min-height:62px}
+    .meta{display:flex;justify-content:space-between;margin-top:16px;color:#eee;font-size:13px}
+    .genres{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .genre{
+      padding:24px;border-radius:22px;background:rgba(255,255,255,.055);
+      border:1px solid var(--line);transition:.25s;
+      cursor:pointer;
+    }
+    .genre:hover{background:rgba(124,58,237,.15);transform:translateY(-4px)}
+    .genre h3{margin-bottom:8px}
+    .genre p{color:var(--muted);line-height:1.5}
+    .genre small{
+      display:inline-block;
+      margin-top:14px;
+      color:#d8c5ff;
+      font-weight:800;
+    }
+    .about{
+      background:linear-gradient(135deg,rgba(124,58,237,.17),rgba(255,255,255,.04));
+      border:1px solid var(--line);border-radius:30px;padding:34px;
+    }
+    .about p{color:var(--muted);line-height:1.7;font-size:18px;max-width:950px}
+    footer{padding:34px 6%;color:var(--muted);border-top:1px solid var(--line);margin-top:40px}
+
+    .modal{
+      position:fixed;
+      inset:0;
+      z-index:50;
+      background:rgba(0,0,0,.76);
+      backdrop-filter:blur(15px);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:22px;
+    }
+    .modal.active{display:flex}
+    .modal-card{
+      width:min(1100px,100%);
+      max-height:90vh;
+      overflow:auto;
+      border-radius:30px;
+      background:#111;
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow:0 30px 100px rgba(0,0,0,.75);
+      position:relative;
+    }
+    .modal-hero{
+      min-height:360px;
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      align-items:flex-end;
+      padding:34px;
+      position:relative;
+      isolation:isolate;
+    }
+    .modal-hero:before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(to top,#111 4%,rgba(0,0,0,.5),rgba(0,0,0,.08));
+      z-index:-1;
+    }
+    .modal-hero h2{font-size:clamp(36px,7vw,76px);line-height:.95;margin-bottom:10px}
+    .modal-content{padding:0 34px 34px}
+    .close{
+      position:absolute;
+      right:18px;
+      top:18px;
+      z-index:2;
+      border:1px solid rgba(255,255,255,.2);
+      background:rgba(0,0,0,.55);
+      color:#fff;
+      width:44px;
+      height:44px;
+      border-radius:999px;
+      font-size:24px;
+      cursor:pointer;
+    }
+    .detail-grid{
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:22px;
+      margin-top:10px;
+    }
+    .panel{
+      padding:22px;
+      border-radius:22px;
+      background:rgba(255,255,255,.055);
+      border:1px solid var(--line);
+    }
+    .panel h3{margin-bottom:12px}
+    .panel p,.panel li{color:var(--muted);line-height:1.65}
+    .panel ul{padding-left:18px}
+    .good li::marker{color:var(--good)}
+    .bad li::marker{color:var(--bad)}
+    .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .chip{padding:8px 10px;border-radius:999px;background:rgba(124,58,237,.16);color:#ddd;border:1px solid rgba(124,58,237,.28);font-size:13px}
+    .platform-link{
+      display:inline-block;
+      text-decoration:none;
+      transition:.2s;
+    }
+    .platform-link:hover{
+      transform:translateY(-2px);
+      background:rgba(168,85,247,.28);
+      border-color:rgba(168,85,247,.55);
+      color:#fff;
+    }
+
+    .watch-panel{grid-column:1 / -1}
+    .platform-note{font-size:12px;color:var(--muted);margin-top:10px}
+    .anime-note{
+      padding:18px 20px;
+      border:1px solid rgba(124,58,237,.35);
+      background:rgba(124,58,237,.10);
+      border-radius:20px;
+      color:#ddd;
+      line-height:1.6;
+      margin-bottom:24px;
+    }
+    .anime-card .tag{background:rgba(168,85,247,.22)}
+
+    
+    .hall-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+    .legend-card{
+      border-radius:24px;overflow:hidden;cursor:pointer;
+      border:1px solid rgba(255,215,0,.25);
+      background:linear-gradient(180deg,rgba(255,215,0,.08),rgba(255,255,255,.03));
+      transition:.25s;
+    }
+    .legend-card:hover{transform:translateY(-6px)}
+    .legend-poster{height:320px;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:14px}
+    .legend-badge{background:rgba(255,215,0,.18);border:1px solid rgba(255,215,0,.35);color:#ffd86b;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700}
+
+
+    .suggest-wrap{
+      display:grid;
+      grid-template-columns:.9fr 1.1fr;
+      gap:20px;
+      align-items:start;
+    }
+    .suggest-form{
+      padding:24px;
+      border-radius:24px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.055);
+    }
+    .suggest-form label{
+      display:block;
+      color:#ddd;
+      font-weight:800;
+      margin:0 0 8px;
+      font-size:14px;
+    }
+    .suggest-form input,
+    .suggest-form textarea,
+    .suggest-form select{
+      width:100%;
+      margin-bottom:14px;
+      background:rgba(255,255,255,.07);
+      border:1px solid var(--line);
+      color:#fff;
+      border-radius:14px;
+      padding:13px 14px;
+      outline:none;
+      font-family:inherit;
+    }
+    .suggest-form textarea{min-height:110px;resize:vertical}
+    .suggest-form select option{background:#111}
+    .suggest-card{
+      background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:18px;
+    }
+    .suggest-card{position:relative}
+    .suggest-card h3{margin-bottom:8px}
+    .suggest-delete{
+      position:absolute;
+      top:14px;
+      right:14px;
+      border:1px solid rgba(255,107,107,.35);
+      background:rgba(255,107,107,.12);
+      color:#ffd1d1;
+      border-radius:999px;
+      padding:7px 10px;
+      font-size:12px;
+      font-weight:800;
+      cursor:pointer;
+      transition:.2s;
+    }
+    .suggest-delete:hover{
+      background:rgba(255,107,107,.22);
+      transform:translateY(-2px);
+    }
+    .suggest-card p{color:var(--muted);line-height:1.5;margin-top:8px}
+    .suggest-empty{
+      color:var(--muted);
+      padding:22px;
+      border:1px dashed rgba(255,255,255,.18);
+      border-radius:20px;
+      text-align:center;
+    }
+    .small-danger{
+      background:rgba(255,107,107,.12);
+      color:#ffd1d1;
+      border:1px solid rgba(255,107,107,.28);
+      margin-top:12px;
+    }
+
+    .feedback-wrap{
+      display:grid;
+      grid-template-columns:.9fr 1.1fr;
+      gap:20px;
+      align-items:start;
+    }
+    .feedback-form{
+      padding:24px;
+      border-radius:24px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.055);
+    }
+    .feedback-form label{
+      display:block;
+      color:#ddd;
+      font-weight:800;
+      margin:0 0 8px;
+      font-size:14px;
+    }
+    .feedback-form input,
+    .feedback-form textarea,
+    .feedback-form select{
+      width:100%;
+      margin-bottom:14px;
+      background:rgba(255,255,255,.07);
+      border:1px solid var(--line);
+      color:#fff;
+      border-radius:14px;
+      padding:13px 14px;
+      outline:none;
+      font-family:inherit;
+    }
+    .feedback-form textarea{min-height:130px;resize:vertical}
+    .feedback-form select option{background:#111}
+    .feedback-card{
+      position:relative;
+      background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:18px;
+    }
+    .feedback-card h3{margin-bottom:8px}
+    .feedback-card p{color:var(--muted);line-height:1.5;margin-top:8px}
+    .feedback-empty{
+      color:var(--muted);
+      padding:22px;
+      border:1px dashed rgba(255,255,255,.18);
+      border-radius:20px;
+      text-align:center;
+    }
+    .feedback-delete{
+      position:absolute;
+      top:14px;
+      right:14px;
+      border:1px solid rgba(255,107,107,.35);
+      background:rgba(255,107,107,.12);
+      color:#ffd1d1;
+      border-radius:999px;
+      padding:7px 10px;
+      font-size:12px;
+      font-weight:800;
+      cursor:pointer;
+      transition:.2s;
+    }
+    .feedback-delete:hover{
+      background:rgba(255,107,107,.22);
+      transform:translateY(-2px);
+    }
+
+    .community-wrap{
+      display:grid;
+      grid-template-columns:.9fr 1.1fr;
+      gap:20px;
+      align-items:start;
+    }
+    .community-form{
+      padding:24px;
+      border-radius:24px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.055);
+    }
+    .community-form label{
+      display:block;
+      color:#ddd;
+      font-weight:800;
+      margin:0 0 8px;
+      font-size:14px;
+    }
+    .community-form input,
+    .community-form textarea,
+    .community-form select{
+      width:100%;
+      margin-bottom:14px;
+      background:rgba(255,255,255,.07);
+      border:1px solid var(--line);
+      color:#fff;
+      border-radius:14px;
+      padding:13px 14px;
+      outline:none;
+      font-family:inherit;
+    }
+    .community-form textarea{min-height:120px;resize:vertical}
+    .community-form select option{background:#111}
+    .dynamic-fields{display:none}
+    .dynamic-fields.active{display:block}
+    .community-lists{
+      display:grid;
+      gap:22px;
+    }
+    #commentsGrid{display:block}
+    #commentsGrid .community-card{
+      margin-bottom:12px;
+      width:100%;
+    }
+    .community-card{
+      position:relative;
+      background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:18px;
+    }
+    .community-card h3{margin-bottom:8px;padding-right:70px}
+    .community-card p{color:var(--muted);line-height:1.5;margin-top:8px}
+    .community-empty{
+      color:var(--muted);
+      padding:18px;
+      border:1px dashed rgba(255,255,255,.18);
+      border-radius:20px;
+      text-align:center;
+    }
+    .community-delete{
+      position:absolute;
+      top:14px;
+      right:14px;
+      border:1px solid rgba(255,107,107,.35);
+      background:rgba(255,107,107,.12);
+      color:#ffd1d1;
+      border-radius:999px;
+      padding:7px 10px;
+      font-size:12px;
+      font-weight:800;
+      cursor:pointer;
+      transition:.2s;
+    }
+    .community-delete:hover{
+      background:rgba(255,107,107,.22);
+      transform:translateY(-2px);
+    }
+    .community-panel{
+      padding:18px;
+      border-radius:22px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+    }
+    .community-panel h3{margin-bottom:12px}
+
+    .community-form-note{
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.5;
+      margin:-4px 0 14px;
+    }
+    .comment-list{
+      display:block !important;
+    }
+    .comment-list .community-card{
+      width:100%;
+      margin-bottom:14px;
+      padding:22px;
+      border-left:3px solid rgba(168,85,247,.55);
+    }
+    .comment-list .community-card p{
+      font-size:15px;
+      line-height:1.75;
+      white-space:pre-wrap;
+    }
+    .private-note{
+      margin-top:10px;
+      padding:12px 14px;
+      border-radius:16px;
+      color:#e9ddff;
+      background:rgba(124,58,237,.10);
+      border:1px solid rgba(124,58,237,.25);
+      font-size:13px;
+      line-height:1.5;
+    }
+
+
+    .comment-body{
+      font-size:18px !important;
+      line-height:1.8 !important;
+      color:#f2ecff !important;
+      margin-top:10px;
+      white-space:pre-wrap;
+    }
+    .comment-author{
+      margin-top:16px;
+      color:var(--muted);
+      font-size:13px;
+      opacity:.78;
+    }
+
+
+    .admin-toggle{
+      margin-top:18px;
+      background:rgba(255,255,255,.08);
+      color:#fff;
+      border:1px solid rgba(255,255,255,.16);
+    }
+    .admin-panel{
+      display:none;
+      margin:24px 6% 0;
+      padding:22px;
+      border-radius:24px;
+      border:1px solid rgba(255,215,0,.22);
+      background:linear-gradient(180deg,rgba(255,215,0,.07),rgba(255,255,255,.035));
+    }
+    .admin-panel.active{display:block}
+    .admin-panel h2{margin-bottom:8px}
+    .admin-panel p{color:var(--muted);line-height:1.5;margin-bottom:16px}
+    .admin-bug-card{
+      position:relative;
+      padding:18px;
+      border-radius:18px;
+      background:rgba(255,255,255,.055);
+      border:1px solid var(--line);
+      margin-bottom:12px;
+    }
+    .admin-bug-card h3{padding-right:70px;margin-bottom:8px}
+    .admin-bug-card p{margin:8px 0 0;color:var(--muted);line-height:1.55}
+    .admin-delete{
+      position:absolute;
+      top:14px;
+      right:14px;
+      border:1px solid rgba(255,107,107,.35);
+      background:rgba(255,107,107,.12);
+      color:#ffd1d1;
+      border-radius:999px;
+      padding:7px 10px;
+      font-size:12px;
+      font-weight:800;
+      cursor:pointer;
+    }
+    .admin-empty{
+      color:var(--muted);
+      padding:18px;
+      border:1px dashed rgba(255,255,255,.18);
+      border-radius:18px;
+      text-align:center;
+    }
+
+    @media(max-width:980px){.community-wrap{grid-template-columns:1fr}}
+
+    @media(max-width:980px){.feedback-wrap{grid-template-columns:1fr}}
+
+    @media(max-width:980px){.suggest-wrap{grid-template-columns:1fr}}
+
+    @media(max-width:980px){
+      .hall-grid{grid-template-columns:repeat(2,1fr)}
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .genres{grid-template-columns:1fr 1fr}
+      .navlinks{display:none}
+      .detail-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:580px){
+      .hall-grid{grid-template-columns:1fr}
+      .grid,.genres{grid-template-columns:1fr}
+      .hero{padding-top:55px}
+      .spotlight{min-height:350px}
+      .poster{height:250px}
+      .modal-hero{min-height:300px;padding:24px}
+      .modal-content{padding:0 22px 24px}
+    }
+    .trap{position:absolute!important;left:-9999px;width:1px!important;opacity:0}
+    .form-status{color:var(--good);margin-top:12px;line-height:1.5}
+    .series-form{margin-top:16px}
+    .community-card{overflow-wrap:anywhere}
+    .community-wrap > *{min-width:0}
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="logo">Obscu<span>XR</span>a</div>
+    <div class="navlinks">
+      <a href="#gems">Gizli Cevherler</a>
+      <a href="#snacks">Çerezlik</a>
+      <a href="#genres">Türler</a>
+      <a href="#all">Diziler</a>
+      <a href="#anime">Anime</a>
+      <a href="#community">Topluluk</a>
+      <a href="#about">Hakkında</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="badge">💎 Not popular. Worth watching.</div>
+        <h1>Herkesin kaçırdığı dizileri keşfet.</h1>
+        <p>ObscuXRa, aynı önerileri görmekten sıkılanlar için hazırlanmış karanlık, sinematik ve kişisel bir dizi keşif arşivi.</p>
+        <div class="trust-note">
+          <strong>Bu listedeki dizilerin tamamı şahsım tarafından izlenmiştir.</strong><br>
+          ObscuXRa'da yalnızca gerçekten izlediğim, bölüm bölüm deneyimlediğim ve izleyiciye önerilebilir bulduğum diziler yer alır. Bu arşiv, izlediğim yeni dizilere göre zamanla güncellenmeye devam edecektir.
+          <div class="stat-row">
+            <div class="stat-box"><strong id="seriesCount">91</strong><span>Dizi</span></div>
+            <div class="stat-box"><strong>17</strong><span>Anime</span></div>
+            <div class="stat-box"><strong>400+</strong><span>Sezon</span></div>
+            <div class="stat-box"><strong>Binlerce</strong><span>Bölüm</span></div>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="#gems">Keşfetmeye Başla</a>
+          <a class="btn" href="#all">Tüm Diziler</a>
+          <button class="btn primary" onclick="randomPick()">🎲 Bana Bir Şey Öner</button>
+        </div>
+      </div>
+      <div class="spotlight" onclick="openModal('Banshee')">
+        <div class="spot-content">
+          <div class="badge">Editörün Seçimi</div>
+          <h2>Banshee</h2>
+          <p>Hızlı, sert, karizmatik ve hak ettiği değeri görmemiş bir aksiyon/suç cevheri.</p>
+          <div class="rating">ObscuXRa Puanı: 9.2</div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="hall">
+      <div class="section-head">
+        <div>
+          <h2>👑 Efsaneler Salonu</h2>
+          <p>Yüzlerce bölüm ve onlarca sezonun ardından benim için zirvede kalan diziler.</p>
+        </div>
+      </div>
+      <div class="hall-grid" id="hallGrid"></div>
+    </section>
+
+
+    <section id="gems">
+      <div class="section-head">
+        <div>
+          <h2>Gizli Cevherler</h2>
+          <p>ObscuXRa'nın vitrininde kalabalığın arasında kaybolmuş ama izlenmeyi hak eden diziler var.</p>
+        </div>
+      </div>
+      <div class="grid" id="featuredGrid"></div>
+    </section>
+
+    <section id="snacks">
+      <div class="section-head">
+        <div>
+          <h2>🍿 Çerezlik Diziler</h2>
+          <p>Bir iki sezonluk, kısa sürede biten diziler.</p>
+        </div>
+      </div>
+      <div class="grid" id="snackGrid"></div>
+    </section>
+
+    <section id="genres">
+      <div class="section-head">
+        <div>
+          <h2>Türlere Göre Keşfet</h2>
+          <p>Fantastikten suça, süper güçlerden tıp dramalarına kadar kendi moduna göre seç.</p>
+        </div>
+      </div>
+      <div class="genres">
+        <div class="genre" onclick="filterGenre('Fantasy & Supernatural')"><h3>🧙 Fantastik & Doğaüstü</h3><p>Vampirler, cadılar, iblisler, mitoloji ve karanlık evrenler.</p><small>Bu türü göster →</small></div>
+        <div class="genre" onclick="filterGenre('Crime & Mystery')"><h3>🕵️ Suç & Gizem</h3><p>Zeki karakterler, dosyalar, takipler ve ters köşe hikâyeler.</p><small>Bu türü göster →</small></div>
+        <div class="genre" onclick="filterGenre('Superheroes')"><h3>⚡ Süper Güçler</h3><p>Kahramanlar, anti-kahramanlar ve çizgi roman enerjisi.</p><small>Bu türü göster →</small></div>
+        <div class="genre" onclick="filterGenre('Science Fiction & Apocalypse')"><h3>🌍 Bilim Kurgu & Kıyamet</h3><p>Hayatta kalma, gizemli adalar ve distopik dünyalar.</p><small>Bu türü göster →</small></div>
+        <div class="genre" onclick="filterGenre('Medical')"><h3>🏥 Tıp Dramaları</h3><p>Zeki doktorlar, zor vakalar ve karakter odaklı dramalar.</p><small>Bu türü göster →</small></div>
+        <div class="genre" onclick="filterGenre('Action & Thriller')"><h3>🔥 Aksiyon & Thriller</h3><p>Temposu yüksek, sıkmayan ve direkt içine çeken diziler.</p><small>Bu türü göster →</small></div>
+        <div class="genre" onclick="filterAnime()"><h3>🎌 Anime</h3><p>Yeni yeni girdiğim, seçici izlediğim anime arşivi.</p><small>Anime arşivini göster →</small></div>
+      </div>
+    </section>
+
+    <section id="all">
+      <div class="section-head">
+        <div>
+          <h2>Tüm Diziler</h2>
+          <p>Arama yap veya tür seçerek ObscuXRa arşivini filtrele. Karta tıklayınca detay açılır.</p>
+        </div>
+      </div>
+      <div class="controls">
+        <input class="search" id="searchInput" placeholder="Dizi ara... örn: Grimm, Lucifer, Lost" />
+        <select class="select" id="genreSelect">
+          <option value="all">Tüm türler</option>
+          <option value="Fantasy & Supernatural">Fantastik & Doğaüstü</option>
+          <option value="Crime & Mystery">Suç & Gizem</option>
+          <option value="Superheroes">Süper Güçler</option>
+          <option value="Science Fiction & Apocalypse">Bilim Kurgu & Kıyamet</option>
+          <option value="Medical">Tıp</option>
+          <option value="Action & Thriller">Aksiyon & Thriller</option>
+          <option value="Drama">Dram</option>
+          <option value="Comedy">Komedi</option>
+        </select>
+      </div>
+      <div class="grid" id="seriesGrid"></div>
+    </section>
+
+
+    <section id="anime">
+      <div class="section-head">
+        <div>
+          <h2>🎌 Anime Arşivi</h2>
+          <p>Anime dünyasına yeni yeni giriyorum ve oldukça seçiciyim.</p>
+        </div>
+      </div>
+      <div class="anime-note">
+        Diziler kadar geniş olmasa da anime arşivim tamamen kendi seçimlerimden oluşuyor. Bu yüzden burada yalnızca gerçekten ilgimi çeken ve izlediğim yapımlar yer alıyor. Bu bölüm zamanla yeni keşiflerle güncellenecektir.
+      </div>
+      <div class="grid" id="animeGrid"></div>
+    </section>
+
+    <section id="community">
+      <div class="section-head">
+        <div>
+          <h2>📩 ObscuXRa Topluluk Alanı</h2>
+          <p>Dizi öner, bir diziye ya da siteye yorum yaz. Öneriler ve yorumlar onaylandıktan sonra görünür.</p>
+        </div>
+      </div>
+
+      <div class="community-wrap">
+        <form class="community-form" id="communityForm">
+          <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label for="communityCategory">Kategori</label>
+          <select id="communityCategory" name="communityCategory" onchange="switchCommunityForm()">
+            <option value="suggestion">🎬 Dizi / Anime Öner</option>
+            <option value="comment">💬 Yorum Yaz</option>
+            <option value="bug">🐞 Hata Bildir</option>
+          </select>
+          <p class="community-form-note" id="formModeNote">Öneriler herkesin görebileceği öneri listesine eklenir.</p>
+
+          <div class="dynamic-fields active" id="fieldsSuggestion">
+            <label for="suggestTitle">Yapım adı</label>
+            <input id="suggestTitle" maxlength="120" placeholder="Örn: Dark, Death Note, Smallville">
+
+            <label for="suggestType">Yapım türü</label>
+            <select id="suggestType">
+              <option value="Dizi">Dizi</option>
+              <option value="Anime">Anime</option>
+              <option value="Mini Dizi">Mini Dizi</option>
+            </select>
+
+            <label for="suggestGenre">Kategori / tür</label>
+            <input id="suggestGenre" maxlength="80" placeholder="Örn: Bilim Kurgu, Fantastik, Suç">
+
+            <label for="suggestReason">Neden öneriyorsun?</label>
+            <textarea id="suggestReason" maxlength="1500" placeholder="Kısa yorumunu yaz..."></textarea>
+
+            <label for="suggestName">Ad / kullanıcı adı</label>
+            <input id="suggestName" maxlength="40" placeholder="İsteğe bağlı">
+          </div>
+
+          <div class="dynamic-fields" id="fieldsComment">
+            <label for="commentSeries">Hangi dizi?</label>
+            <select id="commentSeries"><option value="">Genel (site hakkında)</option></select>
+
+            <label for="commentName">Ad / kullanıcı adı</label>
+            <input id="commentName" maxlength="40" placeholder="Örn: NoXRael">
+
+            <label for="commentMessage">Yorum</label>
+            <textarea id="commentMessage" maxlength="1500" placeholder="Yorumunu yaz..."></textarea>
+          </div>
+
+          <div class="dynamic-fields" id="fieldsBug">
+            <label for="bugTitle">Hata başlığı</label>
+            <input id="bugTitle" maxlength="120" placeholder="Örn: Platform linki açılmıyor">
+
+            <label for="bugPage">Hangi bölümde?</label>
+            <input id="bugPage" maxlength="120" placeholder="Örn: Anime bölümü, Banshee kartı, platform linki">
+
+            <label for="bugMessage">Hata açıklaması</label>
+            <textarea id="bugMessage" maxlength="1500" placeholder="Hatayı kısaca açıkla. Bu bildirim sitede görünmez."></textarea>
+          </div>
+
+          <button class="btn primary" type="submit">Gönder</button>
+          <p class="form-status" id="formStatus" role="status"></p>
+        </form>
+
+        <div class="community-lists">
+          <div class="community-panel">
+            <div class="section-head" style="margin-bottom:14px">
+              <div>
+                <h3>🎬 Dizi / Anime Önerileri</h3>
+                <p>Ziyaretçilerin ObscuXRa arşivine yakıştırdığı dizi ve animeler.</p>
+              </div>
+            </div>
+            <div class="community-lists" id="suggestionsGrid"></div>
+          </div>
+
+          <div class="community-panel">
+            <div class="section-head" style="margin-bottom:14px">
+              <div>
+                <h3>💬 Yorumlar</h3>
+                <p>Ziyaretçilerin diziler ve site hakkındaki yorumları.</p>
+              </div>
+            </div>
+            <div class="comment-list" id="commentsGrid"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <section id="about">
+      <div class="about">
+        <h2>ObscuXRa nedir?</h2>
+        <p>ObscuXRa, herkesin konuştuğu popüler listelerden çok; atmosferi, karakterleri veya hikâyesiyle akılda kalan dizileri öne çıkarır. Burası kurumsal bir veri tabanı değil, izlediği dizileri gerçekten seven birinin kişisel keşif alanı.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="modal" onclick="closeModal(event)">
+    <div class="modal-card">
+      <button class="close" onclick="closeModal(event)">×</button>
+      <div class="modal-hero" id="modalHero">
+        <div>
+          <div class="badge" id="modalGenre"></div>
+          <h2 id="modalTitle"></h2>
+          <div class="rating" id="modalRating"></div>
+        </div>
+      </div>
+      <div class="modal-content">
+        <div class="detail-grid">
+          <div class="panel">
+            <h3>Konusu</h3>
+            <p id="modalStory"></p>
+            <div class="chips" id="modalChips"></div>
+          </div>
+          <div class="panel">
+            <h3>ObscuXRa Yorumu</h3>
+            <p id="modalReview"></p>
+          </div>
+          <div class="panel good">
+            <h3>Sevilen Yanları</h3>
+            <ul id="modalLikes"></ul>
+          </div>
+          <div class="panel bad">
+            <h3>Sevilmeyebilecek Yanları</h3>
+            <ul id="modalDislikes"></ul>
+          </div>
+          <div class="panel watch-panel">
+            <h3>📺 Nereden İzlenir?</h3>
+            <div class="chips" id="modalPlatforms"></div>
+            <p class="platform-note">Platform bilgileri ülkeye ve zamana göre değişebilir. Kesin bilgi için platform içinde arama yapman önerilir.</p>
+          </div>
+          <div class="panel watch-panel">
+            <h3>💬 Bu dizi hakkında yorumlar</h3>
+            <div class="comment-list" id="seriesComments"></div>
+            <form class="community-form series-form" id="seriesCommentForm">
+              <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <label for="seriesCommentName">Ad / kullanıcı adı</label>
+              <input id="seriesCommentName" maxlength="40" placeholder="İsteğe bağlı">
+              <label for="seriesCommentMessage">Yorumun</label>
+              <textarea id="seriesCommentMessage" maxlength="1500" placeholder="Spoiler vermeden yaz..."></textarea>
+              <button class="btn primary" type="submit">Yorumu Gönder</button>
+              <p class="form-status" id="seriesCommentStatus" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 ObscuXRa — Curated by NoXRael / XR<br><small>Bazı afişler: <a href="https://www.tvmaze.com" target="_blank" rel="noopener">TVmaze</a></small>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="community.js"></script>
+  <script>
+    const baseImages = [
+      "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=900&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1517602302552-471fe67acf66?q=80&w=900&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?q=80&w=900&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=900&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1505686994434-e3cc5abf1330?q=80&w=900&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?q=80&w=900&auto=format&fit=crop"
+    ];
+
+    const commonLikes = ["Atmosferi güçlü", "Karakterleri akılda kalıyor", "İlk bölümlerden merak uyandırıyor"];
+    const commonDislikes = ["Bazı bölümler herkesin temposuna uymayabilir", "Türü sevmeyenlere ağır gelebilir"];
+
+    const series = [
+      {title:"Banshee", years:"2013-2016", seasons:4, genre:"Action & Thriller", rating:9.2, image:"https://beam-images.warnermediacdn.com/BEAM_LWM_DELIVERABLES/f4f7e7d4-eb0f-45f9-824f-539e80f47c4a/5265c790-273f-11f0-8628-127c64292ff7?host=wbd-images.prod-vod.h264.io&partner=beamcom&w=500", desc:"Sert aksiyon, suç ve karizmatik karakterleriyle gizli cevher.", story:"Eski bir mahkûm, küçük bir kasabada ölen şerifin kimliğine bürünür ve hem suç dünyasıyla hem de geçmişinden gelen düşmanlarla yüzleşir.", review:"ObscuXRa vitrininin en net dizilerinden biri. Uzatmadan, yormadan, direkt aksiyona ve karakter çatışmasına giriyor.", likes:["Tempo çok yüksek","Dövüş sahneleri sert ve iyi","Anti-kahraman havası çok güçlü"], dislikes:["Şiddet dozu bazılarına fazla gelebilir","Gerçekçilikten çok stilize aksiyona yakın"]},
+      {title:"Grimm", years:"2011-2017", seasons:6, genre:"Fantasy & Supernatural", rating:8.8, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7cT76MXf_qrb5f5JY86RancbHkWgkDfgVCqaCTTlcVA&s=10", desc:"Polisiye ile doğaüstünü birleştiren karanlık masal evreni.", story:"Bir dedektif, masal yaratıklarının gerçek dünyada yaşadığını ve onları görebilen özel bir soydan geldiğini öğrenir.", review:"Polisiye sevip içine doğaüstü tat isteyenler için çok iyi gider. Her bölüm yeni yaratık havası var.", likes:["Masal mitolojisi yaratıcı","Polisiye formatı akıcı","Yan karakterler seviliyor"], dislikes:["Bazı bölümler formül gibi ilerleyebilir","Efektler yer yer eski durabilir"]},
+      {title:"Legion", years:"2017-2019", seasons:3, genre:"Superheroes", rating:9.0, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxd4e-_XM2GsSryzwvMjJlB0jbwGkZmh5_qCOhGS9bQwLyNesKsRUoIHI&s=10", desc:"Süper kahraman türünün en farklı ve psikolojik işlerinden biri.", story:"Zihinsel sorunları olduğunu düşünen David, aslında çok güçlü bir mutant olduğunu keşfeder. Gerçeklik, hafıza ve güç birbirine karışır.", review:"Klasik kahraman dizisi değil. Daha sanatsal, garip, kafa karıştırıcı ve çok stil sahibi.", likes:["Görsel dili çok özgün","Psikolojik tarafı güçlü","Süper kahraman klişelerinden uzak"], dislikes:["Herkese kolay gelmez","Anlatımı bilinçli olarak karmaşık"]},
+      {title:"Motherland: Fort Salem", years:"2020-2022", seasons:3, genre:"Fantasy & Supernatural", rating:8.6, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTB59jkTTuScoiiJ5tjor3obat7vOEmx7EvPlHNJxWrOg&s=10", desc:"Cadı mitolojisini askeri düzenle birleştiren özgün bir evren.", story:"Cadılar tarihte orduyla anlaşma yapmıştır ve modern dünyada askeri güç olarak eğitilirler. Genç cadılar savaş, görev ve kimlik arasında kalır.", review:"Fikri çok farklı. Cadı temasını okul/fantezi klişesinden çıkarıp askeri ve politik bir yere koyuyor.", likes:["Evren fikri özgün","Kadın karakterler güçlü","Cadı sistemi farklı işlenmiş"], dislikes:["Bazı dramatik bölümler uzayabilir","Herkes askeri-fantastik tonunu sevmeyebilir"]},
+      {title:"The Magicians", years:"2015-2020", seasons:5, genre:"Fantasy & Supernatural", rating:8.7, image:"https://mediaproxy.tvtropes.org/width/1200/https://static.tvtropes.org/pmwiki/pub/images/magicians2016.png", desc:"Büyü, travma, mizah ve karanlık fantastik atmosfer.", story:"Büyünün gerçek olduğunu öğrenen gençler, sihir okulunda eğitim alırken çocukluk masallarındaki dünyanın karanlık yüzüyle karşılaşır.", review:"Harry Potter gibi başlayıp daha yetişkin, bozuk, karanlık ve alaycı bir yere gidiyor.", likes:["Fantastik evren zengin","Mizah ve karanlık ton iyi karışıyor","Karakterler zamanla açılıyor"], dislikes:["İlk bölümler herkesi hemen yakalamayabilir","Bazı karakter kararları sinir bozabilir"]},
+      {title:"White Collar", years:"2009-2014", seasons:6, genre:"Crime & Mystery", rating:8.8, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR20TrC54qd8Zcw6Fqkb6a-tqyo7eCXdtJSUZVMdyUVfZJnQZb9JqxWZ3kn&s=10", desc:"Zeki dolandırıcı ve FBI ortaklığıyla akıcı suç dizisi.", story:"Dahi dolandırıcı Neal Caffrey, FBI ajanıyla anlaşma yaparak beyaz yaka suçlarını çözmeye başlar.", review:"Ağır değil, keyifli ve zeki. Bölüm bölüm izlemeye çok uygun.", likes:["Neal Caffrey çok karizmatik","FBI-dolandırıcı dinamiği iyi","Rahat izlenen suç dizisi"], dislikes:["Çok karanlık suç dizisi bekleyenlere hafif gelebilir","Bazı bölümler benzer yapıdadır"]},
+      {title:"Supernatural", years:"2005-2020", seasons:15, genre:"Fantasy & Supernatural", rating:9.1, image:"https://m.media-amazon.com/images/S/pv-target-images/65c704616c869d262dda66613c2615f36773261a008f552195ca7ec08d79bb30._SX1080_FMjpg_.jpg", desc:"İki kardeş, iblisler, melekler ve unutulmaz yol hikâyesi.", story:"Sam ve Dean Winchester, Amerika yollarında doğaüstü varlıkları avlarken aile sırları ve kaderleriyle yüzleşir.", review:"Karakter bağı, yol hikâyesi ve doğaüstü evreniyle uzun soluklu bir kült.", likes:commonLikes, dislikes:["Sezon sayısı çok olduğu için göz korkutabilir","Bazı sezonlarda tempo düşebilir"]},
+      {title:"The Vampire Diaries", years:"2009-2017", seasons:8, genre:"Fantasy & Supernatural", rating:8.4, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTE1HsrDr7X0m_h3kAphzIGg-cIbUaIhQ02bczxI4ycNaRBzj6AWuNYKus&s=10", desc:"Vampir, aşk, aile bağları ve doğaüstü entrika.", story:"Mystic Falls kasabasında vampirler, cadılar, kurt adamlar ve insanların hayatları birbirine karışır.", review:"Romantizm ve doğaüstü dram isteyenlere iyi gider.", likes:commonLikes, dislikes:["Aşk üçgenleri herkese hitap etmeyebilir","Gençlik dramı baskın"]},
+      {title:"The Originals", years:"2013-2018", seasons:5, genre:"Fantasy & Supernatural", rating:8.9, image:"https://preview.redd.it/do-you-think-the-originals-is-worth-watching-especially-v0-ywu6f4w796ke1.jpeg?auto=webp&s=112b95b091da1ca0cf7ef82ce78379952f3ef69c", desc:"Vampir aile dramını daha karanlık ve güçlü anlatan seri.", story:"İlk vampir ailesi Mikaelsonlar, New Orleans'ta güç, aile ve ihanet savaşının ortasına döner.", review:"TVD evreninin daha olgun, karanlık ve aile odaklı tarafı.", likes:commonLikes, dislikes:commonDislikes},
+      {title:"Legacies", years:"2018-2022", seasons:4, genre:"Fantasy & Supernatural", rating:7.9, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVAKmlx8del22Ri4L19Xr7jH_usmhVfSacRFuNkdftFQ&s=10", desc:"TVD evreninin genç nesil doğaüstü okulu.", story:"Salvatore Okulu'ndaki yeni nesil vampir, cadı ve kurt adamlar kendi güçleriyle büyümeye çalışır.", review:"Evreni sevenlere hafif ve gençlik odaklı devam hissi verir.", likes:commonLikes, dislikes:["Daha genç kitle tonunda","Önceki seriler kadar karanlık değil"]},
+      {title:"Teen Wolf", years:"2011-2017", seasons:6, genre:"Fantasy & Supernatural", rating:8.2, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZ5-tV8PYaywJNjE3R-roej2_wla7OG6RRkARAZDSrTQ&s=10", desc:"Kurt adam mitolojisi, gençlik ve karanlık kasaba havası.", story:"Scott McCall'ın kurt adama dönüşmesiyle arkadaş grubu doğaüstü tehditlerin içine girer.", review:"Gençlik, aksiyon ve doğaüstü karışımı sevenler için akar.", likes:commonLikes, dislikes:commonDislikes},
+      {title:"Lucifer", years:"2016-2021", seasons:6, genre:"Fantasy & Supernatural", rating:8.5, image:"https://preview.redd.it/what-do-you-think-of-the-lucifer-series-v0-nqoyrp660x6f1.png?auto=webp&s=56d8de6a9a47fe57e2605ffccfafae15402b8189", desc:"Şeytanın dünyada dedektiflik yaptığı eğlenceli fantastik suç dizisi.", story:"Cehennemden sıkılan Lucifer, Los Angeles'ta gece kulübü işletir ve polisle cinayet dosyaları çözmeye başlar.", review:"Karakter karizması ve eğlenceli tonu diziyi taşıyor.", likes:["Lucifer karakteri çok eğlenceli","Suç ve fantastik dengesi var","Kolay izleniyor"], dislikes:["Bölüm yapısı bazen tekrar eder","Dram tarafı herkese işlemeyebilir"]},
+      {title:"Riverdale", years:"2017-2023", seasons:7, genre:"Drama", rating:7.2, image:"https://dnm.nflximg.net/api/v6/BvVbc2Wxr2w6QuoANoSpJKEIWjQ/AAAAQYHp0-yP6r5c0hfqCcmF7Dg5riDMwjbLNYFIXLpEVUlS1ywY8rzY_mAKhiI5YLEFC_hIwPAw0hfmQRFrikyloTc0w_-PiKRhwo17KU5vydLLi0yMbCgo0GYHg8RybHzFyqZvpiNj6iEwURbXTzAZMTYJlWA.jpg?r=add", desc:"Küçük kasaba gizemleri, gençlik dramı ve karanlık olaylar.", story:"Riverdale kasabasındaki gençler, cinayetler ve sırlarla dolu karanlık olayların içine sürüklenir.", review:"Mantıktan çok stil, kaos ve guilty pleasure isteyenlere gider.", likes:commonLikes, dislikes:["Senaryo zamanla çok abartılılaşabilir","Herkesin ciddiye alacağı türden değil"]},
+      {title:"The Resident", years:"2018-2023", seasons:6, genre:"Medical", rating:8.1, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSL5RdsYKt1TVMp-RKPjOBpqUN-QUb4UxhYpaUvfkM1psvWlffwT5xvZEo&s=10", desc:"Hastane sistemine daha sert bakan medikal drama.", story:"Genç doktorlar, hastane sisteminin karanlık tarafıyla ve zor vakalarla mücadele eder.", review:"Medikal drama sevenler için daha sistem eleştirisi olan bir seçenek.", likes:commonLikes, dislikes:commonDislikes},
+      {title:"The Mentalist", years:"2008-2015", seasons:7, genre:"Crime & Mystery", rating:8.9, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3yBg5n0QnxlLox8vJ7z9jkV4ZTd5oqjCv7MirKG2vkzwKSAxmPLcxyRsg&s=10", desc:"Zekâ, gözlem yeteneği ve Red John takıntısıyla sürükleyici.", story:"Patrick Jane, olağanüstü gözlem yeteneğiyle cinayetleri çözerken ailesini öldüren Red John'un peşindedir.", review:"Karakter karizması ve ana gizem diziyi çok iyi taşıyor.", likes:["Patrick Jane çok iyi karakter","Dosyalar akıcı","Ana düşman merak uyandırıyor"], dislikes:["Bölüm formatı zaman zaman tekrar eder","Uzun seri olduğu için sabır ister"]},
+      {title:"The Blacklist", years:"2013-2023", seasons:10, genre:"Crime & Mystery", rating:8.4, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTISQfMIzJYJq7pYPm82G8YnZyBPRQHbPAxVLa_SaLkKWFyQhMYddEJThgG&s=10", desc:"Suç dünyasının en zeki isimlerinden biriyle büyük dosyalar.", story:"Dünyaca aranan suçlu Raymond Reddington teslim olur ve FBI'a sadece belirli bir ajanla çalışarak suçluları yakalatır.", review:"Reddington karakteri dizinin ana motoru.", likes:commonLikes, dislikes:commonDislikes},
+      {title:"The Night Agent", years:"2023-günümüz", seasons:3, genre:"Action & Thriller", rating:8.0, image:"https://tr.web.img3.acsta.net/pictures/23/02/16/12/46/3317936.jpg", desc:"Komplo, ajanlık ve temposu yüksek politik aksiyon.", story:"Gece telefon hattında çalışan bir ajan, Beyaz Saray çevresindeki büyük bir komplonun içine düşer.", review:"Hızlı tüketilecek ajanlık gerilimi isteyenlere net gider.", likes:commonLikes, dislikes:commonDislikes},
+      {title:"Ragnarok", years:"2020-2023", seasons:3, genre:"Fantasy & Supernatural", rating:8.0, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6L26w2mMWkrpU2rHTq0USWdi1sx1PozuNfz2cebwr2Q&s=10", desc:"İskandinav mitolojisini modern gençlik hikâyesiyle anlatır.", story:"Norveç'te bir kasabada genç bir çocuk, Thor mitolojisiyle bağlantılı güçler keşfeder.", review:"Mitoloji havası ve kuzey atmosferi çok hoş.", likes:commonLikes, dislikes:commonDislikes},
+      {title:"Titans", years:"2018-2023", seasons:4, genre:"Superheroes", rating:7.8, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJZqB_J8fUbxKZVXAkTbB0m5k9jrIETvNPp0X_w-aeXA&s=10", desc:"DC kahramanlarına daha karanlık ve sert yaklaşım.", story:"Genç kahramanlar kendi travmaları ve düşmanlarıyla yüzleşerek ekip olmayı öğrenir.", review:"DC'nin karanlık tarafını sevenler için iyi bir seçenek.", likes:commonLikes, dislikes:commonDislikes},
+      {title:"The Umbrella Academy", years:"2019-2024", seasons:4, genre:"Superheroes", rating:8.6, image:"https://editorial.rottentomatoes.com/wp-content/uploads/2022/06/UmbrellaAcad_S3_key-art-600x314-1.jpg", desc:"Dağınık süper güçlü aile, zaman yolculuğu ve kaos.", story:"Evlat edinilmiş süper güçlü kardeşler, dünyanın sonunu engellemek için tekrar bir araya gelir.", review:"Garip, eğlenceli ve karakter odaklı süper güç dizisi.", likes:commonLikes, dislikes:commonDislikes},
+      {title:"The 100", years:"2014-2020", seasons:7, genre:"Science Fiction & Apocalypse", rating:8.5, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQp9ewsOf6jQQCMKYDMLV5NbGTJO1--TuZa4tTRalhqljsTBmJb0I40_BL&s=10", desc:"Kıyamet sonrası hayatta kalma ve liderlik çatışmaları.", story:"Nükleer felaket sonrası uzayda yaşayan insanlar, yaşanabilir mi diye Dünya'ya genç mahkûmları gönderir.", review:"Hayatta kalma, liderlik ve ahlaki kararlar sevenlere çok iyi gider.", likes:commonLikes, dislikes:commonDislikes},
+      {title:"Lost", years:"2004-2010", seasons:6, genre:"Science Fiction & Apocalypse", rating:9.0, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRD4kOV7h1dsFb_HNiCDuJ6Ix8A_sKEpBwIL7VTL7JaWw&s=10", desc:"Gizemli ada, karakter dramı ve akılda kalan sırlar.", story:"Bir uçak kazasından kurtulanlar, sırlarla dolu gizemli bir adada hayatta kalmaya çalışır.", review:"Gizem ve karakter hikâyesi açısından kült seviyede.", likes:commonLikes, dislikes:["Finali herkes için tatmin edici olmayabilir","Gizemler sabır ister"]},
+      {title:"The Flash", years:"2014-2023", seasons:9, genre:"Superheroes", rating:8.0, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSu_abhlMOIaAERZOyKplxmPGFFJpggHoSXX4v6k0orIQ&s=10", desc:"Hız gücü, zaman çizgileri ve klasik kahramanlık.", story:"Barry Allen, yıldırım çarpması sonrası süper hız kazanır ve Central City'yi korumaya başlar.", review:"Klasik kahramanlık ve çizgi roman havası isteyenlere gider.", likes:commonLikes, dislikes:commonDislikes},
+      {title:"Arrow", years:"2012-2020", seasons:8, genre:"Superheroes", rating:8.1, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEUR5dKeE2IbC4MF0ALfD3Es02T2XLrOSCqdEWclXT_Q&s=10", desc:"Sokak seviyesi kahramanlık, intikam ve aile mirası.", story:"Oliver Queen, yıllar sonra şehrine dönüp suçlularla savaşan maskeli bir kahramana dönüşür.", review:"Arrowverse'in temel taşı, daha karanlık süper kahraman tonu var.", likes:commonLikes, dislikes:commonDislikes},
+      {title:"Constantine", years:"2014-2015", seasons:1, genre:"Fantasy & Supernatural", rating:8.3, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOX1-kjimuaUDpIuRdEMTb4UfBPB9eTOltRpKdwvisPA&s=10", desc:"Büyü, iblisler ve DC'nin karanlık okült tarafı.", story:"Okült dedektif John Constantine, ruhunu kurtarmaya çalışırken şeytani güçlerle savaşır.", review:"Kısa sürmesine rağmen havası çok iyi olan karanlık bir iş.", likes:["Constantine karakteri çok iyi","Okült atmosfer güçlü","Kısa ve yoğun"], dislikes:["Erken iptal edildi","Devamı gelmediği için yarım kalmış hissi verebilir"]},
+      {title:"Prison Break", years:"2005-2017", seasons:5, genre:"Action & Thriller", rating:8.7, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVQq8SxXwTtfMTzqM2ogdTWxD_PV2o50lYOK14ey20fA&s=10", desc:"Kaçış planı, kardeşlik ve yüksek gerilim.", story:"Michael Scofield, haksız yere mahkûm edilen abisini hapisten çıkarmak için dahiyane bir plan yapar.", review:"İlk sezon özellikle efsane tempoda akar.", likes:commonLikes, dislikes:["Sonraki sezonlar ilk sezon kadar güçlü gelmeyebilir"]},
+      {title:"Fate: The Winx Saga", years:"2021-2022", seasons:2, genre:"Fantasy & Supernatural", rating:7.4, image:"https://resizing.flixster.com/ctMqrfzTFaDm2sbYPS4KSJgjp2Y=/ems.cHJkLWVtcy1hc3NldHMvdHZzZXJpZXMvOWUyZGViZDgtNmNhOS00MTJiLTk5YTAtOGUwNDQ5NWRkOTVhLmpwZw==", desc:"Peri okulunu daha karanlık fantastik tonla anlatır.", story:"Genç periler, büyülü bir okulda güçlerini kontrol etmeyi öğrenirken karanlık tehditlerle karşılaşır.", review:"Gençlik-fantastik havası isteyenlere uygun.", likes:commonLikes, dislikes:commonDislikes},
+      {title:"Reacher", years:"2022-günümüz", seasons:4, genre:"Action & Thriller", rating:8.6, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSK9-b-C5J9nC3zHFy0swChJKa5EmFc2UFAphuD4DXgxw&s=10", desc:"Direkt, sert, zeki ve temposu yüksek aksiyon.", story:"Eski asker Jack Reacher, gittiği kasabalarda komploları ve suçları kendi yöntemleriyle çözer.", review:"Net aksiyon, sert ana karakter ve hızlı tempo.", likes:commonLikes, dislikes:commonDislikes},
+      {title:"House", years:"2004-2012", seasons:8, genre:"Medical", rating:9.0, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbM8N9d7gglqDdsnRtYFmMk3JtWbnNq0SjE3ms5tAVSQ&s=10", desc:"Dahi ama sorunlu doktorun sıra dışı vakaları.", story:"Dr. Gregory House, teşhis edilmesi zor vakaları keskin zekâsı ve sorunlu kişiliğiyle çözer.", review:"Ana karakter tek başına diziyi taşır.", likes:["House karakteri efsane","Vakalar merak uyandırıyor","Diyaloglar keskin"], dislikes:["Bölüm yapısı tekrar edebilir","House'un tavırları herkese hitap etmeyebilir"]},
+      {title:"The Good Doctor", years:"2017-2024", seasons:7, genre:"Medical", rating:8.2, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCUvswwoAJTAp1povlDTIHd7ablOYNDnIaKmgLBojTOA&s=10", desc:"Duygusal medikal drama ve güçlü karakter yolculuğu.", story:"Otizmli ve savant sendromlu genç cerrah Shaun Murphy, hastanede kendini kanıtlamaya çalışır.", review:"Duygusal ve karakter gelişimi odaklı medikal drama.", likes:commonLikes, dislikes:commonDislikes},
+      {title:"True Blood", years:"2008-2014", seasons:7, genre:"Fantasy & Supernatural", rating:8.1, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlaXtbqrIXoc8yNXy6EknErFiwaP8LEa4QxanIA8_7AA&s=10", desc:"Vampirler, karanlık romantizm ve yetişkin doğaüstü atmosfer.", story:"Vampirlerin varlığını açıkladığı dünyada, insanlar ve doğaüstü varlıklar arasındaki ilişkiler karmaşıklaşır.", review:"Daha yetişkin, daha karanlık vampir atmosferi.", likes:commonLikes, dislikes:["Yetişkin içerik ve sert ton herkese uygun olmayabilir"]},
+      {title:"One Piece", years:"2023-günümüz", seasons:2, genre:"Action & Thriller", rating:8.4, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwxU64duX8s23eql6A8JqWFfiz_Ik99wJzFW-rP7K1Zw&s=10", desc:"Macera, ekip ruhu ve fantastik korsan dünyası.", story:"Luffy ve ekibi, efsanevi hazine One Piece'i bulmak için denizlere açılır.", review:"Ekip ruhu ve macera hissi çok güçlü.", likes:commonLikes, dislikes:commonDislikes},
+      {title:"Wednesday", years:"2022-günümüz", seasons:2, genre:"Fantasy & Supernatural", rating:8.1, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQv2Wxv5dIRUMiBKG7xSij6SQGsg_OsdAh0xbYe-KlWVA&s=10", desc:"Gotik okul atmosferi, gizem ve Wednesday Addams karizması.", story:"Wednesday Addams, Nevermore Akademisi'nde gizemli cinayetleri ve kendi geçmişini araştırır.", review:"Gotik stil, mizah ve okul gizemi iyi çalışıyor.", likes:commonLikes, dislikes:commonDislikes},
+      {title:"Being Human", years:"2011-2014", seasons:4, genre:"Fantasy & Supernatural", rating:8.0, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnfUCsJRLGxEG6UTnPI-1tojws6o-1JYk4QwpllUsz9w&s=10", desc:"Vampir, kurt adam ve hayaletin aynı evde yaşadığı doğaüstü drama.", story:"Doğaüstü üç karakter normal bir hayat kurmaya çalışırken kendi karanlık taraflarıyla yüzleşir.", review:"Doğaüstü temayı karakter dramıyla harmanlayan, sakin ama akılda kalan bir iş.", likes:["Karakter dinamikleri güçlü","Doğaüstü tema daha duygusal işleniyor","Farklı bir ekip havası var"], dislikes:["Tempo yer yer sakin kalabilir","Aksiyon bekleyenlere ağır gelebilir"]},
+      {title:"The Secret Circle", years:"2011-2012", seasons:1, genre:"Fantasy & Supernatural", rating:7.6, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGxnuE-Pjn3Uye4Id0CkSrkUSX3L9ZoNK48z9y9OkzpQ&s=10", desc:"Cadılık, gençlik dramı ve küçük kasaba gizemi.", story:"Cassie, cadı soyundan geldiğini öğrenir ve gizli bir cadı çemberinin parçası olur.", review:"Kısa sürmüş olsa da cadı temalı gençlik dizileri arasında hoş bir havası var.", likes:["Cadı atmosferi iyi","Küçük kasaba gizemi var","Kolay izleniyor"], dislikes:["Tek sezon olması yarım kalmış hissi verebilir","Gençlik dramı baskın"]},
+      {title:"Person of Interest", years:"2011-2016", seasons:5, genre:"Crime & Mystery", rating:9.0, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVr9Gqf7AI31RJjcSdyZmlAQ8Y4bH4Ra0JkY0gLqVIpg&s=10", desc:"Yapay zekâ, suç önleme ve zekice yazılmış dosyalar.", story:"Bir milyarder ve eski bir ajan, suçları gerçekleşmeden önce engellemek için gelişmiş bir sistem kullanır.", review:"İlk başta suç dizisi gibi görünür ama zamanla yapay zekâ ve özgür irade tarafı çok güçlenir.", likes:["Ana fikir çok iyi","Karakterler güçlü","Zamanla büyüyen bir hikâyesi var"], dislikes:["İlk bölümler klasik dosya dizisi gibi gelebilir","Asıl evren yavaş yavaş açılıyor"]},
+      {title:"12 Monkeys", years:"2015-2018", seasons:4, genre:"Science Fiction & Apocalypse", rating:8.8, image:"https://dizi-mania.com/wp-content/uploads/2016/01/12-Monkeys.jpg", desc:"Zaman yolculuğu, salgın ve kader döngüleri.", story:"Bir salgını engellemek için geçmişe gönderilen Cole, zamanın iç içe geçtiği büyük bir mücadelenin parçası olur.", review:"Zaman yolculuğunu sevenler için en tatmin edici dizilerden biri.", likes:["Zaman yolculuğu iyi kurulmuş","Finale doğru güçleniyor","Bilim kurgu hissi sağlam"], dislikes:["Başta karışık gelebilir","Dikkatli izlemek istiyor"]},
+      {title:"Fringe", years:"2008-2013", seasons:5, genre:"Science Fiction & Apocalypse", rating:8.9, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvmxprLsI7XlWdGFJCtVEmANmnLWpdGquT-2gvk1jQCw&s", desc:"Paralel evrenler, bilimsel gizemler ve güçlü karakterler.", story:"FBI'ın Fringe bölümü, açıklanamayan bilimsel olayları araştırırken daha büyük bir evren sırrına yaklaşır.", review:"Bilim kurgu ve gizem sevenler için ObscuXRa'ya çok yakışan dizilerden.", likes:["Paralel evren fikri çok iyi","Walter karakteri unutulmaz","Dosyalar zamanla ana hikâyeye bağlanıyor"], dislikes:["İlk bölümler bölüm bölüm ilerleyebilir","Sabır isteyen bir evren kuruyor"]},
+      {title:"Game of Thrones", years:"2011-2019", seasons:8, genre:"Fantasy & Supernatural", rating:9.3, image:"https://episodedergi.com/wp-content/uploads/2017/07/11-karakter-e1500217311491.jpg", desc:"Taht savaşları, ihanetler ve epik fantastik evren.", story:"Westeros'ta hanedanlar Demir Taht için savaşırken kuzeyde daha büyük bir tehdit yaklaşır.", review:"Fantastik türünün en büyük yapımlarından biri. Politik entrika ve karakter çatışmaları çok güçlü.", likes:["Evren çok büyük","Karakterler unutulmaz","Politik entrika güçlü"], dislikes:["Final sezonları herkesi tatmin etmeyebilir","Çok fazla karakter olduğu için başta karışık gelebilir"]},
+      {title:"Dexter", years:"2006-2013", seasons:8, genre:"Crime & Mystery", rating:9.0, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6hJgFw_QapoAK_3L6X1N1OLE4SfgFVMsDnoeGhBL5WA&s=10", desc:"Gündüz adli uzman, gece seri katil.", story:"Dexter Morgan, polis departmanında kan analisti olarak çalışırken geceleri kendi kurallarına göre katilleri avlar.", review:"Anti-kahraman anlatısını sevenler için çok güçlü bir suç/psikoloji dizisi.", likes:["Dexter karakteri çok güçlü","İç monologlar iyi","Gerilim hissi sağlam"], dislikes:["Son sezonlar tartışmalı","Karanlık konusu herkese hitap etmeyebilir"]},
+      {title:"Loki", years:"2021-2023", seasons:2, genre:"Superheroes", rating:8.4, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdf6k4oB3Y9RFL5sA1UvvecmXLGIyctd7gTpDRS2fsfw&s=10", desc:"Zaman çizgileri, TVA ve Loki'nin karakter yolculuğu.", story:"Loki, zaman otoritesi TVA ile karşılaşır ve çoklu evrenin kaderini etkileyen olayların içine girer.", review:"Marvel içinde daha farklı, zaman ve kimlik meselesine odaklanan bir iş.", likes:["Loki karakteri iyi işleniyor","Zaman teması ilgi çekici","Görsel dünya hoş"], dislikes:["Marvel evrenine uzak olanlar bazı şeyleri kaçırabilir","Tempo yer yer konuşma ağırlıklı"]},
+      {title:"Vikings", years:"2013-2020", seasons:6, genre:"Action & Thriller", rating:8.8, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzV_6YdsoZP1Ct3q2eS6aS0_MUJ-MYMackvsqRo_aGnA&s=10", desc:"Ragnar Lothbrok ve Viking dünyasının yükselişi.", story:"Ragnar ve ailesi, savaşlar, keşifler ve güç mücadeleleriyle Viking tarihinin merkezine yerleşir.", review:"Savaş, liderlik ve aile çatışması sevenler için çok etkili.", likes:["Ragnar karakteri çok güçlü","Savaş atmosferi iyi","Tarihsel hava çekici"], dislikes:["Bazı dönemlerde tempo değişiyor","Karakter değişimleri herkese aynı etkiyi vermeyebilir"]},
+      {title:"Squid Game", years:"2021-2025", seasons:3, genre:"Action & Thriller", rating:8.4, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRz3zZc443nPfELfDPKNDPM7lg-2jo5IOA48ikTVWmKWQ&s=10", desc:"Hayatta kalma oyunları ve sert sosyal eleştiri.", story:"Borç içindeki insanlar, büyük para ödülü için ölümcül çocuk oyunlarına katılır.", review:"Popüler olmasına rağmen fikri ve gerilimiyle izleyeni yakalıyor.", likes:["Fikir çok çarpıcı","Gerilim yüksek","Görsel dili akılda kalıyor"], dislikes:["Şiddet dozu yüksek","Popülerliği beklentiyi fazla yükseltebilir"]},
+      {title:"The Boys", years:"2019-2026", seasons:5, genre:"Superheroes", rating:8.8, image:"https://i.guim.co.uk/img/media/f4bcbb402a40f19f4916f38b7f918b2a9e69afd0/0_180_5700_3420/master/5700.jpg?width=465&dpr=1&s=none&crop=none", desc:"Süper kahraman kültürüne karanlık ve sert bir bakış.", story:"Kahraman gibi pazarlanan süper güçlü kişilerin kirli yüzüne karşı sıradan insanlardan oluşan bir ekip savaşır.", review:"Süper kahraman işlerinden sıkılanlara ilaç gibi gelen, sert ve alaycı bir dizi.", likes:["Eleştirel tonu güçlü","Homelander çok iyi yazılmış","Şaşırtıcı ve sert"], dislikes:["Aşırı şiddet ve rahatsız edici sahneler var","Herkese uygun bir ton değil"]},
+      {title:"Van Helsing", years:"2016-2021", seasons:5, genre:"Fantasy & Supernatural", rating:8.2, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQauRuMzGt73fjyqJ6rA_nA90qKQrSll8pdvEjJtgvXKw&s=10", desc:"İlk izlediğim dizi olduğu için benim için ayrı bir yere sahip.", story:"Vampirlerin dünyayı ele geçirdiği bir gelecekte Vanessa Helsing, insanlığın umudu haline gelir.", review:"ObscuXRa yolculuğunun kişisel başlangıç noktası. Kusurları olsa da yeri ayrı.", likes:["Kıyamet ve vampir teması iyi","Kişisel anlamı büyük","Dünya düzeni ilgi çekici"], dislikes:["Bütçe ve tempo yer yer hissediliyor","Bazı sezonlar dalgalı ilerleyebilir"]},
+      {title:"Chilling Adventures of Sabrina", years:"2018-2020", seasons:4, genre:"Fantasy & Supernatural", rating:8.1, image:"https://media.wired.com/photos/5bd200d69a40cd185593f5cf/16:9/w_2400,h_1350,c_limit/Sabrina-FA.jpg", desc:"Cadılık, karanlık gençlik atmosferi ve gotik dünya.", story:"Sabrina, yarı cadı yarı insan kimliği arasında kalırken karanlık güçlerle yüzleşir.", review:"Cadı temalı karanlık gençlik dizisi isteyenlere iyi gider.", likes:["Gotik atmosfer iyi","Cadı evreni ilgi çekici","Görsel tarzı hoş"], dislikes:["Gençlik dramı bazılarına fazla gelebilir","Ton zaman zaman değişken"]},
+      {title:"His Dark Materials", years:"2019-2022", seasons:3, genre:"Fantasy & Supernatural", rating:7.8, image:"https://ichef.bbci.co.uk/images/ic/624x351/p07slsgp.jpg", desc:"Paralel dünyalar ve büyük fantastik macera.", story:"Lyra, paralel dünyalar, daemonlar ve büyük bir kehanetin içinde kendi yolunu bulmaya çalışır.", review:"Yer yer çocuksu ve sıkıcı hissettirse de fantastik evreni sayesinde kendini izletmeyi başarıyor.", likes:["Evren fikri güzel","Fantastik atmosfer var","Merak duygusu taşıyor"], dislikes:["Yer yer çocuksu hissettiriyor","Tempo bazı bölümlerde düşüyor"]},
+      {title:"The Sandman", years:"2022-2025", seasons:2, genre:"Fantasy & Supernatural", rating:8.2, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAq2LMHlNJovWhBF-aKYQRFewZF47HTGo69V6kngjaHrQyuQvDl8HB3uw&s=10", desc:"Rüyalar, mitoloji ve karanlık fantastik atmosfer.", story:"Rüyalar âleminin efendisi Morpheus, uzun esaretten sonra krallığını ve gücünü geri toplamaya çalışır.", review:"Atmosfer ve fikir olarak farklı bir fantastik deneyim.", likes:["Mitolojik hava güçlü","Görsel dünya güzel","Farklı bir anlatımı var"], dislikes:["Tempo herkese uymayabilir","Bazı bölümler bağımsız hissettirebilir"]},
+      {title:"The Witcher", years:"2019-günümüz", seasons:4, genre:"Fantasy & Supernatural", rating:8.0, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnI0mgykku3cYwt6GpD-QDQdEPpIbWqHbp5Y9DTkDaVg&s=10", desc:"Canavar avcısı Geralt ve karanlık fantastik evren.", story:"Geralt, Ciri ve Yennefer'ın kaderleri savaşlar ve büyülerle dolu bir dünyada kesişir.", review:"Fantastik evreni sevenler için yaratıklar, büyü ve kader teması güçlü.", likes:["Geralt karakteri iyi","Canavar ve büyü atmosferi var","Fantastik dünya geniş"], dislikes:["Zaman çizgileri başta karışabilir","Sezonlar arası kalite dalgalanabilir"]},
+      {title:"Hannibal", years:"2013-2015", seasons:3, genre:"Crime & Mystery", rating:8.9, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrlz66URRebymbhw_vwpiI1Z0mrg-gXRrReSdRmjHcJQ&s=10", desc:"Estetik, karanlık ve psikolojik suç dizisi.", story:"FBI danışmanı Will Graham, dahi psikiyatrist Hannibal Lecter ile tehlikeli bir ilişkiye girer.", review:"Suç dizisinden çok karanlık bir sanat eseri gibi hissettiriyor.", likes:["Atmosfer olağanüstü","Hannibal karakteri çok güçlü","Psikolojik gerilim iyi"], dislikes:["Ağır ve rahatsız edici olabilir","Herkesin kolay izleyeceği bir dizi değil"]},
+      {title:"Black Mirror", years:"2011-günümüz", seasons:7, genre:"Science Fiction & Apocalypse", rating:8.7, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRu5UPMuzv0l1ItJhbWK0P2q6AIbiR2q6aJDruxuv_O1w&s", desc:"Teknoloji, toplum ve karanlık gelecek hikâyeleri.", story:"Her bölüm, teknolojiyle insan doğasının karanlık tarafını farklı bir hikâyeyle anlatır.", review:"Bölüm bölüm değişen, bazen rahatsız eden ama düşündüren bir antoloji.", likes:["Fikirler çok güçlü","Her bölüm farklı deneyim","Teknoloji eleştirisi iyi"], dislikes:["Bölümler kalite olarak değişken","Karanlık tonu herkese göre değil"]},
+      {title:"Daredevil", years:"2015-2018", seasons:3, genre:"Superheroes", rating:9.1, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5AOzfq43V39dTUO8Dbi1249lrO2AX6ZGMr8J1CnPoGw&s=10", desc:"Sokak seviyesi Marvel kahramanlığı ve karanlık suç atmosferi.", story:"Görme engelli avukat Matt Murdock, geceleri Hell's Kitchen'ı koruyan Daredevil'a dönüşür.", review:"Süper kahraman dizileri içinde en karanlık ve en sağlam işlerden biri.", likes:["Dövüş sahneleri çok iyi","Kingpin çok güçlü kötü karakter","Karanlık ton başarılı"], dislikes:["Bazı bölümler ağır ilerleyebilir","Sokak seviyesi tonu herkesin beklentisi olmayabilir"]},
+      {title:"Iron Fist", years:"2017-2018", seasons:2, genre:"Superheroes", rating:6.8, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWjSEntw9r2Rh7q2GGqbZosMyrEH2xwHuFlEUgAU2cEw&s=10", desc:"Marvel'ın dövüş sanatları ve mistik güç temalı dizisi.", story:"Danny Rand yıllar sonra geri döner ve Iron Fist gücüyle ailesinin mirası ve düşmanlarıyla yüzleşir.", review:"Eksikleri var ama Marvel evrenini tamamlamak isteyenler için izlenebilir.", likes:["Mistik güç fikri güzel","Marvel evrenine bağlı","Bazı yan karakterler iyi"], dislikes:["Dövüş koreografileri beklentinin altında kalabilir","Tempo ve ana karakter herkese hitap etmeyebilir"]},
+      {title:"WandaVision", years:"2021", seasons:1, genre:"Superheroes", rating:8.3, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9Vu4kqeEAkOqMPHLTb73J8itIu1iFV-NtXzAHvsvybcNKwTjv7He8qM8&s=10", desc:"Sitcom tarzıyla başlayan farklı bir Marvel hikâyesi.", story:"Wanda ve Vision'ın ideal gibi görünen hayatı, gerçeklik kırıldıkça karanlık bir sırra dönüşür.", review:"Marvel içinde formatıyla en farklı duran işlerden biri.", likes:["Fikir özgün","Wanda'nın duygusal tarafı güçlü","Görsel tarz değişimleri güzel"], dislikes:["İlk bölümler herkese yavaş gelebilir","MCU bilgisi deneyimi artırıyor"]},
+      {title:"The Punisher", years:"2017-2019", seasons:2, genre:"Action & Thriller", rating:8.7, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRa2kQ6zP-pv20LKpZZfjLsCNgui9v0eof0OSJkmbT0kg&s=10", desc:"İntikam, travma ve sert aksiyon.", story:"Frank Castle, ailesinin ölümünden sonra suç dünyasına karşı acımasız bir savaşa girer.", review:"Marvel tarafında en sert, en karanlık karakter işlerinden.", likes:["Frank Castle çok güçlü","Aksiyon sert","Travma tarafı iyi işleniyor"], dislikes:["Şiddet dozu yüksek","Ton olarak ağır"]},
+      {title:"Fear the Walking Dead", years:"2015-2023", seasons:8, genre:"Science Fiction & Apocalypse", rating:7.4, image:"https://dizi-mania.com/wp-content/uploads/2023/04/Fear-The-Walking-Dead-Season-1.webp", desc:"Zombi kıyametinin başlangıcına farklı bir bakış.", story:"Salgının ilk dönemlerinden itibaren bir grup insanın hayatta kalma mücadelesi anlatılır.", review:"The Walking Dead evrenini sevenler için farklı karakterlerle genişleyen bir yan hikâye.", likes:["Evreni genişletiyor","Kıyametin başlangıç hissi iyi","Bazı karakterler öne çıkıyor"], dislikes:["Sezon kalitesi dalgalı","Ana seri kadar güçlü hissettirmeyebilir"]},
+      {title:"Z Nation", years:"2014-2018", seasons:5, genre:"Science Fiction & Apocalypse", rating:7.3, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvoeDp4Q7--r-Vi17m21XQki5Z6y92gxgueBv-M-JYPw&s=10", desc:"Zombi kıyametine daha absürt ve eğlenceli bir yaklaşım.", story:"Bir grup hayatta kalan, insanlığın umudu olabilecek özel bir kişiyi güvenli bölgeye götürmeye çalışır.", review:"Ciddi zombi dizisi değil; daha kaotik, eğlenceli ve absürt.", likes:["Eğlenceli zombi kaosu","Ciddiye almadan izleniyor","Farklı fikirler deniyor"], dislikes:["Absürt tonu herkese uymaz","Daha ciddi kıyamet havası bekleyenlere hafif gelebilir"]},
+      {title:"Gotham", years:"2014-2019", seasons:5, genre:"Crime & Mystery", rating:8.0, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG0JEEsyZpHVMjZxkRnDv78pekDb2CvmsfNBkt50KILg&s=10", desc:"Batman evreninin köken hikâyesi.", story:"Genç Bruce Wayne büyürken Gotham'ın suç dünyası, James Gordon'ın gözünden şekillenir.", review:"Karakter gelişimine önem verdiği için oldukça ağır ilerliyor. Yer yer sıkıcı hissettirebilir ama evreni sevenler için karşılığı var.", likes:["Batman evreni iyi genişliyor","Kötü karakter kökenleri ilgi çekici","Gotham atmosferi güzel"], dislikes:["Ağır ilerliyor","Bazı bölümler sıkıcı gelebilir"]},
+      {title:"A Discovery of Witches", years:"2018-2022", seasons:3, genre:"Fantasy & Supernatural", rating:8.1, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0T0dzAUeLp6NZTreTWXdkTsOhW4cquR4d0v8j6Lymgg&s=10", desc:"Cadılar, vampirler ve tarihsel gizemler.", story:"Cadı Diana Bishop, gizemli bir el yazması ve vampir Matthew ile birlikte tehlikeli bir doğaüstü dünyanın içine girer.", review:"Romantizm ağırlığı olsa da fantastik evreni ve tarihsel havası ilgi çekici.", likes:["Cadı-vampir evreni güzel","Tarihsel gizem hissi var","Atmosferi şık"], dislikes:["Romantizm tarafı ağır basabilir","Tempo yer yer sakin"]},
+      {title:"Mr. Robot", years:"2015-2019", seasons:4, genre:"Crime & Mystery", rating:9.1, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4qU8CdkomBYQpipu-U0yqr18EQpxx1S2CyR8VChUqSQ&s=10", desc:"Hacker temasıyla başlayan psikolojik karakter hikâyesi.", story:"Siber güvenlik uzmanı Elliot, büyük şirketlere karşı mücadele eden gizli bir hacker grubunun içine çekilir.", review:"Teknoloji dizisinden çok psikolojik bir yolculuk. Kafa karıştırabilir ama sabredeni ödüllendirir.", likes:["Atmosferi çok farklı","Psikolojik derinlik güçlü","Görsel anlatım iyi"], dislikes:["Karmaşık ilerleyebilir","Herkesin kolay izleyeceği bir tempo değil"]},
+      {title:"The Artful Dodger", years:"2023-günümüz", seasons:2, genre:"Action & Thriller", rating:8.0, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZMpchSNLvAYuOHwX6WNoNg707MBZ87qclY1eJk8L96A&s=10", desc:"Suç, dönem atmosferi ve eğlenceli macera.", story:"Eski hırsız Dodger, cerrah olarak yeni bir hayat kurmaya çalışırken geçmişi yeniden peşine düşer.", review:"Hafif, akıcı ve dönem havasını eğlenceli kullanan bir dizi.", likes:["Akıcı izleniyor","Dönem atmosferi hoş","Suç ve macera dengesi iyi"], dislikes:["Çok ağır dram bekleyenlere hafif gelebilir","Daha kısa bir deneyim"]},
+      {title:"Shadow and Bone", years:"2021-2023", seasons:2, genre:"Fantasy & Supernatural", rating:8.0, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSv1zzyYYCMnlG-pe_fbaa6486xVtIFbYMRDe_2MW262Q&s", desc:"Karanlık bir güç tarafından ikiye bölünmüş bir dünyada geçen fantastik macera.", story:"Yetim bir haritacı olan Alina, ülkesini karanlıktan kurtarabilecek eşsiz bir güce sahip olduğunu keşfeder.", review:"Evreni, büyü sistemi ve karanlık atmosferiyle fantastik dizi sevenlere hitap ediyor.", likes:["Fantastik evren ilgi çekici","Büyü sistemi güzel","Karanlık atmosfer iyi"], dislikes:["Bazı karakter hikâyeleri daha güçlü olabilirdi","İptal edildiği için yarım kalmış hissi verebilir"]},
+      {"title": "My Life with the Walter Boys", "start": 2023, "years": "2023-", "seasons": 3, "genre": "Drama", "rating": 7.4, "platforms": ["Netflix"], "story": "Ailesini kaybeden Jackie, vasisinin kalabalık erkek çocuklu evine taşınır ve yeni hayatına alışmaya çalışır.", "review": "Hafif, sıcak ve rahat akan bir gençlik draması.", "likes": ["Samimi aile ortamı", "Kolay izleniyor"], "dislikes": ["Aşk üçgeni yorabilir", "Klişeleri var"], "q": "", "desc": "Hafif, sıcak ve rahat akan bir gençlik draması.", "image": ""},
+      {"title": "Everwood", "start": 2002, "years": "2002-2006", "seasons": 4, "genre": "Drama", "rating": 8.3, "platforms": [], "story": "Eşini kaybeden ünlü bir cerrah, çocuklarıyla küçük bir dağ kasabasına yerleşir.", "review": "Karakterleriyle iz bırakan, sıcak bir aile ve kasaba draması.", "likes": ["Güçlü karakter ilişkileri", "Kasaba atmosferi"], "dislikes": ["Temposu yavaş", "Görüntüsü eski durabilir"], "q": "", "desc": "Karakterleriyle iz bırakan, sıcak bir aile ve kasaba draması.", "image": ""},
+      {"title": "MobLand", "start": 2025, "years": "2025-", "seasons": 2, "genre": "Crime & Mystery", "rating": 8.4, "platforms": ["Paramount+"], "story": "Londra'da güçlü bir suç ailesinin işlerini toparlayan adam, büyüyen bir çete savaşının ortasında kalır.", "review": "Sert, gergin ve oyunculuklarıyla sürükleyen bir suç dizisi.", "likes": ["Güçlü oyuncu kadrosu", "Gerilim hiç düşmüyor"], "dislikes": ["Şiddet dozu yüksek", "Karakter sayısı kalabalık"], "q": "", "desc": "Sert, gergin ve oyunculuklarıyla sürükleyen bir suç dizisi.", "image": ""},
+      {"title": "One Tree Hill", "start": 2003, "years": "2003-2012", "seasons": 9, "genre": "Drama", "rating": 8.0, "platforms": [], "story": "Aynı babadan olan iki kardeşin yolları basketbol takımında kesişir ve hayatları iç içe geçer.", "review": "Uzun soluklu, karakterleriyle birlikte büyüdüğün bir gençlik klasiği.", "likes": ["Kardeşlik hikâyesi", "Müzikleri"], "dislikes": ["Dram bazen abartılı", "Çok uzun"], "q": "", "desc": "Uzun soluklu, karakterleriyle birlikte büyüdüğün bir gençlik klasiği.", "image": ""},
+      {"title": "Skins", "start": 2007, "years": "2007-2013", "seasons": 7, "genre": "Drama", "rating": 7.9, "platforms": [], "story": "Bristol'daki bir grup gencin arkadaşlık, aile ve büyüme sorunları anlatılır.", "review": "Gençlik dizileri arasında en ham ve cesur olanlardan.", "likes": ["Gerçekçi karakterler", "Kendine has tarz"], "dislikes": ["Ağır temalar içeriyor", "Kadro birkaç sezonda bir değişiyor"], "q": "", "desc": "Gençlik dizileri arasında en ham ve cesur olanlardan.", "image": ""},
+      {"title": "Mayor of Kingstown", "start": 2021, "years": "2021-", "seasons": 4, "genre": "Crime & Mystery", "rating": 8.0, "platforms": ["Paramount+"], "story": "Geçim kaynağı hapishaneler olan bir şehirde McLusky ailesi, suçlularla yetkililer arasında arabuluculuk yapar.", "review": "Karanlık, ağır ve gerilimi yüksek bir suç draması.", "likes": ["Sert atmosfer", "Jeremy Renner'ın performansı"], "dislikes": ["Çok kasvetli", "Şiddet dozu yüksek"], "q": "", "desc": "Karanlık, ağır ve gerilimi yüksek bir suç draması.", "image": ""},
+      {"title": "Outer Banks", "start": 2020, "years": "2020-2026", "seasons": 5, "genre": "Action & Thriller", "rating": 7.6, "platforms": ["Netflix"], "story": "Bir grup genç, kayıp bir hazinenin peşinde tehlikeli bir maceraya atılır.", "review": "Yaz havasında, temposu yüksek bir macera.", "likes": ["Macera ve gizem", "Arkadaş grubu enerjisi"], "dislikes": ["Mantık boşlukları var", "Sonraki sezonlar abartıya kaçabiliyor"], "q": "", "desc": "Yaz havasında, temposu yüksek bir macera.", "image": ""},
+      {"title": "Good Witch", "start": 2015, "years": "2015-2021", "seasons": 7, "genre": "Fantasy & Supernatural", "rating": 7.3, "platforms": [], "story": "Sezgileri güçlü Cassie Nightingale, küçük bir kasabada insanların hayatına dokunur.", "review": "Yormayan, huzurlu, battaniye altı dizisi.", "likes": ["Sıcak atmosfer", "Rahatlatıcı"], "dislikes": ["Çatışma az", "Fazla tatlı gelebilir"], "q": "", "desc": "Yormayan, huzurlu, battaniye altı dizisi.", "image": ""},
+      {"title": "Power Book IV: Force", "start": 2022, "years": "2022-2026", "seasons": 3, "genre": "Crime & Mystery", "rating": 7.8, "platforms": ["Starz"], "story": "Tommy Egan New York'u geride bırakıp Chicago'nun suç dünyasında kendine yer açmaya çalışır.", "review": "Power evrenini sevenler için hızlı ve sert bir devam hikâyesi.", "likes": ["Tommy karakteri", "Yüksek tempo"], "dislikes": ["Ana diziyi izlemeden eksik kalır", "Şiddet yoğun"], "q": "", "desc": "Power evrenini sevenler için hızlı ve sert bir devam hikâyesi.", "image": ""},
+      {"title": "Power", "start": 2014, "years": "2014-2020", "seasons": 6, "genre": "Crime & Mystery", "rating": 8.2, "platforms": ["Starz"], "story": "Gece kulübü sahibi James St. Patrick, gizli suç hayatını geride bırakmaya çalışır.", "review": "İhanet ve güç savaşlarıyla sürükleyen bir suç draması.", "likes": ["Sürekli gelişen olaylar", "İkilik teması"], "dislikes": ["Yetişkin içeriği fazla", "Bazı karakterler sinir bozabilir"], "q": "", "desc": "İhanet ve güç savaşlarıyla sürükleyen bir suç draması.", "image": ""},
+      {"title": "MacGyver", "start": 2016, "years": "2016-2021", "seasons": 5, "genre": "Action & Thriller", "rating": 7.2, "platforms": [], "story": "Genç MacGyver, elindeki sıradan malzemelerle zekâsını kullanarak gizli görevleri çözer.", "review": "Kafa yormadan izlenen, eğlenceli bir aksiyon.", "likes": ["Yaratıcı çözümler", "Ekip uyumu"], "dislikes": ["Gerçekçilik beklememeli", "Bölümler benzer ilerliyor"], "q": "", "desc": "Kafa yormadan izlenen, eğlenceli bir aksiyon.", "image": ""},
+      {"title": "Shameless", "start": 2011, "years": "2011-2021", "seasons": 11, "genre": "Drama", "rating": 8.6, "platforms": [], "story": "Chicago'da sorumsuz bir babanın çocukları, evi ayakta tutmak için kendi yollarını bulur.", "review": "Hem güldüren hem üzen, çok canlı bir aile hikâyesi.", "likes": ["Unutulmaz karakterler", "Kara mizah"], "dislikes": ["Yetişkin içeriği fazla", "Son sezonlar zayıflayabiliyor"], "q": "", "desc": "Hem güldüren hem üzen, çok canlı bir aile hikâyesi.", "image": ""},
+      {"title": "Unforgettable", "start": 2011, "years": "2011-2016", "seasons": 4, "genre": "Crime & Mystery", "rating": 7.4, "platforms": [], "story": "Yaşadığı hemen her anı hatırlayabilen Carrie Wells, bu yeteneğiyle cinayet davalarını çözer.", "review": "Bölüm bölüm rahat izlenen bir polisiye.", "likes": ["İlginç hafıza fikri", "Akıcı dosyalar"], "dislikes": ["Formül tekrar ediyor", "Ana gizem arka planda kalabiliyor"], "q": "", "desc": "Bölüm bölüm rahat izlenen bir polisiye.", "image": ""},
+      {"title": "Lockwood & Co.", "start": 2023, "years": "2023", "seasons": 1, "genre": "Fantasy & Supernatural", "rating": 8.1, "platforms": ["Netflix"], "story": "Hayaletlerin sardığı Londra'da üç genç, kendi hayalet avı ajansını işletir.", "review": "Atmosferi ve ekibiyle tek sezonda bitmesine üzülünen bir yapım.", "likes": ["Özgün dünya", "Üçlünün uyumu"], "dislikes": ["Tek sezonda kaldı"], "q": "", "desc": "Atmosferi ve ekibiyle tek sezonda bitmesine üzülünen bir yapım.", "image": ""},
+      {"title": "Travelers", "start": 2016, "years": "2016-2018", "seasons": 3, "genre": "Science Fiction & Apocalypse", "rating": 8.4, "platforms": [], "story": "Gelecekten gelen görevliler, insanlığı kurtarmak için günümüzdeki insanların bedenlerinde yaşar.", "review": "Zekice kurulmuş, değeri az bilinen bir bilim kurgu.", "likes": ["Zaman yolculuğu kurgusu", "Karakter ikilemleri"], "dislikes": ["Başlangıç yavaş", "Kuralları takip etmek dikkat istiyor"], "q": "", "desc": "Zekice kurulmuş, değeri az bilinen bir bilim kurgu.", "image": ""},
+      {"title": "V Wars", "start": 2019, "years": "2019", "seasons": 1, "genre": "Fantasy & Supernatural", "rating": 6.8, "platforms": ["Netflix"], "story": "Ortaya çıkan bir virüs insanları vampire dönüştürünce bir bilim insanı ile yakın dostu karşı karşıya gelir.", "review": "Vampir hikâyesine salgın açısından bakan, hızlı tüketilen bir dizi.", "likes": ["Salgın fikri", "Kısa ve akıcı"], "dislikes": ["Tek sezonda kaldı", "Bütçesi hissediliyor"], "q": "", "desc": "Vampir hikâyesine salgın açısından bakan, hızlı tüketilen bir dizi.", "image": ""},
+      {"title": "Dead Boy Detectives", "start": 2024, "years": "2024", "seasons": 1, "genre": "Fantasy & Supernatural", "rating": 7.8, "platforms": ["Netflix"], "story": "İki hayalet genç, bir medyumun yardımıyla doğaüstü davaları çözer.", "review": "Renkli, esprili ve karanlık masal tadında.", "likes": ["Eğlenceli ekip", "Yaratıcı davalar"], "dislikes": ["Tek sezonda kaldı", "Tonu herkese uymayabilir"], "q": "", "desc": "Renkli, esprili ve karanlık masal tadında.", "image": ""},
+      {"title": "Welcome to Eden", "start": 2022, "years": "2022-2023", "seasons": 2, "genre": "Action & Thriller", "rating": 6.6, "platforms": ["Netflix"], "story": "Gizemli bir ada partisine davet edilen gençler, cennet gibi görünen yerin sırlarını keşfeder.", "review": "Merak duygusuyla izleten bir İspanyol gerilimi.", "likes": ["Gizemli atmosfer", "Hızlı izleniyor"], "dislikes": ["Hikâye yarım kaldı", "Karakterler yüzeysel kalabiliyor"], "q": "", "desc": "Merak duygusuyla izleten bir İspanyol gerilimi.", "image": ""},
+      {"title": "The Order", "start": 2019, "years": "2019-2020", "seasons": 2, "genre": "Fantasy & Supernatural", "rating": 7.3, "platforms": ["Netflix"], "story": "Üniversiteye başlayan Jack, büyü yapan gizli bir topluluk ile kurt adamlar arasındaki savaşa karışır.", "review": "Büyü ve kurt adamları mizahla harmanlayan keyifli bir seri.", "likes": ["Mizahı", "Kısa ve akıcı"], "dislikes": ["Erken iptal edildi", "Efektler sınırlı"], "q": "", "desc": "Büyü ve kurt adamları mizahla harmanlayan keyifli bir seri.", "image": ""},
+      {"title": "Snowpiercer", "start": 2020, "years": "2020-2024", "seasons": 4, "genre": "Science Fiction & Apocalypse", "rating": 7.6, "platforms": [], "story": "Donmuş dünyada hayatta kalanlar, hiç durmayan bir trende sınıf savaşı verir.", "review": "Kapalı alan gerilimi güçlü bir kıyamet hikâyesi.", "likes": ["Özgün mekân", "Sınıf çatışması"], "dislikes": ["Sezonlar arası kalite değişiyor"], "q": "", "desc": "Kapalı alan gerilimi güçlü bir kıyamet hikâyesi.", "image": ""},
+      {"title": "13 Reasons Why", "start": 2017, "years": "2017-2020", "seasons": 4, "genre": "Drama", "rating": 7.0, "platforms": ["Netflix"], "story": "Bir lise öğrencisi, kaybettiği arkadaşının bıraktığı kasetlerle okulda yaşananların izini sürer.", "review": "Ağır konulara giren, etkisi güçlü bir gençlik draması.", "likes": ["İlk sezonun merak duygusu", "Oyunculuklar"], "dislikes": ["İntihar ve şiddet gibi hassas temalar içeriyor", "Sonraki sezonlar uzatılmış hissettirebilir"], "q": "", "desc": "Ağır konulara giren, etkisi güçlü bir gençlik draması.", "image": ""},
+      {"title": "Young Sheldon", "start": 2017, "years": "2017-2024", "seasons": 7, "genre": "Comedy", "rating": 8.1, "platforms": [], "story": "Dahi çocuk Sheldon Cooper'ın Teksas'ta ailesiyle geçen çocukluğu anlatılır.", "review": "Hem komik hem sıcak; tek başına da rahatça izleniyor.", "likes": ["Aile dinamikleri", "Kısa bölümler"], "dislikes": ["Temposu sakin"], "q": "", "desc": "Hem komik hem sıcak; tek başına da rahatça izleniyor.", "image": ""},
+      {"title": "Ghosts", "start": 2021, "years": "2021-", "seasons": 6, "genre": "Comedy", "rating": 8.0, "platforms": [], "story": "Bir çiftin miras kalan konağında farklı dönemlerden hayaletler yaşamaktadır.", "review": "Kafa dağıtmalık, karakterleri çok sevimli bir komedi.", "likes": ["Hayalet kadrosu", "Kısa ve eğlenceli bölümler"], "dislikes": ["Büyük bir ana hikâye beklememeli"], "q": "", "desc": "Kafa dağıtmalık, karakterleri çok sevimli bir komedi.", "image": ""},
+      {"title": "The End of the F***ing World", "start": 2017, "years": "2017-2019", "seasons": 2, "genre": "Drama", "rating": 8.2, "platforms": ["Netflix"], "story": "Kendini tuhaf hisseden iki genç, evden kaçıp beklenmedik olaylarla dolu bir yolculuğa çıkar.", "review": "Kısa, sert ve kara mizahı çok kendine has.", "likes": ["Özgün anlatım", "Bir oturuşta bitiyor"], "dislikes": ["Rahatsız edici sahneler var", "Soğuk mizah herkese uymaz"], "q": "The End of the F***ing World", "desc": "Kısa, sert ve kara mizahı çok kendine has.", "image": ""},
+      {"title": "Wayne", "start": 2019, "years": "2019", "seasons": 1, "genre": "Action & Thriller", "rating": 8.3, "platforms": ["Prime Video"], "story": "Dediğim dedik genç Wayne, babasından çalınan arabayı geri almak için yola çıkar.", "review": "Az bilinen ama çok karakterli bir aksiyon komedi.", "likes": ["Wayne karakteri", "Ham ve eğlenceli"], "dislikes": ["Şiddet dozu yüksek", "Tek sezonda kaldı"], "q": "", "desc": "Az bilinen ama çok karakterli bir aksiyon komedi.", "image": ""},
+      {"title": "Smallville", "start": 2001, "years": "2001-2011", "seasons": 10, "genre": "Superheroes", "rating": 8.3, "platforms": [], "story": "Genç Clark Kent, güçlerini keşfederken Superman olma yolunda büyür.", "review": "Süper kahraman dizilerinin temel taşlarından.", "likes": ["Clark ve Lex ilişkisi", "Nostaljik hava"], "dislikes": ["Haftalık canavar bölümleri", "Efektler eski"], "q": "", "desc": "Süper kahraman dizilerinin temel taşlarından.", "image": ""},
+      {"title": "Vampires", "start": 2020, "years": "2020", "seasons": 1, "genre": "Fantasy & Supernatural", "rating": 6.5, "platforms": ["Netflix"], "story": "Paris'te yaşayan vampir bir ailenin kızı, içindeki farklı güçlerle yüzleşir.", "review": "Fransız usulü, sade ve kısa bir vampir hikâyesi.", "likes": ["Farklı bir yaklaşım", "Kısa"], "dislikes": ["Tek sezonda kaldı", "Yavaş ilerliyor"], "q": "", "desc": "Fransız usulü, sade ve kısa bir vampir hikâyesi.", "image": ""},
+      {"title": "First Kill", "start": 2022, "years": "2022", "seasons": 1, "genre": "Fantasy & Supernatural", "rating": 6.4, "platforms": ["Netflix"], "story": "Genç bir vampir ile canavar avcısı bir kız birbirine âşık olur.", "review": "Gençlik romantizmi ve doğaüstü sevenlere hafif bir seçenek.", "likes": ["İmkânsız aşk teması", "Kolay izleniyor"], "dislikes": ["Efektler zayıf", "Tek sezonda kaldı"], "q": "", "desc": "Gençlik romantizmi ve doğaüstü sevenlere hafif bir seçenek.", "image": ""},
+      {"title": "Tracker", "start": 2024, "years": "2024-", "seasons": 4, "genre": "Crime & Mystery", "rating": 7.7, "platforms": [], "story": "Hayatta kalma uzmanı Colter Shaw, ülkeyi dolaşıp ödül karşılığında kayıp insanları bulur.", "review": "Her bölümü ayrı bir dava olan, rahat izlenen bir aksiyon polisiye.", "likes": ["Akıcı bölümler", "Karizmatik başrol"], "dislikes": ["Formül tekrar ediyor"], "q": "", "desc": "Her bölümü ayrı bir dava olan, rahat izlenen bir aksiyon polisiye.", "image": ""}
+    ];
+
+
+    const animeSeries = [
+      {title:"Jujutsu Kaisen", years:"2020-günümüz", seasons:3, genre:"Anime", rating:8.9, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3LBuvoGWRpQCu4OIdk6geYF-v8iYzGQEChd8eyxi2UA&s=10", desc:"Lanetler, büyücüler ve yüksek tempolu karanlık aksiyon.", story:"Yuji Itadori, güçlü bir lanetin parmağını yuttuktan sonra jujutsu büyücülerinin dünyasına girer.", review:"Aksiyon temposu, karakterleri ve karanlık atmosferiyle çok güçlü bir anime.", likes:["Dövüşler çok iyi","Karakterler akılda kalıyor","Karanlık atmosfer güçlü"], dislikes:["Bazı olaylar hızlı ilerleyebilir","Terimler başta karışık gelebilir"]},
+      {title:"Lazarus", years:"2025-günümüz", seasons:1, genre:"Anime", rating:8.0, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTutWNcBkJaPgX_Y8iITwwQb13qx69pZf5aPCRvslx7XQ&s=10", desc:"Bilim kurgu, aksiyon ve stilize gelecek atmosferi.", story:"İnsanlığı tehdit eden büyük bir krize karşı özel bir ekip harekete geçer.", review:"Stil ve aksiyon tarafıyla dikkat çeken yeni nesil anime hissi veriyor.", likes:["Görsel stil ilgi çekici","Aksiyon hissi iyi","Bilim kurgu havası var"], dislikes:["Yeni olduğu için arşivde zamanla netleşecek"]},
+      {title:"Solo Leveling", years:"2024-günümüz", seasons:2, genre:"Anime", rating:8.8, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSV_qDxqPS92zqwVVimiPJm1xqRCXImntehdbbSu90n_w&s=10", desc:"Zayıf bir avcının aşırı güçlü hale geliş hikayesi.", story:"Sung Jinwoo, ölümcül bir zindandan sonra seviye atlama gücü kazanır.", review:"Güçlenme hissi ve aksiyon temposu çok tatmin edici.", likes:["Güçlenme hissi çok iyi","Aksiyon akıcı","Ana karakter gelişimi izletiyor"], dislikes:["Hikaye bazılarına basit gelebilir"]},
+      {title:"Attack on Titan", years:"2013-2023", seasons:4, genre:"Anime", rating:9.4, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvcSvhmNe8wXoaMzPdJxKHowrymk0AuRfmor60mC2Ttw&s=10", desc:"Duvarlar, titanlar ve insanlığın hayatta kalma savaşı.", story:"İnsanlık dev titanların tehdidi altında duvarların ardında yaşamaya çalışır.", review:"Anime tarafında zirveye oynayan, hikayesi büyüdükçe sertleşen bir yapım.", likes:["Hikaye çok güçlü","Gerilim yüksek","Dünya inşası mükemmel"], dislikes:["Ağır ve karanlık tonu herkese uygun olmayabilir"]},
+      {title:"Horimiya", years:"2021-2023", seasons:2, genre:"Anime", rating:8.3, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQn-UGNjAln1Fmk9xSnnRZhkk195P75POzMAIpGZTsnow&s=10", desc:"Sıcak, sade ve karakter odaklı romantik okul hikayesi.", story:"Okulda farklı görünen iki genç, gerçek hallerini birbirlerinde keşfeder.", review:"Rahat, tatlı ve yormayan romantik anime isteyenlere iyi gider.", likes:["Karakter ilişkileri doğal","Sıcak atmosfer","Kolay izleniyor"], dislikes:["Daha sert hikaye isteyenlere hafif gelebilir"]},
+      {title:"Kuroko no Basket", years:"2012-2015", seasons:3, genre:"Anime", rating:8.4, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmpnk_Zbrl9GeN-abWHOUoIjrGlkZkCLbwt7uXm16HNA&s=10", desc:"Basketbol, rekabet ve abartılı ama eğlenceli maçlar.", story:"Kuroko ve Kagami, efsanevi basketbol oyuncularına karşı yükselmeye çalışır.", review:"Spor animesi olarak temposu yüksek ve gaz verici.", likes:["Maçlar heyecanlı","Takım ruhu iyi","Karakterler renkli"], dislikes:["Bazı güçler abartılı gelebilir"]},
+      {title:"Hell's Paradise", years:"2023-günümüz", seasons:2, genre:"Anime", rating:8.2, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHV91YkQ6AgTdr6ZjF6I6u7JpD6t8T34Nzhj7jb6JIgw&s=10", desc:"Ölüm adası, suçlular ve karanlık fantastik aksiyon.", story:"Ölüm cezasındaki savaşçılar, ölümsüzlük iksirini bulmak için ölümcül bir adaya gönderilir.", review:"Karanlık, sert ve fantastik atmosferiyle öne çıkıyor.", likes:["Atmosfer karanlık","Aksiyon iyi","Fikir ilgi çekici"], dislikes:["Bazı karakterler daha fazla işlenebilirdi"]},
+      {title:"Blue Lock", years:"2022-günümüz", seasons:2, genre:"Anime", rating:8.5, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiwiwqwsOHTcJyVnvjCWztkFnhrMNgl2A69C2-pTwCkQ&s=10", desc:"Futbolu ego, rekabet ve psikolojik savaş gibi işleyen anime.", story:"Japonya'nın en iyi forvetini yaratmak için acımasız bir futbol projesi başlatılır.", review:"Spor animesi ama klasik takım ruhundan çok ego ve rekabet üzerine kurulu.", likes:["Rekabet hissi çok yüksek","Karakterler hırslı","Maçlar gaz veriyor"], dislikes:["Futbol gerçekçiliği arayanlara abartılı gelebilir"]},
+      {title:"Haikyuu", years:"2014-2020", seasons:4, genre:"Anime", rating:9.0, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStDQ1td8QgImWo0-BM2Lojx2AayAbcIScDd4tAAN615g&s=10", desc:"Voleybol, takım ruhu ve yükseliş hikayesi.", story:"Hinata ve Karasuno takımı, güçlü rakiplere karşı zirveye çıkmaya çalışır.", review:"Spor animesi sevmeyeni bile içine çekebilecek enerjisi var.", likes:["Takım ruhu mükemmel","Maçlar heyecanlı","Karakter gelişimi iyi"], dislikes:["Spor temposu herkese uymayabilir"]},
+      {title:"My Happy Marriage", years:"2023-günümüz", seasons:2, genre:"Anime", rating:8.0, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJb4N7NudaRRbBmXJXZ-y2dHhap2erkUUPJi0xfP2LUQ&s", desc:"Duygusal, romantik ve hafif fantastik bir evlilik hikayesi.", story:"Zor bir geçmişe sahip Miyo, soğuk görünen Kiyoka ile yeni bir hayata başlar.", review:"Sakin, duygusal ve zarif bir anime.", likes:["Duygusal atmosfer","Görsel tarz hoş","Romantik taraf güçlü"], dislikes:["Tempo sakin ilerliyor"]},
+      {title:"Banana Fish", years:"2018", seasons:1, genre:"Anime", rating:8.8, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0DsOCLhrAU3Z2Ab3U1Hx0K7nbiDNXFiVCauL5mr1kYw&s=10", desc:"Suç, travma, bağ kurma ve sert şehir hikayesi.", story:"Ash Lynx, Banana Fish adlı gizemin peşinden giderken tehlikeli suç dünyasıyla yüzleşir.", review:"Duygusal olarak ağır, sert ve akılda kalan bir anime.", likes:["Duygusal etki güçlü","Karakter bağı çok iyi","Suç atmosferi başarılı"], dislikes:["Ağır temaları herkese uygun olmayabilir"]},
+      {title:"SK8 the Infinity", years:"2021", seasons:1, genre:"Anime", rating:8.0, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQugxCTI9issmwFo_2ju4ty57Vkh2qTMewJuND51dhjzg&s=10", desc:"Kaykay, dostluk ve stilize yarış atmosferi.", story:"Reki ve Langa, gizli kaykay yarışlarının dünyasına girer.", review:"Renkli, enerjik ve eğlenceli bir spor animesi.", likes:["Enerjisi yüksek","Karakter dinamiği güzel","Görsel stil hoş"], dislikes:["Hafif bir hikaye aramayanlara basit gelebilir"]},
+      {title:"Moriarty the Patriot", years:"2020-2021", seasons:2, genre:"Anime", rating:8.3, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5kutaG6ppWJwuuLtsvy8zGKD1KDmBqcsXeCoIjW0gDQ&s=10", desc:"Sherlock evrenine Moriarty tarafından bakan zeki suç hikayesi.", story:"William James Moriarty, sınıf adaletsizliğine karşı kendi karanlık yöntemlerini kullanır.", review:"Zeka oyunları ve karanlık adalet teması sevenlere gider.", likes:["Moriarty bakış açısı ilginç","Zeka oyunları iyi","Dönem atmosferi hoş"], dislikes:["Tempo yer yer sakin olabilir"]},
+      {title:"Wind Breaker", years:"2024-günümüz", seasons:2, genre:"Anime", rating:8.1, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDmqL6U5jj1VP1PNd2GBB0VfTlv35TKoehHEsXZe77GA&s=10", desc:"Kavga, okul çeteleri ve karakter gelişimi.", story:"Haruka Sakura, güçlü olmayı hedefleyerek kavga kültürüyle bilinen bir okula gelir.", review:"Dövüş ve karakter havası sevenler için akıcı bir anime.", likes:["Dövüşler iyi","Karakterler tarz","Akıcı izleniyor"], dislikes:["Konu bazılarına tanıdık gelebilir"]},
+      {title:"Sakamoto Days", years:"2025-günümüz", seasons:1, genre:"Anime", rating:8.0, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHvYN2DvPBVQfMBQSvj-1tta0zosFCzTKA7VWnaPPzyg&s=10", desc:"Emekli suikastçı, aksiyon ve komedi.", story:"Eski efsane suikastçı Sakamoto, sakin hayatını korumaya çalışırken geçmişi peşini bırakmaz.", review:"Aksiyon ve mizahı bir arada isteyenlere uygun.", likes:["Fikir eğlenceli","Aksiyon-komedi dengesi var","Ana karakter ilgi çekici"], dislikes:["Yeni olduğu için zamanla netleşecek"]},
+      {title:"Spy × Family", years:"2022-günümüz", seasons:3, genre:"Anime", rating:8.6, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS45XlMXnAe9eogjxi9iLp3fAYyIWgcpZBtB4qmlYdgzg&s=10", desc:"Ajan, suikastçı ve telepat çocuktan oluşan sahte aile.", story:"Bir casus görevi için sahte aile kurar; fakat ailedeki herkes kendi sırrını saklar.", review:"Komedi, aksiyon ve aile sıcaklığını çok iyi dengeliyor.", likes:["Anya çok eğlenceli","Aile dinamiği güzel","Kolay izleniyor"], dislikes:["Ciddi aksiyon bekleyenlere hafif gelebilir"]},
+      {title:"Tokyo Ghoul", years:"2014-2018", seasons:4, genre:"Anime", rating:8.2, image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSeDcYNf6l7F-HA0h_Pw8K8VxoN_9fmjF4Sp9NXAz1xUA&s=10", desc:"İnsan ve gulyabani arasında kalan karanlık kimlik hikayesi.", story:"Kaneki, bir kaza sonrası yarı gulyabaniye dönüşür ve iki dünya arasında kalır.", review:"Karanlık atmosferi ve kimlik çatışmasıyla akılda kalıyor.", likes:["Karanlık atmosfer","Kaneki'nin dönüşümü güçlü","Fikir iyi"], dislikes:["Sezonlar arası kalite ve anlatım dalgalanabilir"]}
+    ];
+
+    const platformMap = {
+      "Banshee":["Max"],
+      "Grimm":["Prime Video"],
+      "Legion":["Disney+"],
+      "Motherland: Fort Salem":["Disney+"],
+      "The Magicians":["Prime Video"],
+      "White Collar":["Disney+"],
+      "Supernatural":["Prime Video","Max"],
+      "The Vampire Diaries":["Netflix","Prime Video"],
+      "The Originals":["Netflix","Prime Video"],
+      "Legacies":["Prime Video"],
+      "Teen Wolf":["Netflix","Prime Video"],
+      "Lucifer":["Netflix"],
+      "Riverdale":["Netflix"],
+      "The Resident":["Disney+"],
+      "The Mentalist":["Prime Video"],
+      "The Blacklist":["Netflix"],
+      "The Night Agent":["Netflix"],
+      "Ragnarok":["Netflix"],
+      "Titans":["Netflix"],
+      "The Umbrella Academy":["Netflix"],
+      "The 100":["Netflix"],
+      "Lost":["Disney+"],
+      "The Flash":["Netflix","Prime Video"],
+      "Arrow":["Netflix","Prime Video"],
+      "Constantine":["Prime Video"],
+      "Prison Break":["Disney+"],
+      "Fate: The Winx Saga":["Netflix"],
+      "Reacher":["Prime Video"],
+      "House":["Netflix","Prime Video"],
+      "The Good Doctor":["Netflix","Prime Video"],
+      "True Blood":["Max"],
+      "One Piece":["Netflix"],
+      "Wednesday":["Netflix"],
+      "Being Human":["Prime Video"],
+      "The Secret Circle":["Prime Video"],
+      "Person of Interest":["Prime Video"],
+      "12 Monkeys":["Prime Video"],
+      "Fringe":["Prime Video"],
+      "Game of Thrones":["Max","BluTV"],
+      "Dexter":["Netflix","Paramount+"],
+      "Loki":["Disney+"],
+      "Vikings":["Netflix"],
+      "Squid Game":["Netflix"],
+      "The Boys":["Prime Video"],
+      "Van Helsing":["Netflix"],
+      "Chilling Adventures of Sabrina":["Netflix"],
+      "His Dark Materials":["Max"],
+      "The Sandman":["Netflix"],
+      "The Witcher":["Netflix"],
+      "Hannibal":["Prime Video"],
+      "Black Mirror":["Netflix"],
+      "Daredevil":["Disney+"],
+      "Iron Fist":["Disney+"],
+      "WandaVision":["Disney+"],
+      "The Punisher":["Disney+"],
+      "Fear the Walking Dead":["Prime Video"],
+      "Z Nation":["Netflix"],
+      "Gotham":["Netflix"],
+      "A Discovery of Witches":["Prime Video"],
+      "Mr. Robot":["Prime Video"],
+      "The Artful Dodger":["Disney+"],
+      "Shadow and Bone":["Netflix"],
+      "Jujutsu Kaisen":["Crunchyroll","Netflix"],
+      "Lazarus":["Adult Swim","Max"],
+      "Solo Leveling":["Crunchyroll"],
+      "Attack on Titan":["Crunchyroll","Netflix"],
+      "Horimiya":["Crunchyroll"],
+      "Kuroko no Basket":["Netflix","Crunchyroll"],
+      "Hell's Paradise":["Crunchyroll","Netflix"],
+      "Blue Lock":["Crunchyroll","Netflix"],
+      "Haikyuu":["Crunchyroll","Netflix"],
+      "My Happy Marriage":["Netflix"],
+      "Banana Fish":["Prime Video"],
+      "SK8 the Infinity":["Crunchyroll"],
+      "Moriarty the Patriot":["Crunchyroll"],
+      "Wind Breaker":["Crunchyroll"],
+      "Sakamoto Days":["Netflix"],
+      "Spy × Family":["Crunchyroll","Netflix"],
+      "Tokyo Ghoul":["Crunchyroll","Netflix"]
+    };
+
+
+    const featured = ["Banshee","Supernatural","The Originals","The 100","Motherland: Fort Salem"];
+const hallOfLegends = ["Supernatural","The Originals","The 100","Motherland: Fort Salem","The Resident","Van Helsing"];
+
+    
+function legendCard(item){
+ return `
+ <div class="legend-card" onclick="openModal('${item.title.replaceAll("'", "\\'")}')">
+   <div class="legend-poster" style="background-image:url('${item.image}')">
+      <span class="legend-badge">👑 EFSANELER SALONU</span>
+   </div>
+   <div class="card-body">
+      <h3>${item.title}</h3>
+      <div class="mini-stats">
+        <span class="mini-stat">${item.years}</span>
+        <span class="mini-stat">${item.seasons} sezon</span>
+      </div>
+   </div>
+ </div>`;
+}
+
+function animeCard(item){ return card(item).replace('<article class="card"', '<article class="card anime-card"'); }
+
+function renderSnacks(){
+  document.getElementById("snackGrid").innerHTML = series.filter(s => s.seasons <= 2).map(card).join("");
+}
+
+// Görseli olmayan dizilerin afişini TVmaze'den alır ve tarayıcıda saklar.
+async function loadPosters(){
+  const missing = series.filter(s => "q" in s);
+  let cache = {};
+  try{ cache = JSON.parse(localStorage.getItem("obscuxraPosters")) || {}; }catch(e){}
+  const redraw = () => {
+    render(); renderSnacks();
+    featuredGrid.innerHTML = series.filter(s=>featured.includes(s.title)).map(card).join("");
+  };
+  missing.forEach(s => s.image = cache[s.title] || baseImages[s.title.length % baseImages.length]);
+  redraw();
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  for(const item of missing.filter(s => !cache[s.title])){
+    try{
+      const url = "https://api.tvmaze.com/search/shows?q=" + encodeURIComponent(item.q || item.title);
+      let res = await fetch(url);
+      if(res.status === 429){ await wait(10000); res = await fetch(url); }
+      const results = await res.json();
+      const match = results.find(r => r.show.image && (r.show.premiered || "").startsWith(String(item.start)));
+      if(match){
+        item.image = cache[item.title] = match.show.image.original.replaceAll("'", "%27");
+        try{ localStorage.setItem("obscuxraPosters", JSON.stringify(cache)); }catch(e){}
+        redraw();
+      }
+    }catch(e){ console.warn("Afiş alınamadı:", item.title, e); }
+    await wait(600);
+  }
+}
+
+function genreName(genre){
+  const option = [...document.getElementById("genreSelect").options].find(o => o.value === genre);
+  return option ? option.text : genre;
+}
+
+function card(item){
+      return `
+        <article class="card" onclick="openModal('${item.title.replaceAll("'", "\\'")}')">
+          <div class="poster" style="background-image:url('${item.image}')">
+            <div class="poster-title">${item.title}</div>
+          </div>
+          <div class="card-body">
+            <span class="tag">${genreName(item.genre)}</span>
+            <div class="mini-stats">
+              <span class="mini-stat">${item.years}</span>
+              <span class="mini-stat">${item.seasons} sezon</span>
+            </div>
+            <h3>${item.title}</h3>
+            <p>${item.desc}</p>
+            <div class="meta">
+              <span>Detay için tıkla</span>
+              <strong>${item.rating}/10</strong>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    const seriesGrid = document.getElementById("seriesGrid");
+    const featuredGrid = document.getElementById("featuredGrid");
+    const hallGrid = document.getElementById("hallGrid");
+    const animeGrid = document.getElementById("animeGrid");
+    const searchInput = document.getElementById("searchInput");
+    const genreSelect = document.getElementById("genreSelect");
+
+    function render(){
+      const q = searchInput.value.toLowerCase().trim();
+      const genre = genreSelect.value;
+      const filtered = series.filter(s => 
+        (genre === "all" || s.genre === genre) &&
+        s.title.toLowerCase().includes(q)
+      );
+      seriesGrid.innerHTML = filtered.map(card).join("") || "<p style='color:#bbb'>Sonuç bulunamadı.</p>";
+    }
+
+    function filterGenre(genre){
+      genreSelect.value = genre;
+      searchInput.value = "";
+      render();
+      document.getElementById("all").scrollIntoView({behavior:"smooth"});
+    }
+
+    function filterAnime(){
+      document.getElementById("anime").scrollIntoView({behavior:"smooth"});
+    }
+
+
+    function randomPick(){
+      const allItems = [...series, ...animeSeries];
+      const randomItem = allItems[Math.floor(Math.random() * allItems.length)];
+      openModal(randomItem.title);
+    }
+
+    function platformSearchUrl(title, platform){
+      const query = encodeURIComponent(title + " " + platform + " izle");
+      return "https://www.google.com/search?q=" + query;
+    }
+
+    function openModal(title){
+      const item = [...series, ...animeSeries].find(s => s.title === title);
+      if(!item) return;
+
+      document.getElementById("modalHero").style.backgroundImage = `url('${item.image}')`;
+      document.getElementById("modalGenre").textContent = genreName(item.genre);
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalRating").textContent = `ObscuXRa Puanı: ${item.rating}/10`;
+      document.getElementById("modalStory").textContent = item.story;
+      document.getElementById("modalReview").textContent = item.review;
+      document.getElementById("modalLikes").innerHTML = item.likes.map(x=>`<li>${x}</li>`).join("");
+      document.getElementById("modalDislikes").innerHTML = item.dislikes.map(x=>`<li>${x}</li>`).join("");
+      document.getElementById("modalChips").innerHTML = `
+        <span class="chip">${genreName(item.genre)}</span>
+        <span class="chip">${item.years}</span>
+        <span class="chip">${item.seasons} sezon</span>
+        <span class="chip">Tarafımdan izlendi</span>
+        <span class="chip">Spoilersız tanıtım</span>
+      `;
+
+      const platforms = item.platforms || platformMap[item.title] || [];
+      document.getElementById("modalPlatforms").innerHTML = platforms.length
+        ? platforms.map(x=>`<a class="platform-link chip" href="${platformSearchUrl(item.title, x)}" target="_blank" rel="noopener noreferrer">${x}</a>`).join("")
+        : `<span class="chip">Platform bilgisi belirtilmemiş</span>`;
+
+
+      showSeriesComments(item.title);
+      document.getElementById("modal").classList.add("active");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeModal(e){
+      if(e.target.classList.contains("modal") || e.target.classList.contains("close")){
+        document.getElementById("modal").classList.remove("active");
+        document.body.classList.remove("modal-open");
+      }
+    }
+
+    document.addEventListener("keydown", e => {
+      if(e.key === "Escape"){
+        document.getElementById("modal").classList.remove("active");
+        document.body.classList.remove("modal-open");
+      }
+    });
+
+    featuredGrid.innerHTML = series.filter(s=>featured.includes(s.title)).map(card).join("");
+    hallGrid.innerHTML = series.filter(s=>hallOfLegends.includes(s.title)).map(legendCard).join("");
+    animeGrid.innerHTML = animeSeries.map(animeCard).join("");
+    searchInput.addEventListener("input", render);
+    genreSelect.addEventListener("change", render);
+    render();
+    document.getElementById("seriesCount").textContent = series.length;
+    renderSnacks();
+    setupCommunity([...series, ...animeSeries]);
+    loadPosters();
+  </script>
+</body>
+</html>
