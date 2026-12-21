@@ -228,6 +228,26 @@ section.s{padding-top:110px}
 .reactor{margin-top:110px;border-radius:32px;padding:clamp(28px,6vw,72px);background:radial-gradient(circle at 80% 0,#4a0c17,transparent 60%),var(--panel);border:1px solid var(--line);text-align:center}
 #idea{font:500 clamp(1.2rem,3vw,2rem)/1.35 var(--head);min-height:4.2em;display:grid;place-items:center;margin:28px 0;text-wrap:balance}
 .reactor .btns{justify-content:center;margin:0}
+.reactor .sub{margin-inline:auto}
+#idea.has{display:block;font:500 16px/1.5 Manrope,system-ui,sans-serif;min-height:0;text-align:left;max-width:780px;margin:30px auto 26px}
+.rx-name{font:800 clamp(1.8rem,6vw,3.2rem)/1.05 var(--head);color:var(--red);text-align:center;overflow-wrap:anywhere;letter-spacing:-.02em}
+.rx-no{font:500 12px var(--mono);letter-spacing:.14em;color:var(--mut);text-align:center;margin:10px 0 22px}
+.rx-rows{display:grid;gap:10px}
+.rx-row{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--bg) 60%,transparent);transition:border-color .2s}
+.rx-row.locked{border-color:var(--red)}
+.rx-lab{font:500 11px var(--mono);letter-spacing:.12em;color:var(--red)}
+.rx-txt{margin:0;color:var(--fg);transition:opacity .15s,filter .15s}
+.rx-row.spin .rx-txt{opacity:.45;filter:blur(1px)}
+.rx-lock{font:500 11px var(--mono);color:var(--mut);background:none;border:1px solid var(--line);border-radius:99px;padding:5px 12px;cursor:pointer}
+.rx-lock:hover{color:var(--fg);border-color:var(--fg)}
+.rx-lock[aria-pressed=true]{color:#fff;background:var(--deep);border-color:var(--deep)}
+.rx-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.rx-meta span{font:500 12px var(--mono);color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:5px 12px}
+.rx-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.rx-tools .btn{padding:10px 18px;font-size:13px}
+.rx-tools .btn:disabled{opacity:.4;cursor:default;transform:none}
+.rx-hint{margin:16px 0 0;font:500 12px var(--mono);color:var(--mut);text-align:center}
+@media (max-width:620px){.rx-row{grid-template-columns:minmax(0,1fr) auto}.rx-lab{grid-column:1/-1}.rx-txt{grid-column:1}.rx-lock{grid-column:2;grid-row:2}}
 
 /* ekip */
 .person{text-align:left;position:relative;overflow:hidden}
@@ -559,6 +579,7 @@ html:has(#pcw-dlg[open]){overflow:hidden}
 <section class="reactor" id="reaktor">
   <span class="eye">FİKİR REAKTÖRÜ</span>
   <h2>Sıradaki projeyi şans seçsin</h2>
+  <p class="sub">Bir biçim, bir dünya, bir kural ve bir kıvrımı rastgele birleştirip yeni bir proje adı uydurur.</p>
   <div id="idea" aria-live="polite">Düğmeye bas, reaktör yeni bir fikir üretsin.</div>
   <div class="btns"><button class="btn red" id="go" type="button">Reaktörü çalıştır</button></div>
 </section>
@@ -615,6 +636,7 @@ html:has(#pcw-dlg[open]){overflow:hidden}
   <span class="eye">LAB GÜNLÜĞÜ</span>
   <h2>Son gelişmeler</h2>
   <div class="log">
+    <div><time datetime="2026-12-21">21.12.2026</time><span>Fikir Reaktörü yenilendi: artık adı, dünyası, kuralı ve kıvrımı olan özgün fikirler üretiyor; satır kilitleme, kopyalama ve Fikir Kutusu'na gönderme eklendi.</span></div>
     <div><time datetime="2026-12-14">14.12.2026</time><span>MATRİS QR Stüdyosu laboratuvardan çıkan araçlar arasına eklendi.</span></div>
     <div><time datetime="2026-12-14">14.12.2026</time><span>Oyun Odası açıldı (Wifi Kuşu, Kale Savaşı, Büyü Düellosu) ve Günün Sorusu yayına alındı.</span></div>
     <div><time datetime="2026-12-14">14.12.2026</time><span>Fikir Reaktörü, Fikir Kutusu ve Türkçe / İngilizce dil desteği siteye eklendi.</span></div>
@@ -1195,21 +1217,180 @@ build(); addEventListener("resize", build);
 if(document.fonts) document.fonts.load('800 100px Unbounded').then(()=>{size=0;build();}).catch(()=>{});
 if(!calm) requestAnimationFrame(loop);
 
-// fikir reaktörü
-const tur=["Bir web oyunu","Bir mini araç","Bir keşif sitesi","Bir sıralama tablosu","Bir bilgi yarışması"];
-const konu=["az bilinen diziler","bilgisayar parçaları","anime karakterleri","arkadaş grubu kararları","retro oyunlar","unutulmuş filmler"];
-const sart=["tek tuşla oynanıyor","her gün yeni bir soru soruyor","arkadaşını davet edip yarışıyorsun","sonuçları paylaşılabilir kart oluyor","60 saniyede bitiyor"];
-const pick=a=>a[Math.random()*a.length|0];
-const tur2=["A web game","A mini tool","A discovery site","A leaderboard","A quiz"];
-const konu2=["little-known series","PC parts","anime characters","group decisions","retro games","forgotten films"];
-const sart2=["played with one button","asking a new question daily","where you challenge a friend","with shareable result cards","done in 60 seconds"];
-let timer;
-document.getElementById("go").onclick = ()=>{
-  const out=document.getElementById("idea"); let i=0; clearInterval(timer);
-  const gen=()=>out.textContent = en ? `${pick(tur2)} about ${pick(konu2)}, ${pick(sart2)}.` : `${pick(tur)}: konu ${pick(konu)}, ${pick(sart)}.`;
-  if(calm) return gen();
-  timer=setInterval(()=>{ gen(); if(++i>12) clearInterval(timer); },70);
-};
+// fikir reaktörü: biçim + dünya + kural + kıvrım birleştirir. Beğendiğin satırı kilitleyip gerisini yeniden çevirebilirsin
+(()=>{
+const D=[
+ [["Tek tuşla oynanan bir tarayıcı oyunu","A one-button browser game"],
+  ["Arkadaşlarınla aynı anda açılan ortak bir sayfa","A shared page that opens for you and your friends at the same moment"],
+  ["Her gün yeni bir bölümü açılan mini oyun dizisi","A mini game series that unlocks one episode a day"],
+  ["Sonucu paylaşılabilir bir kart olan test","A quiz whose result is a shareable card"],
+  ["Birlikte çizilen canlı bir poster","A live poster drawn together"],
+  ["Telefonu sallayarak kullanılan bir araç","A tool you use by shaking your phone"],
+  ["Sadece 60 saniye açık kalan bir site","A site that stays open for only 60 seconds"],
+  ["Haftada bir sıfırlanan ortak bir pano","A shared board that wipes itself every week"],
+  ["İnternetsiz de çalışan bir cep oyunu","A pocket game that works offline too"],
+  ["Sohbet balonlarıyla anlatılan bir hikâye","A story told in chat bubbles"],
+  ["Saniyeyle yarışılan bir refleks sınavı","A reflex test you race against the clock"],
+  ["Tek ekrana sığan küçük bir simülasyon","A small simulation that fits on one screen"],
+  ["Sayfayı kaydırdıkça ilerleyen bir yolculuk","A journey that advances as you scroll"],
+  ["Gün boyu değişen canlı bir harita","A live map that changes through the day"],
+  ["Oylarla kuralları değişen bir arena","An arena whose rules change by vote"]],
+ [["Her gün biraz daha eriyen bir buz kasabası","An ice town that melts a little more every day"],
+  ["Tüm sokak lambalarının ekran olduğu bir şehir","A city where every street lamp is a screen"],
+  ["Eşyaların oy kullandığı bir belediye","A town hall where objects get to vote"],
+  ["Dedikodunun para birimi olduğu bir pazar","A bazaar where gossip is the currency"],
+  ["Yüzen adalardan oluşan bir kütüphane","A library built from floating islands"],
+  ["Modemlerin kutsal sayıldığı bir köy","A village where modems are sacred"],
+  ["Saatlerin geriye aktığı bir tren istasyonu","A train station where the clocks run backwards"],
+  ["1998'de takılı kalmış bir internet kafe","An internet café stuck in 1998"],
+  ["Gölgelerin işe alındığı bir fabrika","A factory that hires shadows"],
+  ["Haritası her girişte değişen bir orman","A forest whose map changes every time you enter"],
+  ["Bulutların kira ödediği bir gökdelen","A skyscraper where clouds pay rent"],
+  ["Kaybolan çoraplar için kurulmuş bir devlet","A country founded for lost socks"],
+  ["Sessizliğin satıldığı bir mağaza","A shop that sells silence"],
+  ["Uzay gemisi gibi davranan bir apartman","An apartment block that behaves like a spaceship"],
+  ["Her kapısı başka bir yüzyıla açılan bir koridor","A corridor where every door opens onto a different century"],
+  ["Kuşların wifi şifresini bildiği bir park","A park where the birds know the wifi password"],
+  ["Unutulan şifrelerin hayalete dönüştüğü bir bina","A building where forgotten passwords turn into ghosts"],
+  ["Teneffüsün hiç bitmediği bir okul","A school where recess never ends"]],
+ [["Her hamlen, bir önceki oyuncunun hamlesini taklit etmek zorunda","Every move you make has to copy the previous player's move"],
+  ["Ne kadar yavaş ilerlersen o kadar güçlenirsin","The slower you go, the stronger you get"],
+  ["Puan kazanmanın tek yolu hiçbir şey yapmamak","The only way to score is to do nothing"],
+  ["Her turda bir eşyanı rakibinle takas etmek zorundasın","Each round you must swap one item with your rival"],
+  ["Rakibinin ne yapacağını tahmin ettikçe ilerlersin","You move forward by predicting what your rival will do"],
+  ["Herkes aynı karakteri birlikte yönetir","Everyone steers the same character together"],
+  ["Puanın arttıkça ekran küçülür","The higher your score, the smaller the screen gets"],
+  ["Her doğru cevap bir kapıyı açar, başka bir kapıyı kilitler","Every right answer opens one door and locks another"],
+  ["Fazla tıklarsan dünya sinirlenir","Click too much and the world gets angry"],
+  ["Gece oynarsan bütün kurallar tersine döner","Play at night and every rule flips"],
+  ["Başkalarının bıraktığı izleri takip ederek yol bulursun","You find your way by following traces other players left"],
+  ["Hata yapmak puan getirir, doğru yapmak bedel öder","Mistakes earn points, while getting it right costs you"],
+  ["Bilgiyi herkes görür ama kimse söyleyemez","Everyone can see the clue but nobody is allowed to say it"],
+  ["Zamanı satın alabilirsin ama bedelini hatalarınla ödersin","You can buy time, but you pay for it with your mistakes"],
+  ["Sadece sorularla konuşabilirsin","You are only allowed to speak in questions"],
+  ["Her seviyede bir önceki seviyenin sonucunu geri almak zorundasın","On each level you have to undo the result of the previous one"]],
+ [["Her gece yarısı ilerlemenin yarısı silinir","Every midnight half of your progress disappears"],
+  ["Oyunu bitiren kişi bir sonrakinin kuralını yazar","Whoever finishes writes the next game's rule"],
+  ["Rakiplerin seni değil, geçen seferki kaydını oynar","Your rivals don't play you, they play a recording of your last run"],
+  ["Sayfa sen yokken de devam eder, döndüğünde ne olduğunu öğrenirsin","The page keeps going while you're away, and you find out what happened when you return"],
+  ["Gizli son, ancak üç kişi aynı anda bulursa açılır","The secret ending only opens if three people find it at the same time"],
+  ["Başarısızlıkların bir müzede sergilenir","Your failures are put on display in a museum"],
+  ["Skor yok, sonunda yalnızca tek cümlelik bir anı kalır","There is no score, just a one-sentence memory at the end"],
+  ["Seçtiğin dile göre oyunun kuralları da değişir","The rules change depending on the language you pick"],
+  ["Her cuma en çok oynayan kişi oyunun yöneticisi olur","Every Friday the top player becomes the game's admin"],
+  ["Bütün metinler soru cümlesidir","All the text is written as questions"],
+  ["Tek bir pikselle başlar, her ziyaretçiyle biraz büyür","It starts as a single pixel and grows with every visitor"],
+  ["Sayfayı ne kadar hızlı kaydırırsan dünya o kadar yavaşlar","The faster you scroll, the slower the world moves"],
+  ["Her oyuncuya ömür boyu tek hak verilir","Each player gets exactly one life, for good"],
+  ["Arkadaşının en son bıraktığı yerden devam edersin","You continue from wherever your friend last stopped"],
+  ["Kazanan, kaybedenin yarattığı bir şeyi alır","The winner takes something the loser created"]]
+];
+const LAB=[["BİÇİM","FORMAT"],["DÜNYA","WORLD"],["ANA KURAL","CORE RULE"],["KIVRIM","TWIST"]];
+const A=[["Kor","Ember"],["Sessiz","Silent"],["Paslı","Rusty"],["Gece","Midnight"],["Ters","Inverted"],["Cam","Glass"],["Mor","Violet"],["Yarım","Half"],["Dönen","Spinning"],["Gizli","Hidden"],["Tuzlu","Salty"],["Kayıp","Lost"],["Sahte","Fake"],["Altın","Golden"],["Parlak","Bright"],["Eski","Old"]];
+const B=[["Kapı","Gate"],["Liman","Harbor"],["Meclis","Council"],["Pazar","Market"],["Atölye","Workshop"],["Çarşı","Bazaar"],["Yankı","Echo"],["Harita","Map"],["Orman","Forest"],["Kule","Tower"],["Sinyal","Signal"],["Bahçe","Garden"],["Saat","Clock"],["Defter","Ledger"],["Köprü","Bridge"],["Fener","Lantern"]];
+const SYL=["zo","ra","vi","mel","kut","nu","lex","tor","pi","ka","shu","em","dar","lin","oz","bri"];
+const TIME=[["Tek akşamda prototip olur","A prototype in one evening"],["Hafta sonuna sığar","Fits in a weekend"],["Bir haftalık iş","About a week of work"],["Bir ay sürer","Takes about a month"]];
+
+const root=document.documentElement, idea=document.getElementById("idea"), go=document.getElementById("go");
+const L=(tr,eng)=>root.lang==="en"?eng:tr, K=()=>root.lang==="en"?1:0;
+const rnd=n=>Math.random()*n|0;
+const el=(t,c,x)=>{const n=document.createElement(t); if(c) n.className=c; if(x!=null) n.textContent=x; return n;};
+const bags=[[],[],[],[]];
+let cur=[-1,-1,-1,-1], locked=[false,false,false,false], s=null, count=0, timer=0, card=null, lastName="";
+function next(i){
+  const b=bags[i];
+  if(!b.length){
+    for(let k=0;k<D[i].length;k++) b.push(k);
+    for(let k=b.length-1;k>0;k--){ const j=rnd(k+1); [b[k],b[j]]=[b[j],b[k]]; }
+    if(b[b.length-1]===cur[i]) b.unshift(b.pop());
+  }
+  return b.pop();
+}
+function makeName(){
+  let n;
+  do{
+    if(Math.random()<.35){ let c=""; for(let k=2+rnd(2);k--;) c+=SYL[rnd(SYL.length)]; n={c:c[0].toUpperCase()+c.slice(1)}; }
+    else n={a:rnd(A.length),b:rnd(B.length)};
+  }while(nameOf(n)===lastName);
+  return n;
+}
+const nameOf=n=>n.c||A[n.a][K()]+" "+B[n.b][K()];
+const metaOf=t=>[L("Süre: ","Time: ")+TIME[t[0]][K()], L("Zorluk ","Difficulty ")+"●".repeat(t[1])+"○".repeat(5-t[1])];
+const pitch=()=>nameOf(s.name)+"\n"+LAB.map((l,i)=>l[K()]+": "+D[i][s.r[i]][K()]).join("\n")+"\n"+metaOf(s.t).join(" · ");
+
+let ui={};
+function build(){
+  card=el("div","rx");
+  ui.name=el("div","rx-name"); ui.no=el("div","rx-no");
+  ui.rows=LAB.map((_,i)=>{
+    const row=el("div","rx-row"), lab=el("b","rx-lab"), txt=el("p","rx-txt"), lock=el("button","rx-lock");
+    lock.type="button";
+    lock.onclick=()=>{ locked[i]=!locked[i]; paintStatic(); };
+    row.append(lab,txt,lock); return {row,lab,txt,lock};
+  });
+  ui.meta=el("div","pills rx-meta");
+  ui.tools=el("div","rx-tools");
+  ui.copy=el("button","btn"); ui.copy.type="button";
+  ui.send=el("button","btn"); ui.send.type="button";
+  ui.tools.append(ui.copy,ui.send);
+  ui.hint=el("p","rx-hint");
+  const rows=el("div","rx-rows"); ui.rows.forEach(r=>rows.append(r.row));
+  card.append(ui.name,ui.no,rows,ui.meta,ui.tools,ui.hint);
+  ui.copy.onclick=async()=>{
+    try{ await navigator.clipboard.writeText(pitch()); ui.copy.textContent=L("Kopyalandı","Copied"); }
+    catch(e){ ui.copy.textContent=L("Kopyalanamadı","Couldn't copy"); }
+    setTimeout(()=>ui.copy.textContent=L("Kopyala","Copy"),1600);
+  };
+  ui.send.onclick=()=>{
+    const m=document.getElementById("msg"), f=document.getElementById("fikir"); if(!m||!f) return;
+    const t=L("Fikir Reaktörü önerisi:\n","Idea Reactor suggestion:\n")+pitch();
+    m.value=m.value.trim()?m.value.trim()+"\n\n"+t:t;
+    f.scrollIntoView({behavior:calm?"auto":"smooth"}); m.focus({preventScroll:true});
+  };
+  idea.textContent=""; idea.classList.add("has"); idea.append(card);
+}
+// dile ve kilit durumuna bağlı sabit metinler
+function paintStatic(){
+  LAB.forEach((l,i)=>{
+    const r=ui.rows[i]; r.lab.textContent=l[K()];
+    r.lock.textContent=locked[i]?L("Kilitli","Locked"):L("Kilitle","Lock");
+    r.lock.setAttribute("aria-pressed",locked[i]);
+    r.lock.setAttribute("aria-label",(locked[i]?L("Kilidi aç: ","Unlock: "):L("Kilitle: ","Lock: "))+l[K()]);
+    r.row.classList.toggle("locked",locked[i]);
+  });
+  ui.copy.textContent=L("Kopyala","Copy"); ui.send.textContent=L("Fikir Kutusu'na gönder","Send to the Idea Box");
+  ui.hint.textContent=L("Beğendiğin satırı kilitle, gerisini yeniden çevir.","Lock a line you like and respin the rest.");
+  ui.no.textContent=L("FİKİR #","IDEA #")+count;
+}
+function paintFinal(){
+  paintStatic();
+  ui.name.textContent=nameOf(s.name);
+  ui.rows.forEach((r,i)=>r.txt.textContent=D[i][s.r[i]][K()]);
+  ui.meta.textContent=""; metaOf(s.t).forEach(t=>ui.meta.append(el("span",null,t)));
+}
+function run(){
+  clearInterval(timer);
+  if(!card) build();
+  const r=cur.map((c,i)=>locked[i]&&c>=0?c:next(i));
+  cur=r; s={name:makeName(),r,t:[rnd(TIME.length),1+rnd(5)]}; lastName=nameOf(s.name); count++;
+  if(calm){ paintFinal(); return; }
+  let f=0; const settle=[7,9,11,13], last=15;
+  idea.setAttribute("aria-busy","true"); card.classList.add("busy"); ui.copy.disabled=ui.send.disabled=true;
+  paintStatic();
+  timer=setInterval(()=>{
+    f++;
+    ui.rows.forEach((row,i)=>{
+      const spin=!locked[i]&&f<settle[i];
+      row.row.classList.toggle("spin",spin);
+      row.txt.textContent=D[i][spin?rnd(D[i].length):s.r[i]][K()];
+    });
+    ui.name.textContent=f<last?nameOf(makeName()):nameOf(s.name);
+    if(f>=last){ clearInterval(timer); card.classList.remove("busy"); idea.removeAttribute("aria-busy"); ui.copy.disabled=ui.send.disabled=false; paintFinal(); }
+  },70);
+}
+go.addEventListener("click",run);
+new MutationObserver(()=>{ if(card&&s&&!card.classList.contains("busy")) paintFinal(); }).observe(root,{attributes:true,attributeFilter:["lang"]});
+})();
 
 // proje hikâyeleri
 document.querySelectorAll("[data-story]").forEach(b=>b.onclick=()=>document.getElementById("st-"+b.dataset.story).showModal());
@@ -1374,6 +1555,8 @@ const EN = {
   "v2.0 Studio yayında.": "v2.0 Studio is live.",
   "MATRİS QR Stüdyosu laboratuvardan çıkan araçlar arasına eklendi.": "MATRİS QR Studio was added to the tools coming out of the lab.",
   "Oyun Odası açıldı (Wifi Kuşu, Kale Savaşı, Büyü Düellosu) ve Günün Sorusu yayına alındı.": "Game Room opened (Wifi Bird, Castle Clash, Spell Duel) and Question of the Day went live.",
+  "Fikir Reaktörü yenilendi: artık adı, dünyası, kuralı ve kıvrımı olan özgün fikirler üretiyor; satır kilitleme, kopyalama ve Fikir Kutusu'na gönderme eklendi.": "Idea Reactor was rebuilt: it now invents ideas with a name, a world, a rule and a twist, with line locking, copying and sending to the Idea Box.",
+  "Bir biçim, bir dünya, bir kural ve bir kıvrımı rastgele birleştirip yeni bir proje adı uydurur.": "It mixes a format, a world, a rule and a twist at random and invents a name for the project.",
   "Fikir Reaktörü, Fikir Kutusu ve Türkçe / İngilizce dil desteği siteye eklendi.": "Idea Reactor, Idea Box and Turkish / English language support were added to the site.",
   "4 adımlı PC Toplama Sihirbazı ve şifreli ekipman admin paneli kullanıma sunuldu.": "4-step PC Build Wizard and password-protected gear admin panel were launched.",
 };
